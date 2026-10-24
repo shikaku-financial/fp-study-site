@@ -121,10 +121,34 @@ async function main(){
       await page.locator('#shuffle').uncheck();
       await page.locator('#startPractice').click();
       await visible('#quiz');
+      // Runtime styles must match the real FLL intro, not only CSS source strings.
+      const hub=await ctx.newPage();
+      try{
+        await hub.goto(new URL('index.html',BASE).href,{waitUntil:'load'});
+        const phoneHub=await hub.locator('.hub-lead').evaluate(el=>getComputedStyle(el).fontSize);
+        const phoneQuestion=await page.locator('#question').evaluate(el=>getComputedStyle(el).fontSize);
+        assert.equal(phoneHub,'15px');
+        assert.equal(phoneQuestion,phoneHub,'phone question matches FLL intro');
+        await hub.setViewportSize({width:900,height:844});
+        await page.setViewportSize({width:900,height:844});
+        const wideHub=await hub.locator('.hub-lead').evaluate(el=>getComputedStyle(el).fontSize);
+        const wideQuestion=await page.locator('#question').evaluate(el=>getComputedStyle(el).fontSize);
+        assert.equal(wideHub,'16px');
+        assert.equal(wideQuestion,wideHub,'desktop question matches FLL intro');
+      }finally{
+        await page.setViewportSize({width:390,height:844});
+        await hub.close();
+      }
       assert.equal(await page.locator('#choices button').count(),2,'first FP3 question is ○×');
       await page.locator('#choices button').first().click();
       await page.locator('#submit').click();
       await visible('#feedback');
+      const explanationStyle=await page.locator('#feedback .fp-explanation').first().evaluate(el=>({
+        font:getComputedStyle(el).fontSize,space:getComputedStyle(el).whiteSpace,text:el.textContent
+      }));
+      assert.equal(explanationStyle.font,'15px','academic explanation matches FLL intro font on phone');
+      assert.equal(explanationStyle.space,'pre-line','academic explanation respects sentence breaks');
+      assert.match(explanationStyle.text,/。\n/,'multiple explanation sentences are visibly separated');
       await page.locator('#goHomePractice').click();
       await visible('#home');
     });
@@ -187,6 +211,7 @@ async function main(){
           await page.locator('#prTracks .pr-track').nth(i).locator('button.primary').click();
           await visible('#practicalExam');
           assert.ok((await page.locator('#prQuestion').innerText()).trim().length>0,'blank question: '+title);
+          assert.equal(await page.locator('#prQuestion').evaluate(el=>getComputedStyle(el).fontSize),'15px','practical question matches FLL intro mobile font');
           assert.ok((await page.locator('#prCaseText').innerText()).trim().length>0,'blank case: '+title);
           assert.match(await page.locator('#prProgress').innerText(),/^1\//);
           await page.locator('#prSaveExit').click();
@@ -206,6 +231,9 @@ async function main(){
       assert.match(await page.locator('#prSummary').innerText(),/問中/);
       await page.locator('#prAll').click();
       assert.ok(await page.locator('#prReviews details').count()>0,'review list empty');
+      const prExplanation=page.locator('#prReviews .fp-explanation').first();
+      assert.equal(await prExplanation.evaluate(el=>getComputedStyle(el).fontSize),'15px','practical explanation matches mobile intro font');
+      assert.equal(await prExplanation.evaluate(el=>getComputedStyle(el).whiteSpace),'pre-line','practical explanation wraps sentences');
       await page.locator('#prResultHome').click();
       await visible('#practicalHome');
     });
