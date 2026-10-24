@@ -3,6 +3,7 @@
  const C=BOKI_CORE,D=BOKI_DATA,KEY='fll-boki-progress',app=document.getElementById('boki-app'),notice=document.getElementById('boki-notice');
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const num=n=>n.toLocaleString('ja-JP');
+ const reading=v=>esc(v).replace(/。(?!\s|$)/g,'。\n');
  const duplicateMessage=answer=>{
   const sides=C.journalDuplicateSides(answer);
   if(!sides.length)return '';
@@ -62,7 +63,7 @@
   }).join('')}</tr>`).join('')}</tbody></table></div>`;
  }
  function itemHTML(item,answer,disabled){
-  let html=`<p class="muted small boki-scroll-hint">解答表は左右にスクロールできます。</p><p class="boki-prompt">${esc(item.prompt).replace(/。(?!\s|$)/g,'。\n')}</p>${item.notes?'<ol class="boki-notes">'+item.notes.map(n=>`<li>${esc(n)}</li>`).join('')+'</ol>':''}`;
+  let html=`<p class="muted small boki-scroll-hint">解答表は左右にスクロールできます。</p><p class="boki-prompt">${reading(item.prompt)}</p>${item.notes?'<ol class="boki-notes">'+item.notes.map(n=>`<li>${esc(n)}</li>`).join('')+'</ol>':''}`;
   if(item.type==='journal'){
    const a=answer||emptyJournal(item);html+='<p class="muted small">使わない行は科目・金額とも空欄にしてください。行の順序は採点に影響しません。同じ側の科目は重複できません。金額の単位：円。</p>';
    const rowCount=Math.max(item.debit.length,item.credit.length)+1;
@@ -76,9 +77,9 @@
   const g=C.grade(item,answer);
   let html=`<p class="${g.correct?'correct':'wrong'}"><strong>${g.correct?'正解':'要復習'}：${g.earned} / ${g.max}点</strong></p>`;
   if(item.type==='journal'){
-   html+=`<div class="boki-solution"><h3>正しい仕訳</h3><p>借方：${item.debit.map(r=>esc(r[0])+' '+num(r[1])+'円').join(' ／ ')}<br>貸方：${item.credit.map(r=>esc(r[0])+' '+num(r[1])+'円').join(' ／ ')}</p><p>${esc(item.explanation)}</p></div>`;
+   html+=`<div class="boki-solution"><h3>正しい仕訳</h3><p>借方：${item.debit.map(r=>esc(r[0])+' '+num(r[1])+'円').join(' ／ ')}<br>貸方：${item.credit.map(r=>esc(r[0])+' '+num(r[1])+'円').join(' ／ ')}</p><p class="boki-explanation">${reading(item.explanation)}</p></div>`;
     if(!g.correct&&duplicateMessage(answer))html+=`<p class="boki-inline-warning">${esc(duplicateMessage(answer))}</p>`;
-  }else html+=item.fields.map(f=>{const correct=C.fieldCorrect(f,answer?.[f.id]);return `<div class="boki-solution"><p class="${correct?'correct':'wrong'}"><strong>${correct?'○':'×'} ${esc(f.label)}</strong>（${correct?f.points:0}/${f.points}点）</p><p>あなたの解答：${esc(answer?.[f.id]||'未解答')} ／ 正答：<strong>${f.type==='choice'?esc(f.answer):num(f.answer)}</strong></p><p>${esc(f.explanation)}</p></div>`;}).join('');
+  }else html+=item.fields.map(f=>{const correct=C.fieldCorrect(f,answer?.[f.id]);return `<div class="boki-solution"><p class="${correct?'correct':'wrong'}"><strong>${correct?'○':'×'} ${esc(f.label)}</strong>（${correct?f.points:0}/${f.points}点）</p><p>あなたの解答：${esc(answer?.[f.id]||'未解答')} ／ 正答：<strong>${f.type==='choice'?esc(f.answer):num(f.answer)}</strong></p><p class="boki-explanation">${reading(f.explanation)}</p></div>`;}).join('');
   return html;
  }
  function navigation(){
