@@ -24,10 +24,10 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,295,'52 self-contained exam questions do not require source tables');
+assert.equal(tables,286,'61 self-contained exam questions do not require source tables');
 assert.ok(cleaned>=200,'editorial caveats should be removed from most long academic materials');
-const convertedIds=['fp3-007','fp3-024','fp3-032','fp3-051','fp3-062','fp3-082','fp3-017','fp3-031','fp3-036','fp3-063','fp3-065','fp3-066','fp3-067','fp3-071','fp3-072','fp3-074','fp3-124','fp3-135','fp3-141','fp3-142','fp3-143','fp3-144','fp3-042','fp3-061','fp3-075','fp3-083','fp3-121','fp3-122','fp3-131','fp3-132','fp3-133','fp3-151','fp3-152','fp3-154','fp3-162','fp3-164','fp3-172','fp3-037','fp3-069','fp3-070','fp3-068','fp3-134'];
-const originalAnswers={'fp3-007':0,'fp3-024':0,'fp3-032':0,'fp3-051':1,'fp3-062':0,'fp3-082':0,'fp3-017':0,'fp3-031':0,'fp3-036':1,'fp3-063':1,'fp3-065':1,'fp3-066':0,'fp3-067':1,'fp3-071':0,'fp3-072':1,'fp3-074':1,'fp3-124':0,'fp3-135':0,'fp3-141':1,'fp3-142':0,'fp3-143':1,'fp3-144':1,'fp3-042':0,'fp3-061':0,'fp3-075':0,'fp3-083':0,'fp3-121':1,'fp3-122':1,'fp3-131':0,'fp3-132':0,'fp3-133':0,'fp3-151':0,'fp3-152':1,'fp3-154':0,'fp3-162':0,'fp3-164':1,'fp3-172':1,'fp3-037':0,'fp3-069':1,'fp3-070':1,'fp3-068':0,'fp3-134':0};
+const convertedIds=['fp3-011','fp3-019','fp3-020','fp3-038','fp3-047','fp3-052','fp3-085','fp3-088','fp3-165','fp3-007','fp3-024','fp3-032','fp3-051','fp3-062','fp3-082','fp3-017','fp3-031','fp3-036','fp3-063','fp3-065','fp3-066','fp3-067','fp3-071','fp3-072','fp3-074','fp3-124','fp3-135','fp3-141','fp3-142','fp3-143','fp3-144','fp3-042','fp3-061','fp3-075','fp3-083','fp3-121','fp3-122','fp3-131','fp3-132','fp3-133','fp3-151','fp3-152','fp3-154','fp3-162','fp3-164','fp3-172','fp3-037','fp3-069','fp3-070','fp3-068','fp3-134'];
+const originalAnswers={'fp3-011':1,'fp3-019':1,'fp3-020':0,'fp3-038':1,'fp3-047':0,'fp3-052':1,'fp3-085':0,'fp3-088':0,'fp3-165':0,'fp3-007':0,'fp3-024':0,'fp3-032':0,'fp3-051':1,'fp3-062':0,'fp3-082':0,'fp3-017':0,'fp3-031':0,'fp3-036':1,'fp3-063':1,'fp3-065':1,'fp3-066':0,'fp3-067':1,'fp3-071':0,'fp3-072':1,'fp3-074':1,'fp3-124':0,'fp3-135':0,'fp3-141':1,'fp3-142':0,'fp3-143':1,'fp3-144':1,'fp3-042':0,'fp3-061':0,'fp3-075':0,'fp3-083':0,'fp3-121':1,'fp3-122':1,'fp3-131':0,'fp3-132':0,'fp3-133':0,'fp3-151':0,'fp3-152':1,'fp3-154':0,'fp3-162':0,'fp3-164':1,'fp3-172':1,'fp3-037':0,'fp3-069':1,'fp3-070':1,'fp3-068':0,'fp3-134':0};
 for(const id of convertedIds){
  const q=questions.find(item=>item.id===id);
  assert.ok(q,'missing reauthored exam question '+id);
@@ -36,6 +36,18 @@ for(const id of convertedIds){
  assert.equal(q.answer,originalAnswers[id],'correct answer unexpectedly changed '+id);
  assert.ok(q.choiceExplanations.every(s=>typeof s==='string'&&s.length>=15),'choice reasoning missing '+id);
 }
+const conceptIds=['fp3-011','fp3-019','fp3-020','fp3-038','fp3-047','fp3-052','fp3-085','fp3-088','fp3-165'];
+for(const id of conceptIds){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q,'missing concept rewrite '+id);
+ assert.ok(!q.question.includes(String.fromCharCode(10)),'one self-contained proposition '+id);
+ assert.ok(!/資料の|〈|下記の表/.test(q.question),'no answer-revealing data in stem '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','primary source review date '+id);
+ assert.ok(q.sourceUrl.startsWith('https://'),'official reference '+id);
+ assert.ok(q.explanation.length>=65,'concept explanation must identify the governing rule '+id);
+ assert.equal(q.choices.length,2,'3級 true/false choices must remain two '+id);
+}
+
 for(const id of ['fp3-037','fp3-069','fp3-070']){
  const q=questions.find(x=>x.id===id);
  assert.equal(q.question.split('\n').length,1,'exam question does not need the old answer-bearing table '+id);
@@ -90,7 +102,7 @@ const tax=questions.find(q=>q.id==='fp3-004');
 assert.ok(view.displayNotes(view.lookup(tax).notes).join('').includes('復興特別所得税'),
  'tax exclusions are part of the exam premises, not editorial notes');
 const instructions=questions.find(q=>q.id==='fp3-019');
-assert.ok(!view.examStem(instructions,view.lookup(instructions).stem).includes('正しければ〇'),
+assert.ok(!view.examStem(instructions,instructions.question).includes('正しければ〇'),
  'do not repeat instructions inside individual true/false items');
 assert.equal(bond.answer,1,'original scoring is unchanged');
 console.log('PASS academic exam style: '+tables+' structured items, '+cleaned+' concise displays; critical premises preserved');
