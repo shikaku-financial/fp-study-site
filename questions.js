@@ -959,31 +959,31 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料の兄弟姉妹には、遺留分が認められない。正しければ〇、誤っていれば×を選びなさい。\n〈遺留分の対象者と侵害額の請求〉\n項目 / 条件\n相続開始 / 2026年3月1日に被相続人が死亡。2019年7月1日以後の相続として扱う\n範囲 / 遺留分の有無と金銭請求の基本。具体的な請求額・期間計算は問わない\n相続人 / 兄弟姉妹のみ。配偶者、子・孫等、父母・祖父母等の直系尊属はいない\n他の事情 / 相続放棄・欠格・廃除等はない\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "被相続人の兄弟姉妹が法定相続人となる場合でも、その兄弟姉妹には遺留分が認められない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "兄弟姉妹は法定相続人になり得ますが、遺留分の保障の対象にはなりません。法定相続人であることと遺留分があることを区別します。",
-    "sourceUrl": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/lkazi_07_26/index.html",
-    "sourceLabel": "裁判所・日本公証人連合会・千葉県立図書館・衆議院制定法律の対象論点限定照合",
+    "explanation": "兄弟姉妹は、子や直系尊属がいない場合などに法定相続人となることがあります。ただし、遺留分が認められる相続人からは兄弟姉妹が除かれます。「法定相続人であること」と「遺留分を持つこと」は同じではありません。",
+    "sourceUrl": "https://houmukyoku.moj.go.jp/matsue/content/001435904.pdf",
+    "sourceLabel": "法務局：兄弟姉妹と遺留分の区別",
     "reviewedAt": "2026-10-13",
     "v68ReviewScope": "兄弟姉妹の除外・金銭請求・2019年7月1日以後開始の相続という適用条件の限定確認。初回公式照合時期不明。",
     "choiceExplanations": [
-      "正解。資料では兄弟姉妹が相続人ですが、兄弟姉妹には遺留分がありません。",
-      "不適切。相続人であっても兄弟姉妹には遺留分が認められません。"
+      "正解。兄弟姉妹は相続人となることがありますが、遺留分はありません。",
+      "不適切。遺留分のある相続人には兄弟姉妹は含まれません。"
     ],
-    "topic": "遺留分の対象者と侵害額の請求",
-    "revision": 1,
+    "topic": "兄弟姉妹の法定相続分と遺留分",
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
     "additionalSourceUrls": [
       "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/19620180713072.htm"
     ],
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v140_reserved_portion_handwritten_will_inheritance_start_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂主要点2/共通適用1/過去公式再確認7。基準日統合全文・全改正の確認ではない。",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_inheritance_plain_statements_batch3",
+    "verificationStatus": "ai_scoped_official_inheritance_basics_checked_human_review_pending",
+    "reviewNote": "新改訂主要点2/共通適用1/過去公式再確認7。基準日統合全文・全改正の確認ではない。 2026-10-25：答案の判断に不要な架空人物・日付・表を撤去し、民法の基本要件を問う独自のFP3級○×短文へ再作問。公的機関の説明を限定照合。人手監修・全条文と例外の包括確認は未了。",
     "priorSourceReview": "v68"
   },
   {
@@ -4443,64 +4443,64 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料では、遺言があるため、ほかの相続人から遺留分侵害額を請求される可能性は一切ない。正しければ〇、誤っていれば×を選びなさい。\n〈遺留分の対象者と侵害額の請求〉\n項目 / 条件\n相続開始 / 2026年3月1日に被相続人が死亡。2019年7月1日以後の相続として扱う\n範囲 / 遺留分の有無と金銭請求の基本。具体的な請求額・期間計算は問わない\n遺言の内容 / 相続人の1人へ全遺産を相続させる有効な遺言がある\n他の相続人 / 遺留分のある相続人が別におり、その遺留分が侵害され、請求権は消滅していない\n範囲 / 遺言があることだけで、侵害額の請求を一律に排除できるかを比較する\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "遺言で全財産を特定の相続人に相続させると定めた場合、他の相続人に遺留分があっても、その遺留分侵害額の請求権は当然に消滅する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "遺言で1人に全遺産を承継させても、ほかの遺留分権利者の権利が当然に消えるわけではありません。資料のように遺留分が侵害されていれば、要件を満たす権利者から金銭の支払を請求される可能性があります。",
-    "topic": "遺留分の対象者と侵害額の請求",
-    "sourceUrl": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/lkazi_07_26/index.html",
+    "explanation": "有効な遺言があっても、遺留分を有する相続人の権利が当然に消えるわけではありません。遺留分が侵害された場合、一定の要件と期間のもとで、侵害額に相当する金銭の支払を請求できることがあります。兄弟姉妹には遺留分がない点にも注意します。",
+    "topic": "遺言と遺留分侵害額の金銭請求",
+    "sourceUrl": "https://houmukyoku.moj.go.jp/gifu/content/001316243.pdf",
     "id": "fp3-086",
-    "revision": 3,
+    "revision": 4,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
-    "sourceLabel": "裁判所・日本公証人連合会・千葉県立図書館・衆議院制定法律の対象論点限定照合",
+    "sourceLabel": "法務局：遺留分侵害額請求の仕組み",
     "reviewedAt": "2026-10-13",
     "v68ReviewScope": "兄弟姉妹の除外・金銭請求・2019年7月1日以後開始の相続という適用条件の限定確認。初回公式照合時期不明。",
     "choiceExplanations": [
-      "不適切。遺言の存在だけで、ほかの相続人の遺留分侵害額請求を一律に排除できません。",
-      "正解。資料の条件では、侵害額に相当する金銭の請求を受ける可能性があります。"
+      "不適切。有効な遺言があるというだけで、遺留分権利者の金銭請求権が一律になくなるわけではありません。",
+      "正解。遺言がある場合でも、遺留分侵害額の金銭請求が認められることがあります。"
     ],
     "additionalSourceUrls": [
       "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/19620180713072.htm"
     ],
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v140_reserved_portion_handwritten_will_inheritance_start_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂主要点2/共通適用1/過去公式再確認7。基準日統合全文・全改正の確認ではない。",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_inheritance_plain_statements_batch3",
+    "verificationStatus": "ai_scoped_official_inheritance_basics_checked_human_review_pending",
+    "reviewNote": "新改訂主要点2/共通適用1/過去公式再確認7。基準日統合全文・全改正の確認ではない。 2026-10-25：答案の判断に不要な架空人物・日付・表を撤去し、民法の基本要件を問う独自のFP3級○×短文へ再作問。公的機関の説明を限定照合。人手監修・全条文と例外の包括確認は未了。",
     "priorSourceReview": "v68"
   },
   {
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料で単純承認したBさんは、原則として預金だけでなく借入債務も承継する。正しければ〇、誤っていれば×を選びなさい。\n〈単純承認と財産・債務の承継〉\n項目 / 条件\n相続開始 / 2026年3月1日にAさんが死亡した\n相続人 / 成人の子Bさん1人のみ。配偶者やほかの子・代襲相続人はいない\nBさんの選択 / 単純承認した。相続放棄・限定承認はしていない\n借入金の条件 / Aさん本人の確定した借入債務。団体信用生命保険等による弁済や、債権者による免除はない\n財産と債務 / 預金700万円、借入金500万円が残っている\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "相続人が単純承認をした場合、原則として、被相続人の預金などの財産だけでなく借入金などの債務も承継する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "単純承認では財産に関する権利だけでなく債務も承継します。預金700万円と借入金500万円が残っているため、預金だけ受け取り、借入金は承継しないという選択にはなりません。",
-    "topic": "単純承認と財産・債務の承継",
-    "sourceUrl": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_14/index.html",
+    "explanation": "単純承認した相続人は、被相続人のプラスの財産だけでなく、原則として借入金などのマイナスの財産も承継します。債務を承継しないようにするには、相続放棄や限定承認など別の制度の要件を検討する必要があります。",
+    "topic": "相続の単純承認と債務承継",
+    "sourceUrl": "https://houmukyoku.moj.go.jp/tottori/souzokutoukitirasi.pdf",
     "id": "fp3-087",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "正解。資料の単純承認では、預金と借入債務の双方を承継します。",
-      "不適切。借入金が預金より少なくても、借入債務の承継自体がなくなるわけではありません。"
+      "正解。単純承認では、原則として財産に関する権利と義務の双方を引き継ぎます。",
+      "不適切。単純承認では、預金だけを相続して借入金の承継だけを拒むことは原則としてできません。"
     ],
     "additionalSourceUrls": [
       "https://www.nta.go.jp/about/organization/ntc/kohon/souzoku/pdf/all.pdf"
     ],
-    "sourceLabel": "裁判所・法テラス・国税庁講本の対象論点限定照合",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v141_acceptance_partition_gift_and_net_assets_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "主要点公式限定照合4/共通適用5/内部計算のみ2。ID初回時期不明は計上しない。国税庁講本は2026年1月1日基準で、4月1日統合全文を確認したものではない。"
+    "sourceLabel": "法務局：単純承認・相続放棄・限定承認の区別",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_inheritance_plain_statements_batch3",
+    "verificationStatus": "ai_scoped_official_inheritance_basics_checked_human_review_pending",
+    "reviewNote": "主要点公式限定照合4/共通適用5/内部計算のみ2。ID初回時期不明は計上しない。国税庁講本は2026年1月1日基準で、4月1日統合全文を確認したものではない。 2026-10-25：答案の判断に不要な架空人物・日付・表を撤去し、民法の基本要件を問う独自のFP3級○×短文へ再作問。公的機関の説明を限定照合。人手監修・全条文と例外の包括確認は未了。"
   },
   {
     "level": "3",
@@ -4536,59 +4536,59 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料では、Bさんの受諾がなくても、Aさんが申し出た時点で贈与契約が必ず成立する。正しければ〇、誤っていれば×を選びなさい。\n〈贈与契約の成立と受諾〉\n項目 / 条件\n時点 / 2026年3月1日。Aさん・Bさんとも存命の成人\n当事者の条件 / 双方に契約の意思能力があり、錯誤・詐欺・強迫等の事情はない\n範囲 / 民法上の通常の贈与契約の成立を問う。贈与税の取得時期・登記・履行・解除は問わない\n対象 / Aさんが所有する宅地。農地等の特別な許可を要する土地ではない\n意思表示 / AさんはBさんに無償で与えると申し出たが、Bさんは承諾していない\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "贈与契約は、贈与者が自分の財産を無償で与える意思を表示すれば、相手方が承諾していなくても成立する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "贈与契約には、無償で財産を与えるという申出と、相手方の受諾の合致が必要です。資料ではBさんが承諾していないので、Aさんの申出だけで贈与契約が必ず成立するとはいえません。",
-    "topic": "贈与契約の成立と受諾",
+    "explanation": "民法上の贈与は、一方が財産を無償で与える意思を表示し、相手方が受諾することによって効力を生じます。贈与者からの一方的な申込みだけでは、原則として贈与契約は成立しません。贈与税の課税関係とは区別して、民法上の契約成立要件を判断します。",
+    "topic": "贈与契約の申込みと受諾",
     "sourceUrl": "https://www.nta.go.jp/about/organization/ntc/kohon/souzoku/pdf/all.pdf",
     "id": "fp3-089",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "不適切。Aさんの一方的な申出だけでは、資料の贈与契約は成立しません。",
-      "正解。Bさんの受諾がないため、当事者間の意思が合致していません。"
+      "不適切。贈与者の意思表示だけでなく、受贈者の受諾が必要です。",
+      "正解。民法549条上、贈与者と受贈者の意思が合致する必要があります。"
     ],
     "additionalSourceUrls": [],
-    "sourceLabel": "裁判所・法テラス・国税庁講本の対象論点限定照合",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v141_acceptance_partition_gift_and_net_assets_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "主要点公式限定照合4/共通適用5/内部計算のみ2。ID初回時期不明は計上しない。国税庁講本は2026年1月1日基準で、4月1日統合全文を確認したものではない。"
+    "sourceLabel": "国税庁税務大学校：贈与の成立と民法549条",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_inheritance_plain_statements_batch3",
+    "verificationStatus": "ai_scoped_official_inheritance_basics_checked_human_review_pending",
+    "reviewNote": "主要点公式限定照合4/共通適用5/内部計算のみ2。ID初回時期不明は計上しない。国税庁講本は2026年1月1日基準で、4月1日統合全文を確認したものではない。 2026-10-25：答案の判断に不要な架空人物・日付・表を撤去し、民法の基本要件を問う独自のFP3級○×短文へ再作問。公的機関の説明を限定照合。人手監修・全条文と例外の包括確認は未了。"
   },
   {
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料では、遺言を作成して保管した時点で、記載された財産について直ちに相続が開始する。正しければ〇、誤っていれば×を選びなさい。\n〈相続の開始と死亡・遺産分割の時点〉\n項目 / 条件\n遺言の作成 / 2026年3月1日にAさんが紙の自筆証書遺言を作成し、自宅で保管した\nAさんの状態 / 作成時点では生存している。死亡したと扱われる事情もない\n他の契約 / 生前贈与や売買等による財産移転はしていない\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "遺言者が生存中に自筆証書遺言を作成して保管した場合、その作成をもって直ちに相続が開始する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "相続は死亡によって開始します。生存している本人が遺言を作成・保管しただけでは、相続はまだ開始しません。遺言の作成という準備と、相続開始の時点を区別します。",
-    "topic": "相続の開始と死亡・遺産分割の時点",
-    "sourceUrl": "https://www.nta.go.jp/about/organization/ntc/kohon/souzoku/pdf/all.pdf",
+    "explanation": "民法上、相続は人の死亡によって開始します。遺言の作成や保管は、本人の生前に行う相続への備えであり、その時点で相続が始まるものではありません。生前の贈与・売買など、別の法律行為による財産移転とも区別します。",
+    "topic": "遺言作成と相続開始の時点",
+    "sourceUrl": "https://houmukyoku.moj.go.jp/tokyo/page000001_00638.html",
     "id": "fp3-090",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "不適切。生存している間の遺言作成・保管だけでは相続は開始しません。",
-      "正解。資料ではAさんが生存しているため、相続はまだ開始していません。"
+      "不適切。遺言の作成・保管だけでは、相続の開始原因となる死亡は生じていません。",
+      "正解。相続が開始するのは遺言の作成時ではなく、原則として遺言者が死亡したときです。"
     ],
     "additionalSourceUrls": [
       "https://www.library.pref.chiba.lg.jp/reference/pathfinder/pf_souzoku.html"
     ],
-    "sourceLabel": "国税庁税務大学校 令和8年度相続税法講本（法令・通達基準2026年1月1日）対象論点・千葉県立図書館",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v140_reserved_portion_handwritten_will_inheritance_start_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂主要点2/共通適用1/過去公式再確認7。基準日統合全文・全改正の確認ではない。 国税庁講本12/122/123頁の開始・承継、47頁の贈与定義を追加確認。講本の1月1日基準を4月1日統合全文と呼ばない。"
+    "sourceLabel": "東京法務局：遺言者死亡後の相続関係手続",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_inheritance_plain_statements_batch3",
+    "verificationStatus": "ai_scoped_official_inheritance_basics_checked_human_review_pending",
+    "reviewNote": "新改訂主要点2/共通適用1/過去公式再確認7。基準日統合全文・全改正の確認ではない。 国税庁講本12/122/123頁の開始・承継、47頁の贈与定義を追加確認。講本の1月1日基準を4月1日統合全文と呼ばない。 2026-10-25：答案の判断に不要な架空人物・日付・表を撤去し、民法の基本要件を問う独自のFP3級○×短文へ再作問。公的機関の説明を限定照合。人手監修・全条文と例外の包括確認は未了。"
   },
   {
     "level": "3",
