@@ -141,7 +141,7 @@ assert.match(waiver.sourceUrl,/^https:\/\/www\.courts\.go\.jp\//,'court primary 
 const objectives=questions.find(z=>z.id==='fp3-104');
 assert.match(objectives.question,/Aは指数とできるだけ同じ値動き.*Bは運用担当者が銘柄を独自に選んで指数を上回る.*Bの成績が指数を下回った/s,'both objectives and underperformance specified');
 assert.match(objectives.choices[objectives.answer],/Aはインデックス型、Bはアクティブ型.*分類は変わらない/,'do not reclassify strategy based on historical results');
-assert.match(objectives.explanation,/指数を上回る成果.*成績.*インデックス型/s,'explain distinction between objective and outcome');
+assert.match(objectives.explanation,/指数を上回る成果.*実際に指数を下回った.*インデックス型/s,'explain distinction between objective and outcome');
 assert.match(objectives.sourceUrl,/^https:\/\/www\.imaj\.or\.jp\//,'fund trade group source');
 // Batch25: recover real planning shortfall and directly capitalized price
 // independently from the values specified in the application questions.
