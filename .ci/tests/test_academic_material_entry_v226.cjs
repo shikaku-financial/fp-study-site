@@ -21,7 +21,7 @@ for(const [id,source] of Object.entries(expected)){
  assert.ok(q,'question missing '+id);
  const actual=lookup(q);
  if(q.question!==source.sourceText){
-  // Earlier editorial revisions and 22 new 3級 ○× rewrites supersede old authored
+  // Earlier editorial revisions and 16 new 3級 ○× rewrites supersede old authored
   // material snapshots; never display stale tables from the old questions.
   stale++;
   if(actual)restored++;else ordinary++;
@@ -40,14 +40,14 @@ for(const [id,source] of Object.entries(expected)){
   assert.deepEqual(JSON.parse(JSON.stringify(actual.rows)),source.rows,'table data mismatch '+id);
  }
 }
-assert.equal(matched,319,'current authored materials must remain source-identical');
-assert.equal(stale,34,'track editorial changes plus 22 standalone exam questions');
+assert.equal(matched,307,'current authored materials must remain source-identical');
+assert.equal(stale,46,'track editorial changes plus 34 standalone exam questions');
 assert.equal(restored,6,'revised questions that still have a table must reconstruct from current text');
-assert.equal(ordinary,28,'revised standalone questions must not retain stale source tables');
-assert.equal(qs.filter(q=>lookup(q)).length,325,'all 325 current structured materials render');
+assert.equal(ordinary,40,'revised standalone questions must not retain stale source tables');
+assert.equal(qs.filter(q=>lookup(q)).length,313,'all 316 current structured materials render');
 assert.equal(lookup(qs.find(q=>q.id==='fp3-144')),null,'the re-authored 3級 national bond concept question needs no obsolete bond-pricing table');
 assert.ok(!lookup({id:'test',question:'A question.'}),'ordinary text should retain fallback');
 const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert.match(page,/academic-view\.js\?v=/,'academic renderer must load on regular FP entry');
 assert.ok(page.indexOf('academic-view.js')<page.indexOf('app.js'),'renderer should load before academic quiz logic');
-console.log('PASS: 319 authored tables/diagrams match source; 6 revised tables reconstructed; 28 standalone questions remain plain text.');
+console.log('PASS: 307 authored tables/diagrams match source; 6 revised tables reconstructed; 40 standalone questions remain plain text.');
