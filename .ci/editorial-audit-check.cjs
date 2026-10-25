@@ -190,7 +190,7 @@ assert.throws(()=>renderReviewPacket(r,{limit:0}),/limit/);
   'family balance-sheet arithmetic must not remain mislabeled as unresolved tax-law review');
  assert.ok(reasonsFor({...mortgage,q:{...mortgage.q,verificationStatus:'arithmetic_reviewed_law_not_audited'}},{today:'2026-10-24'}).includes('法令適用の人手確認が未了（算術のみ点検）'),
   'synthetic legal non-review still receives a triage flag');
- const after=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-24'});
+ const after=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
  assert.equal(after.reviewedCount,0,'no human review records added by source investigation');
  assert.equal(after.flagged.length,0,'scoped reviewed FP items and verified accounting symmetry leave zero automated candidates');
 }
