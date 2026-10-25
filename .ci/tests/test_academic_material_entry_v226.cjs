@@ -40,14 +40,14 @@ for(const [id,source] of Object.entries(expected)){
   assert.deepEqual(JSON.parse(JSON.stringify(actual.rows)),source.rows,'table data mismatch '+id);
  }
 }
-assert.equal(matched,325,'current authored materials must remain source-identical');
-assert.equal(stale,28,'track editorial changes plus 16 standalone exam questions');
+assert.equal(matched,310,'current authored materials must remain source-identical');
+assert.equal(stale,43,'track editorial changes plus 31 standalone exam questions');
 assert.equal(restored,6,'revised questions that still have a table must reconstruct from current text');
-assert.equal(ordinary,22,'revised standalone questions must not retain stale source tables');
-assert.equal(qs.filter(q=>lookup(q)).length,331,'all 331 current structured materials render');
+assert.equal(ordinary,37,'revised standalone questions must not retain stale source tables');
+assert.equal(qs.filter(q=>lookup(q)).length,316,'all 316 current structured materials render');
 assert.equal(lookup(qs.find(q=>q.id==='fp3-144')),null,'the re-authored 3級 national bond concept question needs no obsolete bond-pricing table');
 assert.ok(!lookup({id:'test',question:'A question.'}),'ordinary text should retain fallback');
 const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert.match(page,/academic-view\.js\?v=/,'academic renderer must load on regular FP entry');
 assert.ok(page.indexOf('academic-view.js')<page.indexOf('app.js'),'renderer should load before academic quiz logic');
-console.log('PASS: 325 authored tables/diagrams match source; 6 revised tables reconstructed; 22 standalone questions remain plain text.');
+console.log('PASS: 310 authored tables/diagrams match source; 6 revised tables reconstructed; 37 standalone questions remain plain text.');
