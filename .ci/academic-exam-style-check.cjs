@@ -24,9 +24,23 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,275,'72 self-contained exam questions do not require source tables');
+assert.equal(tables,272,'75 self-contained exam questions do not require source tables');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=192,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=189,'editorial caveats should be removed from remaining long academic materials');
+const batch10Answers={'fp3-057':0,'fp3-123':1,'fp3-153':0};
+for(const [id,answer] of Object.entries(batch10Answers)){
+ const q=questions.find(item=>item.id===id);
+ assert.ok(q && q.level==='3' && q.format==='true_false','batch10 question exists '+id);
+ assert.equal(q.answer,answer,'batch10 answer key '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','batch10 legal baseline '+id);
+ assert.equal(q.choices.length,2,'batch10 true-false contract '+id);
+ assert.equal(view.lookup(q),null,'no obsolete source table '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'self-contained stem '+id);
+ assert.ok(q.question.length<180&&!/[〈〉]/.test(q.question),'concise and independent '+id);
+ assert.ok(q.choiceExplanations.every(t=>typeof t==='string'&&t.length>=15),'specific wrong-answer reasons '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','source scoped check date '+id);
+ assert.ok(q.sourceUrl.startsWith('https://'),'credible reference URL '+id);
+}
 const batch9Answers={'fp3-161':0,'fp3-163':0,'fp3-171':0,'fp3-174':1};
 for(const [id,answer] of Object.entries(batch9Answers)){
  const q=questions.find(item=>item.id===id);
