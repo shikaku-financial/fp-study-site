@@ -8465,36 +8465,36 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "three_choice",
-    "question": "資料のAさんが2026年に買い付ける対象商品の、NISA制度上の非課税保有期間はどれか。\n〈新旧制度の保有期間〉\n項目 / 条件\n対象者 / 2026年1月1日時点で25歳の国内居住者\n法令基準日・対象買付 / 2026年4月1日。2026年のNISAつみたて投資枠で対象投資信託を取得\n旧制度の保有 / 2023年に旧つみたてNISAで取得した別商品も保有するが、本問の対象外\n区別するもの / 非課税制度の期間と、投資信託自体の信託期間・繰上償還\n法令基準日2026年4月1日、確認日2026年10月15日。設例・数値は独自仮定。\nNISAは2024年開始の成人向け制度を対象とし、2027年以降の未成年者制度を本問へ混ぜない。",
+    "question": "Aさんは2023年に旧つみたてNISAで投資信託Xを購入し、2026年には新NISAのつみたて投資枠で投資信託Yを購入した。XとYの非課税保有期間の組合せとして、最も適切なものはどれか。",
     "choices": [
-      "最大20年間",
-      "最大5年間",
-      "期限なし"
+      "X：無期限／Y：無期限",
+      "X：購入時から5年間／Y：無期限",
+      "X：購入時から20年間／Y：無期限"
     ],
     "answer": 2,
-    "explanation": "2026年取得分は2024年開始のNISA制度の対象で、非課税保有期間は無期限です。2023年取得の旧制度商品まで自動的に無期限になるわけではなく、新制度へのロールオーバーもできません。制度上の無期限は、ファンドが永久に存続する保証や元本保証ではありません。",
-    "topic": "新旧制度の保有期間",
+    "explanation": "2023年に旧つみたてNISAで取得したXは購入時から20年間、2026年に新NISAで取得したYは非課税保有期間が無期限です。旧一般NISAの5年間と旧つみたてNISAの20年間を区別します。また、旧制度の保有資産が2024年以降の制度に自動移管されて無期限になるわけではなく、非課税期間終了後に新制度へロールオーバーすることもできません。",
+    "topic": "新旧NISAの非課税保有期間と制度移行",
     "createdVersion": 9,
-    "revision": 3,
+    "revision": 4,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_concepts_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
-    "sourceUrl": "https://www.fsa.go.jp/policy/nisa2/know/index.html",
-    "sourceLabel": "財務省・金融庁の制度基本事項と限定適用条件照合",
+    "sourceUrl": "https://www.fsa.go.jp/policy/nisa2/question/index.html",
+    "sourceLabel": "金融庁：NISAのよくある質問（2023年までの制度と2024年開始制度）",
     "id": "fp3-150",
-    "contentReview": "v126_nisa_bonds_scoped_migration",
+    "contentReview": "20261025_fp3_three_choice_exam_quality_batch13",
     "choiceExplanations": [
-      "不適切。20年は2023年までの旧つみたてNISAの非課税保有期間です。",
-      "不適切。5年は旧一般NISAの非課税保有期間です。",
-      "正解。2024年開始制度の非課税保有期間は無期限で、本問の2026年取得分も該当します。"
+      "不適切。旧つみたてNISAのXは2024年以降のNISAに自動移管されず、非課税保有期間は購入時から20年間です。",
+      "不適切。5年間は旧一般NISAの非課税保有期間であり、2023年に旧つみたてNISAで取得したXには当てはまりません。",
+      "正解。旧つみたてNISAのXは20年間、新NISAのつみたて投資枠で取得したYは無期限です。"
     ],
     "additionalSourceUrls": [
       "https://www.mof.go.jp/tax_policy/publication/brochure/zeisei23/01.html",
       "https://www.jsda.or.jp/nisa/faq/"
     ],
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂公式制度論点4問。法令全文/全歴史改正未確認。補助計算は重複加算なし。ID初回時期未確定。"
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "金融庁・東京都主税局・財務省の公表資料で対象論点を限定照合し、過去問本文の転載なく3択と誤答選択肢を再構成。学習サイトの法令基準日は2026年4月1日。包括法令調査・人手監修は未了。"
   },
   {
     "level": "3",
@@ -9108,35 +9108,35 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "three_choice",
-    "question": "資料で2026年度分の固定資産税の法令上の納税義務者となるのは、原則どの時点の所有者か。\n〈賦課期日と売買後の精算〉\n項目 / 条件\n2026年1月1日 / 売主Bさんが土地の所有者として登記され、固定資産課税台帳にも登録されている\n2026年1月2日 / 買主Aさんが売買により取得し、同日に所有権移転登記も完了した\nその後 / 2026年末までAさんが所有。Bさんも存命で、相続や所有者不明などの特別な取扱いはない\n精算の仮定 / 売買当事者が税相当額を日割り等で精算する合意をしても、法令上の納税義務者とは区別する\n対象 / 2026年度分の固定資産税。次年度の課税や精算額は問わない\n法令基準日2026年4月1日、確認日とは別。税目の基本事項または提示設例の適用を確認する。",
+    "question": "2026年1月1日に土地の所有者として登記・固定資産課税台帳に登録されていたBさんは、1月2日にAさんへその土地を売却し、同日所有権移転登記を行った。この土地の2026年度分固定資産税の法令上の納税義務者は、原則として誰か。",
     "choices": [
-      "1月2日の買主",
-      "1月1日の所有者",
-      "年末時点の所有者"
+      "買主Aさん",
+      "売主Bさん",
+      "買主Aさんと売主Bさん（保有日数に応じて法定按分）"
     ],
     "answer": 1,
-    "explanation": "固定資産税の賦課期日は毎年1月1日です。資料ではその時点の登記等の名義はBさんなので、通常はBさんが2026年度分の納税義務者です。1月2日以後の売買による移転と、当事者間の合意による税相当額の精算を、法令上の納税義務の変更と混同しないこと。",
-    "topic": "賦課期日と売買後の精算",
+    "explanation": "固定資産税の賦課期日は毎年1月1日です。2026年1月1日に登記簿等の所有者として登録されていた売主Bさんが、原則として2026年度分の納税義務者です。翌日の売買や移転登記で納税義務者は変わりません。売買当事者間で税相当額を日割り精算する合意があっても、それは法令上の納税義務者の変更ではありません。",
+    "topic": "固定資産税：賦課期日と売却後の納税義務",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_concepts_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-170",
-    "contentReview": "v135_property_tax_scoped_migration",
+    "contentReview": "20261025_fp3_three_choice_exam_quality_batch13",
     "choiceExplanations": [
-      "不適切。1月2日の買主Aさんではなく、賦課期日の所有者等を確認します。",
-      "正解。1月1日の所有者として登記等されていたBさんが原則として納税義務者です。",
-      "不適切。年末の所有者Aさんを基準に遡って課税するものではありません。"
+      "不適切。1月2日に所有権移転しても、2026年度分の納税義務者は原則として1月1日の所有者です。",
+      "正解。賦課期日の1月1日に登記・登録されていたBさんがその年度の納税義務者です。",
+      "不適切。日割り精算は当事者間の合意によるもので、地方税法上の納税義務が保有日数によって分かれるわけではありません。"
     ],
-    "sourceUrl": "https://www.city.joso.lg.jp/data/doc/1774848303_doc_149_0.pdf",
+    "sourceUrl": "https://www.tax.metro.tokyo.lg.jp/shitsumon/real_estate/o",
     "additionalSourceUrls": [
       "https://www.tax.metro.tokyo.lg.jp/kazei/real_estate/kotei_tosi"
     ],
-    "sourceLabel": "自治体・国税庁の不動産税基本事項と設例適用の限定照合",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂主要論点3/共通公式ルール適用2/過去論点再確認2を区別。法令全文/全改正/免税点等の包括監修ではない。"
+    "sourceLabel": "東京都主税局：年の途中の売買と固定資産税の納税義務者",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "金融庁・東京都主税局・財務省の公表資料で対象論点を限定照合し、過去問本文の転載なく3択と誤答選択肢を再構成。学習サイトの法令基準日は2026年4月1日。包括法令調査・人手監修は未了。"
   },
   {
     "level": "3",
@@ -9436,35 +9436,35 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "three_choice",
-    "question": "資料のBさんが持つ、借地権の負担が付いた土地の所有権を一般に何というか。\n〈借りる側の権利と貸す側の所有権〉\n項目 / 条件\n相続開始 / 2026年3月1日に被相続人Aさんが死亡した\n相続で取得したもの / Aさんが所有していた宅地の所有権を相続人Bさんが取得した\n第三者Cさんの権利 / Cさんは建物所有を目的として、その土地を借りる借地権を持つ\nBさんの立場 / Bさんは土地を貸す側の所有者。土地を借りる側の権利を取得した設例ではない\n範囲 / 借地権の負担が付いた土地の所有権の一般的な呼称を問う。相続税評価額や鑑定価格は計算しない\n独自設例。法令基準日は2026年4月1日。金額は資料の条件に限定します。",
+    "question": "被相続人Aさんの所有する宅地に、Cさんの建物所有を目的とする借地権が設定されている。相続人Bさんがその宅地の所有権を承継した場合、Bさんの取得した所有権の一般的な呼称として最も適切なものはどれか。",
     "choices": [
-      "賃借権だけ",
-      "地上権だけ",
-      "底地権"
+      "借地権",
+      "建付地",
+      "底地"
     ],
     "answer": 2,
-    "explanation": "借地権が付着した宅地の所有権は、一般に底地（底地権）と呼ばれます。借りる側の土地の賃借権や地上権と、貸す側に帰属する所有権を区別します。",
-    "topic": "借りる側の権利と貸す側の所有権",
+    "explanation": "借地権が付着している宅地の所有権を一般に底地と呼びます。ここで相続したBさんは借地権者ではなく土地所有者です。借地権は建物所有を目的とする地上権または土地の賃借権を指します。建付地は、土地と建物が同一所有者に帰属し、その所有者によって使用されるなどの要件を満たす土地であり、本問とは異なります。",
+    "topic": "借地権・底地・建付地の区別",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_concepts_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-180",
-    "contentReview": "v142_inheritance_tax_policy_and_land_scoped_migration",
+    "contentReview": "20261025_fp3_three_choice_exam_quality_batch13",
     "choiceExplanations": [
-      "不適切。土地の賃借権は借りる側の権利で、資料のBさんの所有権の呼称ではありません。",
-      "不適切。建物所有目的の地上権も土地を利用する側の権利で、Bさんが持つ土地所有権とは異なります。",
-      "正解。借地権の負担が付いた宅地の所有権は、一般に底地（底地権）と呼ばれます。"
+      "不適切。借地権は土地を借りて利用するCさん側の権利であり、Bさんの土地所有権とは異なります。",
+      "不適切。建付地は土地と建物が同一所有者に属し、当該所有者に使用される宅地などを指し、本問の借地権付き宅地とは異なります。",
+      "正解。建物所有を目的とする借地権の負担が付いた宅地の所有権は、一般に底地と呼ばれます。"
     ],
-    "sourceUrl": "https://www.mlit.go.jp/common/001043585.pdf",
+    "sourceUrl": "https://www.mof.go.jp/about_mof/act/kokuji_tsuutatsu/tsuutatsu/TU-20010330-1317-14.html",
     "additionalSourceUrls": [
       "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4613.htm"
     ],
-    "sourceLabel": "国土交通省 不動産鑑定評価基準（2014年5月1日改正）底地の定義のみ",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "主要点限定公式照合5/共通適用2/過去点再確認6。独立計算10を別記。統合条文全文/全改正/包括監修ではない。"
+    "sourceLabel": "財務省：国有財産評価基準（底地・借地権・建付地の定義）",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "金融庁・東京都主税局・財務省の公表資料で対象論点を限定照合し、過去問本文の転載なく3択と誤答選択肢を再構成。学習サイトの法令基準日は2026年4月1日。包括法令調査・人手監修は未了。"
   },
   {
     "level": "2",
