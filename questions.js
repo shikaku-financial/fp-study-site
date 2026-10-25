@@ -2177,27 +2177,27 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料の外貨資産の円換算額は、時点Aより時点Bのほうが小さい。\n〈固定外貨額の円換算〉\n項目 / 条件\n保有外貨 / 3,000米ドル（両時点で同額）\n時点A / 1米ドル＝140円\n時点B / 1米ドル＝120円\n時点・相場・資産は独自の比較用仮定で、実際の相場や商品実績ではない。法令基準日：2026年4月1日。\n外貨額の増減、利息、売買、追加投資・引出し、手数料、税額は考慮しない。",
+    "question": "円高・米ドル安が進み、保有する米ドル建て資産の米ドル額が変わらない場合、その資産の円換算額は減少する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "3,000米ドル×140円／米ドル＝420,000円。時点Bは360,000円。減少額は60,000円です。これは換算額の比較であり、実売却や確定損失の計算ではありません。",
-    "topic": "固定外貨額の円換算",
+    "explanation": "米ドル建て資産の円換算額は「保有米ドル額×1米ドル当たりの円相場」で求めます。円高・米ドル安によって1米ドル当たりの円額が下がれば、米ドル額が同じでも円換算額は小さくなります。",
+    "topic": "円高・外貨建資産の円換算",
     "choiceExplanations": [
-      "正解。外貨額×円／米ドルにより、420,000円から360,000円へ減少します。",
-      "不適切。米ドル保有額が一定でも、1米ドルを換算する円額の低下で円換算額は減少します。"
+      "正解。保有外貨の数量が一定なら、円高・外貨安によって円換算額は減ります。",
+      "不適切。円高時には1米ドルを円に換算した金額が小さくなります。"
     ],
-    "revision": 1,
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
     "sourceUrl": "https://www.boj.or.jp/about/education/oshiete/intl/g18.htm",
     "additionalSourceUrls": [],
     "sourceLabel": "日本銀行の円高・円安定義／独自仮定の換算検算",
     "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v122_fx_weighted_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "公式定義2問と内部検算11問を区別。法令改正照合は加算なし。ID初回時期未確定。"
+    "reviewNote": "公式定義2問と内部検算11問を区別。法令改正照合は加算なし。ID初回時期未確定。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "id": "fp3-043",
@@ -3729,28 +3729,28 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "資料の自動車購入と教育費を、ライフイベント表に時期・費用として整理できる。\n〈予定支出の時期と額〉\n項目 / 条件\n基点 / 2026年\n自動車購入 / 2029年に200万円\n教育費支出 / 2031年に300万円\n見積条件 / 各予定年の名目見積額。年々の収支計算は別表\n法令基準日：2026年4月1日。人物・金額は独自の仮定。\n期間・分母・使える資金の指定条件を確認する。年金資格・税率/保険料率・融資審査・全法令の包括監修ではない。",
+    "question": "家計のキャッシュフロー表には、将来の各年の収入・支出と、貯蓄残高の推移などを記載する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "〇。将来の出来事と見積資金を時系列で整理するのがライフイベント表です。200万円と300万円は異なる年の予定支出で、同じ年の年間支出500万円とするものではありません。",
-    "topic": "予定支出の時期と額",
+    "explanation": "キャッシュフロー表は、年ごとの収入と支出、その差額である年間収支、金融資産（貯蓄）残高の見通しなどを整理する表です。ライフイベント表は将来の出来事と必要資金を主に整理します。",
+    "topic": "キャッシュフロー表の役割",
     "sourceUrl": "https://www.jafp.or.jp/know/fp/sheet/",
     "id": "fp3-061",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "正解。異なる年の出来事と費用をそれぞれ記入できます。",
-      "不適切。資金の予定時期と額の整理はライフイベント表の目的です。"
+      "正解。各年の収支と貯蓄残高の推移をまとめるのはキャッシュフロー表です。",
+      "不適切。キャッシュフロー表は将来の資金計画を確認するために使います。"
     ],
     "sourceLabel": "日本FP協会の生活設計/家計定義／数値・比率は指定仮定の検算",
     "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v119_life_plan_ratios_shortfall_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "基本定義/生活設計と独自の計算仮定を確認。必要保障額の公式枠組みと指定提示額の検算を併記し、制度受給資格の確認件数とはしない。初回ID時期未確定。"
+    "reviewNote": "基本定義/生活設計と独自の計算仮定を確認。必要保障額の公式枠組みと指定提示額の検算を併記し、制度受給資格の確認件数とはしない。初回ID時期未確定。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
@@ -4130,31 +4130,31 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料の非上場投資信託では、組入証券の時価下落により基準価額が下がり、元本割れが生じることがある。\n〈純資産と基準価額〉\n項目 / 条件\n時点Aの資産 / 組入証券800万円、現金200万円\n時点Bの資産 / 組入証券700万円、現金200万円\n負債・総口数 / 負債0円、総口数1,000万口（両時点で同じ）\n表示単位 / 基準価額は1万口当たり\n口数の追加・解約、分配金、費用、税金、為替変動なし。価格下落の影響だけを比較する独自仮定。\n法令基準日：2026年4月1日。確認日と資料公表日を区別し、基本定義・指定例の限定点検として扱う。\n設例・表は独自表現で、公式資料の文章や画像を転載しない。全商品約款や全法令改正の包括監修ではない。",
+    "question": "投資信託は、組み入れている有価証券の価格が下落すると基準価額が下がり、元本割れが生じることがある。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "基準価額＝純資産総額÷総口数×1万口。時点Aは1円／口×1万口＝10,000円、Bは0.9円／口×1万口＝9,000円。一般の投資信託は預金ではなく、元本保証と読み替えません。",
-    "topic": "純資産と基準価額",
+    "explanation": "投資信託の基準価額は、信託財産の純資産総額と受益権口数などを基に算出されます。組入資産が値下がりすれば基準価額も低下する場合があり、一般に元本保証はありません。",
+    "topic": "投資信託の基準価額と価格変動",
     "sourceUrl": "https://www.imaj.or.jp/study/investmenttrust/about/navdividends.html",
     "id": "fp3-075",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "正解。純資産は1,000万円から900万円、1万口当たり基準価額は10,000円から9,000円へ下がります。",
-      "不適切。組入資産を時価で評価するため、総口数が一定なら純資産の下落により基準価額は下がります。"
+      "正解。組入資産の時価下落により、投資信託の基準価額が下落することがあります。",
+      "不適切。投資信託は預貯金と異なり、通常は元本が保証されません。"
     ],
     "additionalSourceUrls": [
       "https://www.fsa.go.jp/policy/nisa2/invest/"
     ],
     "sourceLabel": "公式発行元の基本定義・費用・取引方法の限定照合",
     "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v125_funds_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂公式定義7問。指定数値の補助検算は別の法令改正照合件数に加算しない。単純再確認0、ID初回時期未確定。"
+    "reviewNote": "新改訂公式定義7問。指定数値の補助検算は別の法令改正照合件数に加算しない。単純再確認0、ID初回時期未確定。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
@@ -4355,7 +4355,7 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料の抵当権設定の登記事項は、原則として土地の登記記録の権利部（乙区）に記録される。正しければ〇、誤っていれば×を選びなさい。\n〈金融機関の抵当権設定登記〉\n項目 / 条件\n対象 / Aさんの所有権の登記がある通常の土地1筆\n予定する登記 / 銀行を抵当権者とする抵当権設定登記\n前提 / 抵当権設定の要件は満たされ、適法に申請されるものとする\n範囲 / 記録する区分を問う。設定の効力発生時点や登記申請手続は問わない\n独自設例。法令基準日は2026年4月1日。申請義務・期限等の改正事項は今回の出題対象外。",
+    "question": "不動産登記において、抵当権設定の登記事項は、原則として登記記録の権利部（乙区）に記録される。",
     "choices": [
       "〇 正しい",
       "× 誤り"
@@ -4365,7 +4365,7 @@ const QUESTIONS = [
     "topic": "金融機関の抵当権設定登記",
     "sourceUrl": "https://www.moj.go.jp/MINJI/minji02",
     "id": "fp3-083",
-    "revision": 3,
+    "revision": 4,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
@@ -4378,9 +4378,9 @@ const QUESTIONS = [
     ],
     "sourceLabel": "法務省「不動産登記のABC」・法務局の登記記録区分案内／不動産登記規則第4条第4項（区分のみの限定確認）",
     "sourceCheckedDate": "2026-10-24",
-    "contentReview": "20261024_selected_official_sources_ai_scoped_human_review_pending",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
-    "reviewNote": "法務省の不動産登記案内に示された甲区・乙区・表題部の区分と、不動産登記規則第4条第4項の限定論点をAI支援で照合。法務局個別ページは取得環境によって本文閲覧が制限されるため法務省の案内も併記。2026年4月1日までの全改正・申請期限・全規則条文の包括的点検、人手監修は未了。"
+    "reviewNote": "法務省の不動産登記案内に示された甲区・乙区・表題部の区分と、不動産登記規則第4条第4項の限定論点をAI支援で照合。法務局個別ページは取得環境によって本文閲覧が制限されるため法務省の案内も併記。2026年4月1日までの全改正・申請期限・全規則条文の包括的点検、人手監修は未了。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
@@ -7530,60 +7530,60 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "資料のA社が通常の労災保険料を納める際、従業員給与から保険料の半額を控除し、残り半額を事業主が負担するのが原則である。\n〈労災保険料の負担関係〉\n項目 / 内容\n事業所 / 労災保険適用事業所のA社\n対象者 / A社に雇用される労働者\n対象の保険料 / 通常の労災保険料\n特別加入 / 対象に含めない\n法令基準日：2026年4月1日。資料・人物・金額は独自の仮定。",
+    "question": "労働者災害補償保険（労災保険）の保険料は、原則として事業主と労働者が折半して負担する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "×。通常の労災保険料は事業主が全額負担します。労働者と事業主の双方が負担する雇用保険料とは区別します。",
+    "explanation": "労災保険の保険料は原則として事業主が全額を負担します。事業主と労働者の双方が保険料を負担する雇用保険と混同しないことが重要です。",
     "topic": "労災保険料の負担",
-    "createdVersion": 9,
-    "revision": 2,
-    "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
-    "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
-    "id": "fp3-121",
-    "contentReview": "v110_public_insurance_pension_scoped_migration",
-    "choiceExplanations": [
-      "不適切。通常の労災保険料を労働者と折半する制度ではありません。",
-      "正解。労災保険料は事業主の全額負担です。"
-    ],
-    "sourceUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/hoken/tokusetusaito/about.html",
-    "sourceLabel": "厚生労働省：労働保険料の負担",
-    "additionalSourceUrls": [],
-    "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.110：本人/世帯・加入区分・対象年度・支払者・全選択肢・解説・資料を公式一次資料と限定照合。2026年4月1日以後の未対象の改正を適用せず、全例外・約款・包括監修は未完了。"
-  },
-  {
-    "level": "3",
-    "category": "ライフプランニングと資金計画",
-    "format": "true_false",
-    "question": "Aさんの2026年度の学生納付特例の所得審査では、本人の所得120万円に父母の所得を合算して判定する。\n〈学生納付特例の申請条件〉\n項目 / 内容\n申請年度 / 2026年度（2026年4月～2027年3月）\n本人 / 国内居住・21歳・対象校の学生\n年金加入 / 国民年金第1号被保険者\n本人の2025年所得 / 120万円（収入額ではない）\n扶養親族等・社会保険料控除等 / なし\n父母の2025年所得合計 / 800万円\n法令基準日：2026年4月1日。資料・人物・金額は独自の仮定。",
-    "choices": [
-      "〇 正しい",
-      "× 誤り"
-    ],
-    "answer": 1,
-    "explanation": "×。2026年度の通常の申請では本人の2025年所得を確認します。扶養親族等・社会保険料控除等がない与件の基準は128万円で、120万円は基準以下です。父母の所得800万円は合算しません。申請に基づく承認が必要で、所得条件を満たすだけで自動適用される制度ではありません。",
-    "topic": "学生納付特例・本人所得と年度",
     "createdVersion": 9,
     "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
+    "id": "fp3-121",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
+    "choiceExplanations": [
+      "不適切。労災保険料を労働者と事業主が折半するのではありません。",
+      "正解。労災保険料は原則として事業主の全額負担です。"
+    ],
+    "sourceUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/hoken/tokusetusaito/about.html",
+    "sourceLabel": "厚生労働省：労働保険料の負担",
+    "additionalSourceUrls": [],
+    "sourceCheckedDate": "2026-10-14",
+    "reviewNote": "Ver.110：本人/世帯・加入区分・対象年度・支払者・全選択肢・解説・資料を公式一次資料と限定照合。2026年4月1日以後の未対象の改正を適用せず、全例外・約款・包括監修は未完了。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
+  },
+  {
+    "level": "3",
+    "category": "ライフプランニングと資金計画",
+    "format": "true_false",
+    "question": "国民年金の学生納付特例制度では、学生本人に加え、父母の前年所得も合算して所得基準を判定する。",
+    "choices": [
+      "〇 正しい",
+      "× 誤り"
+    ],
+    "answer": 1,
+    "explanation": "学生納付特例制度の所得審査では、原則として申請する学生本人の前年所得を基に判定します。父母などの所得を合算する制度ではありません。申請と承認を経て保険料の納付が猶予されます。",
+    "topic": "学生納付特例・本人所得と年度",
+    "createdVersion": 9,
+    "revision": 4,
+    "lawReferenceDate": "2026-04-01",
+    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
+    "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-122",
-    "contentReview": "v110_public_insurance_pension_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "sourceUrl": "https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html",
     "sourceName": "制度確認用の公的資料",
     "sourceLabel": "日本年金機構：学生納付特例",
     "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.110：本人/世帯・加入区分・対象年度・支払者・全選択肢・解説・資料を公式一次資料と限定照合。2026年4月1日以後の未対象の改正を適用せず、全例外・約款・包括監修は未完了。",
+    "reviewNote": "Ver.110：本人/世帯・加入区分・対象年度・支払者・全選択肢・解説・資料を公式一次資料と限定照合。2026年4月1日以後の未対象の改正を適用せず、全例外・約款・包括監修は未完了。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。",
     "choiceExplanations": [
-      "不適切。学生納付特例は本人の前年所得で審査し、父母の所得は合算しません。",
-      "正解。本人120万円は与件の基準128万円以下であり、父母の所得の多寡は問われません。"
+      "不適切。学生納付特例の審査では父母の所得を合算しません。",
+      "正解。原則として学生本人の所得で判定されます。"
     ],
     "additionalSourceUrls": [
       "https://www.nenkin.go.jp/service/kokunen/menjo/20150402-01.html"
@@ -7845,91 +7845,91 @@ const QUESTIONS = [
     "level": "3",
     "category": "リスク管理",
     "format": "true_false",
-    "question": "資料の養老保険では、期間中に死亡した場合は死亡保険金、満期時に生存している場合は満期保険金を受け取れる。\n〈養老保険の支払事由〉\n項目 / 条件\n契約 / 定額型の養老保険主契約\n保険期間 / 20年\n死亡保険金／満期保険金 / 各500万円\n除外条件 / 解約・失効・高度障害保険金支払・特約なし\n法令基準日：2026年4月1日。金額・契約条件は学習用の独自設例。\n主契約の基本的な仕組みを問う。商品別の約款・引受条件・全支払要件の包括確認ではない。",
+    "question": "養老保険では、保険期間内に被保険者が死亡した場合に死亡保険金が支払われ、満期時に生存している場合に満期保険金が支払われる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "〇。養老保険は期間内の死亡と満期時の生存を別の給付事由とします。死亡保険金と満期保険金を同じ被保険者について二重に受け取る仕組みではありません。",
+    "explanation": "養老保険は死亡保障と満期時の生存保障を備えています。保険期間内に死亡した場合は死亡保険金が、満期時に生存している場合は満期保険金が支払われます。",
     "topic": "養老保険の支払事由",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-131",
-    "contentReview": "v114_life_insurance_design_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "choiceExplanations": [
-      "正解。死亡時と満期生存時の給付事由を正しく区別しています。",
-      "不適切。養老保険は満期生存時の給付も備えます。"
+      "正解。養老保険は死亡時と満期生存時でそれぞれ給付事由を定めています。",
+      "不適切。満期生存時の保険金が支払われない定期保険とは異なります。"
     ],
     "sourceUrl": "https://www.jili.or.jp/knows_learns/kind/main/38.html",
     "additionalSourceUrls": [],
     "sourceLabel": "生命保険文化センター：主契約・受取方法・解約/貸付の基本説明",
     "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.114：独自設例の条件、正答・全選択肢理由・単位・資料表を限定照合。公表日未記載の一般説明は確認日と区別。商品別約款・税務・法令全体・包括監修は未完了。"
+    "reviewNote": "Ver.114：独自設例の条件、正答・全選択肢理由・単位・資料表を限定照合。公表日未記載の一般説明は確認日と区別。商品別約款・税務・法令全体・包括監修は未完了。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
     "category": "リスク管理",
     "format": "true_false",
-    "question": "資料の収入保障保険では、一時金の受取額は年金形式で受け取る場合の合計より少なくなる。\n〈収入保障保険の受取方法〉\n項目 / 条件\n選択可能な受取方法 / 年金形式、または一時金\n年金形式の受取総額 / 1,200万円（本問の提示額）\n一時金 / 所定の年金現価換算により1,100万円（本問の提示額）\n比較範囲 / 税引前の契約給付額。換算利率の算出は問わない\n法令基準日：2026年4月1日。金額・契約条件は学習用の独自設例。\n主契約の基本的な仕組みを問う。商品別の約款・引受条件・全支払要件の包括確認ではない。",
+    "question": "収入保障保険の死亡保険金を一時金で受け取る場合、一般に年金形式で受け取る場合の受取総額よりも少なくなる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "〇。提示額では1,100万円＜1,200万円です。一時金は将来の年金を現価に換算した額で、単純な年金合計と区別します。数値は独自の仮定であり、具体的な換算額・率は契約によります。",
+    "explanation": "収入保障保険の死亡保険金を一時金で受け取る場合、将来受け取る年金を現在の価値に換算して金額を算定するため、一般に年金形式で受け取る場合の総額より少なくなります。具体的な額は契約内容によります。",
     "topic": "収入保障保険の受取方法",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-132",
-    "contentReview": "v114_life_insurance_design_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "choiceExplanations": [
-      "正解。与件の一時金1,100万円は年金合計1,200万円より100万円少額です。",
-      "不適切。一時金と将来の年金合計が必ず等額になるわけではありません。"
+      "正解。一時金は一般に将来の年金受取総額を現在価値に換算した金額となります。",
+      "不適切。一時金と将来の年金受取総額が必ず等しいわけではありません。"
     ],
     "sourceUrl": "https://www.jili.or.jp/knows_learns/kind/main/40.html",
     "additionalSourceUrls": [],
     "sourceLabel": "生命保険文化センター：主契約・受取方法・解約/貸付の基本説明",
     "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.114：独自設例の条件、正答・全選択肢理由・単位・資料表を限定照合。公表日未記載の一般説明は確認日と区別。商品別約款・税務・法令全体・包括監修は未完了。"
+    "reviewNote": "Ver.114：独自設例の条件、正答・全選択肢理由・単位・資料表を限定照合。公表日未記載の一般説明は確認日と区別。商品別約款・税務・法令全体・包括監修は未完了。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
     "category": "リスク管理",
     "format": "true_false",
-    "question": "資料の確定年金では、被保険者が死亡した後も残り7回分に対応する年金または所定の一時金を受取人が受け取れる。\n〈確定年金と死亡後の残期間〉\n項目 / 条件\n契約 / 10年確定年金\n支払回数 / 年1回、合計10回\n死亡時点 / 3回の年金を受領済み。第4回の支払前に死亡\n死亡後 / 残期間相当の年金または一時金を所定の受取人へ支払う契約\n法令基準日：2026年4月1日。金額・契約条件は学習用の独自設例。\n主契約の基本的な仕組みを問う。商品別の約款・引受条件・全支払要件の包括確認ではない。",
+    "question": "確定年金では、年金受取期間中に被保険者が死亡した場合でも、残りの確定期間に対応する年金などが所定の受取人に支払われる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "〇。確定年金は生死にかかわらず所定期間の給付を保証します。10回中3回受取済みなので残りは7回分です。一時金は年金合計と常に同額とせず所定の換算によります。公的年金の加入月数計算ではありません。",
+    "explanation": "確定年金は、年金受取期間中の被保険者の生死にかかわらず、所定の一定期間にわたり給付する年金保険です。死亡時には残りの確定期間に対応する年金または所定の一時金を受取人が受け取る仕組みです。",
     "topic": "確定年金と死亡後の残期間",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-133",
-    "contentReview": "v114_life_insurance_design_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "choiceExplanations": [
-      "正解。契約上の10回から受領済み3回を引いた7回分に対応する給付です。",
-      "不適切。生存中だけ支払う年金と確定年金を混同しています。"
+      "正解。確定年金では被保険者の死亡後も残りの確定期間の給付が続きます。",
+      "不適切。被保険者の生存のみを条件とする終身年金などと区別します。"
     ],
     "sourceUrl": "https://www.jili.or.jp/knows_learns/kind/main/30.html",
     "additionalSourceUrls": [],
     "sourceLabel": "生命保険文化センター：主契約・受取方法・解約/貸付の基本説明",
     "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.114：独自設例の条件、正答・全選択肢理由・単位・資料表を限定照合。公表日未記載の一般説明は確認日と区別。商品別約款・税務・法令全体・包括監修は未完了。"
+    "reviewNote": "Ver.114：独自設例の条件、正答・全選択肢理由・単位・資料表を限定照合。公表日未記載の一般説明は確認日と区別。商品別約款・税務・法令全体・包括監修は未完了。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
@@ -8497,7 +8497,7 @@ const QUESTIONS = [
     "level": "3",
     "category": "タックスプランニング",
     "format": "true_false",
-    "question": "国内銀行の普通預金利息は、原則として支払時の源泉徴収によって納税が完結するため、確定申告で給与所得と合算して税額を精算することはできない。\n〈普通預金利息の課税資料〉\n項目 / 内容\n所得区分 / 利子所得\n所得税等の税率 / 15.315％\n地方税の税率 / 5％\n原則の課税方式 / 源泉分離課税\n特定公社債等の利子や非課税制度などは別途取り扱う。",
+    "question": "国内銀行の普通預金の利息は、原則として源泉分離課税の対象となり、確定申告で給与所得と合算して課税することはできない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
@@ -8506,13 +8506,13 @@ const QUESTIONS = [
     "explanation": "〇。国内預貯金の利子は原則として、所得税および復興特別所得税15.315％と地方税5％が源泉徴収され、それにより納税が完結する源泉分離課税です。普通預金利息を給与所得と合算して確定申告することはできません。特定公社債等や非課税制度は別です。",
     "topic": "源泉徴収・年末調整・確定申告",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-151",
-    "contentReview": "v87_withholding_year_end_adjustment_return_scoped_primary_review",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "choiceExplanations": [
       "正解。普通預金利息は原則として源泉分離課税で納税が完結します。",
       "誤り。給与所得の源泉徴収のように年末調整・確定申告で精算する仕組みではありません。"
@@ -8521,36 +8521,36 @@ const QUESTIONS = [
     "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1310.htm",
     "sourceLabel": "国税庁：No.1310 利息を受け取ったとき",
     "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.87：給与の源泉徴収と年末調整、給与所得者の確定申告基準、普通預金利息の源泉分離課税を初回公式照合。包括監修未完了。"
+    "reviewNote": "Ver.87：給与の源泉徴収と年末調整、給与所得者の確定申告基準、普通預金利息の源泉分離課税を初回公式照合。包括監修未完了。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
     "category": "タックスプランニング",
     "format": "true_false",
-    "question": "資料の公的年金等に係る雑所得は、老齢年金の収入金額から給与所得控除額を差し引いて計算する。正しければ〇、誤っていれば×を選びなさい。\n〈老齢年金に用いる控除〉\n項目 / 条件\n対象者・年分 / 日本の居住者である個人Aさん、2026年分\n年金の種類 / 国民年金・厚生年金の老齢年金。遺族年金・障害年金や生命保険契約の個人年金は扱わない\n対象の段階 / 源泉徴収前の公的年金等収入から、その所得金額を求める段階\n比較する控除 / 給与所得控除と公的年金等控除。具体的な控除額や税額は問わない\n法令基準日2026年4月1日。資料は独自の設例。指定する計算段階を確認すること。",
+    "question": "所得税において、公的年金等に係る雑所得は、原則として公的年金等の収入金額から給与所得控除額を差し引いて計算する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "老齢年金については、公的年金等の収入から公的年金等控除を差し引くのが基本です。給与所得控除との置き換えはできません。公的年金等控除の具体額は年齢・年金収入・他の所得などの条件で判断するため、今回は定額を提示していません。所得金額と源泉徴収額・年金振込額も区別します。",
+    "explanation": "公的年金等に係る雑所得は、公的年金等の収入金額から公的年金等控除額を差し引いて計算します。給与所得控除は給与所得に用いる控除であり、両者は別のものです。",
     "topic": "老齢年金に用いる控除",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-152",
-    "contentReview": "v130_income_retirement_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "choiceExplanations": [
-      "不適切。給与所得控除を使うという部分が誤りです。",
-      "正解。公的年金等に係る雑所得では、公的年金等控除を使います。"
+      "不適切。公的年金等控除額ではなく給与所得控除額を差し引くという点が誤りです。",
+      "正解。公的年金等に係る雑所得は公的年金等控除額を使って計算します。"
     ],
     "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm",
     "sourceLabel": "国税庁：給与・年金・退職所得の基本計算",
     "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂公式主要事項4/指定条件内部検算2。控除額の計算と所得金額/税額を区別。全改正・条文全文・全例外の包括監修ではない。"
+    "reviewNote": "新改訂公式主要事項4/指定条件内部検算2。控除額の計算と所得金額/税額を区別。全改正・条文全文・全例外の包括監修ではない。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
@@ -8589,7 +8589,7 @@ const QUESTIONS = [
     "level": "3",
     "category": "タックスプランニング",
     "format": "true_false",
-    "question": "資料の固定資産税は地方税である。一般に市町村が課税するが、東京都23区内では都が都税として課税する取扱いがあり、国税ではない。正しければ〇、誤っていれば×を選びなさい。\n〈固定資産税の課税主体〉\n項目 / 条件\n比較する地域 / 通常の市町村と、東京都23区内\n対象とする税 / 土地・家屋に係る固定資産税\n問う内容 / 国税/地方税の区分と、東京都23区の課税主体\n範囲 / 評価額・税率・住宅用地の軽減計算は問わない\n法令基準日は2026年4月1日。地域による課税主体を区別する基本事項の設問。",
+    "question": "固定資産税は地方税であり、原則として市町村が課税するが、東京都の特別区内の土地・家屋については都が課税する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
@@ -8598,13 +8598,13 @@ const QUESTIONS = [
     "explanation": "固定資産税は地方税です。市町村が課税する基本と、東京都23区内の都による課税を区別します。「都が課税する」から国税になるという理解は誤りです。",
     "topic": "固定資産税の課税主体",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-154",
-    "contentReview": "v132_tax_classification_documents_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "choiceExplanations": [
       "正解。固定資産税は地方税で、23区内の土地・家屋は都が都税として課税します。",
       "不適切。都税として課税しても国税に変わるわけではなく、資料の説明は正しい記述です。"
@@ -8615,7 +8615,7 @@ const QUESTIONS = [
     ],
     "sourceLabel": "国税庁・東京都主税局の基本事項限定照合",
     "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂公式主要事項4/既存主要論点再確認1を分離。医療費の旧確認論点は重複加算せず、新改訂の健康増進薬品の誤答根拠を確認。法令全文・全例外は未確認。"
+    "reviewNote": "新改訂公式主要事項4/既存主要論点再確認1を分離。医療費の旧確認論点は重複加算せず、新改訂の健康増進薬品の誤答根拠を確認。法令全文・全例外は未確認。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
@@ -8845,25 +8845,25 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料のように所定の要件を満たす場合、定期建物賃貸借の期間を6か月とすることも認められる。正しければ〇、誤っていれば×を選びなさい。\n〈6か月の定期建物賃貸借〉\n項目 / 条件\n対象 / 個人が新たに借りる居住用建物。旧契約からの切替えではない\n予定する期間 / 6か月。期間の始めと終わりを契約で定める\n予定する契約 / 更新がない旨を定めた定期建物賃貸借契約\n締結方法 / 今回は紙の書面で契約し、賃貸人は契約書とは別に事前説明文書を交付して必要な説明を行うものとする\n範囲 / 所定の手続を満たす前提で、6か月の期間設定と更新の有無を問う。中途解約や終了通知の期間計算は問わない\n独自設例。法令基準日は2026年4月1日。資料の前提に従い、問われた範囲を判断する。",
+    "question": "定期建物賃貸借は、所定の契約方式や事前説明等の要件を満たせば、契約期間を6か月と定めることができる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "借地借家法第38条第1項により、要件を満たす定期建物賃貸借には、普通建物賃貸借の「1年未満なら期間の定めがないとみなす」同法第29条第1項を適用しません。そのため6か月の契約期間も設定できます。資料のように更新がない旨の書面契約と、契約前に契約書とは別の説明文書を交付して行う説明などが必要です。期間が1年未満なら満了の終了通知は不要ですが、契約前の説明義務まで免除されるわけではありません。満了後の継続は自動更新ではなく当事者の合意による再契約です。",
+    "explanation": "定期建物賃貸借には、通常の建物賃貸借における1年未満の契約期間を期間の定めがないとみなす規定が適用されません。そのため、所定の方式・事前説明などを満たせば6か月の契約期間も有効に設定できます。",
     "topic": "6か月の定期建物賃貸借",
     "createdVersion": 9,
-    "revision": 3,
+    "revision": 4,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-162",
-    "contentReview": "20261024_scoped_official_rule_check_ai_assisted",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "choiceExplanations": [
-      "正解。定期建物賃貸借では1年未満の期間も有効に定められます。",
-      "不適切。所定の要件を満たす定期建物賃貸借まで、6か月の期間設定が無効になるわけではありません。"
+      "正解。定期建物賃貸借では所定の要件を満たせば1年未満の契約期間も認められます。",
+      "不適切。普通建物賃貸借の1年未満の期間に関する原則を、定期建物賃貸借へそのまま当てはめることはできません。"
     ],
     "sourceUrl": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000060.html",
     "additionalSourceUrls": [
@@ -8872,7 +8872,7 @@ const QUESTIONS = [
     ],
     "sourceLabel": "国土交通省：定期建物賃貸借Q&A（借地借家法第29条・第38条と限定照合）",
     "sourceCheckedDate": "2026-10-24",
-    "reviewNote": "借地借家法29条1項・38条と国交省Q&Aの契約前説明・1年未満の満了通知を限定照合。対象条項・公開Q&Aに限定したAI支援点検であり、全改正・経過措置・法令全文の包括監査および資格保有運営者による人手監修は未了。"
+    "reviewNote": "借地借家法29条1項・38条と国交省Q&Aの契約前説明・1年未満の満了通知を限定照合。対象条項・公開Q&Aに限定したAI支援点検であり、全改正・経過措置・法令全文の包括監査および資格保有運営者による人手監修は未了。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
@@ -8912,25 +8912,25 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料で、買主が同意していれば、宅地建物取引士でない営業担当者だけによる説明で、宅地建物取引業法上の重要事項説明の義務を満たす。正しければ〇、誤っていれば×を選びなさい。\n〈重要事項説明を行う者〉\n項目 / 条件\n取引 / 宅地建物取引業者が、日本国内の宅地売買を媒介する\n買主 / 宅地建物取引業者ではない個人Aさん\n予定する説明 / 契約成立前の、宅地建物取引業法上の重要事項説明\n担当者 / 宅地建物取引士でない営業担当者だけが説明し、宅地建物取引士による説明は行わない\n範囲 / 説明を行う者の資格要件を問う。電子書面やIT重説を使うこと自体の可否は問わない\n独自設例。法令基準日は2026年4月1日。資料の前提に従い、問われた範囲を判断する。",
+    "question": "宅地建物取引業者が宅地の売買を媒介する場合、買主が同意すれば、宅地建物取引士でない担当者だけで重要事項説明を行ってもよい。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "宅地建物取引業法第35条第1項は、宅地建物取引業者が契約成立までの間に、宅地建物取引士に重要事項を説明させることを求めています。契約当事者の買主が同意しても、宅地建物取引士でない営業担当者のみの説明では、この法定の説明義務を満たしません。重要事項説明書の交付や、所定の要件によるIT重説・電子書面の利用は、説明を行う者の資格要件をなくす制度ではありません。契約成立時の第37条書面と、契約成立前の第35条の重要事項説明も区別します。",
+    "explanation": "宅地建物取引業法上の重要事項説明は、原則として契約締結前に宅地建物取引士が行う必要があります。買主が同意しても、宅地建物取引士でない営業担当者だけで法定の説明義務を満たすことはできません。",
     "topic": "重要事項説明を行う者",
     "createdVersion": 9,
-    "revision": 3,
+    "revision": 4,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-164",
-    "contentReview": "20261024_selected_official_sources_ai_scoped_human_review_pending",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "choiceExplanations": [
-      "不適切。買主の同意だけで、宅地建物取引士による重要事項説明を省略することはできません。",
-      "正解。資料の重要事項説明は宅地建物取引士が行う必要があり、無資格の営業担当者だけで代えることはできません。"
+      "不適切。買主の同意によって宅地建物取引士による重要事項説明が不要になるわけではありません。",
+      "正解。重要事項説明を行う者には宅地建物取引士の資格が求められます。"
     ],
     "sourceUrl": "https://www.mlit.go.jp/totikensangyo/const/1_6_bt_000268.html",
     "additionalSourceUrls": [
@@ -8939,7 +8939,7 @@ const QUESTIONS = [
     ],
     "sourceLabel": "国土交通省：宅建業法解釈・運用（令和8年4月1日施行版の案内）、宅建業法第35条・違反事例（資格要件の限定照合）",
     "sourceCheckedDate": "2026-10-24",
-    "reviewNote": "国土交通省の2026年4月1日以降の解釈・運用案内、同省の第35条違反事例、法第35条第1項の資格要件をAI支援で限定照合。2026年4月1日の重要事項記載項目追加等の個別改正内容は本問の出題範囲外であり、法令全文・関連省令の包括検証および人手監修は未了。"
+    "reviewNote": "国土交通省の2026年4月1日以降の解釈・運用案内、同省の第35条違反事例、法第35条第1項の資格要件をAI支援で限定照合。2026年4月1日の重要事項記載項目追加等の個別改正内容は本問の出題範囲外であり、法令全文・関連省令の包括検証および人手監修は未了。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。"
   },
   {
     "level": "3",
@@ -9171,29 +9171,29 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料のAさんは、家庭裁判所への申述をしなくても、遺産分割で取得額をゼロにしたことにより法律上の相続放棄をしたことになる。正しければ〇、誤っていれば×を選びなさい。\n〈相続放棄の申述と期間〉\n項目 / 条件\n状況 / 相続開始後、共同相続人の成人Aさんが、他の相続人に遺産を受け取らないと伝えた\n遺産分割 / Aさんの取得額をゼロとする合意をした\n家庭裁判所への手続 / 相続放棄の申述はしていない\n区別する内容 / 財産を取得しない分割の合意と、民法上の相続放棄\n独自設例。法令基準日は2026年4月1日。実際の家族関係と手続の条件は資料による。",
+    "question": "相続人が遺産分割協議で財産を取得しないことに合意すれば、家庭裁判所に申述しなくても法律上の相続放棄をしたことになる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "遺産分割の結果として財産を取得しないことと、法律上の相続放棄は別です。資料では家庭裁判所への申述がないため、それだけで法律上の放棄をしたとはいえません。債務の承継も、財産を取得しないという相続人間の合意だけで当然になくなるわけではありません。",
+    "explanation": "遺産分割協議で財産を取得しないことと、法律上の相続放棄は異なります。相続放棄には家庭裁判所への申述が必要で、遺産分割協議における合意だけで相続債務から当然に免れるわけではありません。",
     "topic": "相続放棄の申述と期間",
     "createdVersion": 9,
-    "revision": 3,
+    "revision": 4,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-172",
-    "contentReview": "v139_inheritance_shares_and_renunciation_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch2",
     "sourceUrl": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html",
     "sourceLabel": "国税庁No.4132/QA（2026年4月1日法令表示）・裁判所の限定照合",
     "reviewedAt": "2026-10-13",
     "v66ReviewScope": "相続放棄の申述先・熟慮期間の起算点・期間伸長。初回公式照合時期不明。法令基準日を新たに確定するものではない。",
     "choiceExplanations": [
-      "不適切。遺産分割で取得額をゼロにする合意だけでは、法律上の相続放棄にはなりません。",
-      "正解。民法上の相続放棄には、家庭裁判所への申述が必要です。"
+      "不適切。遺産分割で取得額をゼロにすることは、法律上の相続放棄とは異なります。",
+      "正解。相続放棄には家庭裁判所への申述が必要です。"
     ],
     "additionalSourceUrls": [
       "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm",
@@ -9201,7 +9201,7 @@ const QUESTIONS = [
       "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_25/index.html"
     ],
     "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂主要点4/共通適用12/過去公式再確認4。法定相続分16問の内部分数計算を別記。全法令全文・全改正・包括監修ではない。",
+    "reviewNote": "新改訂主要点4/共通適用12/過去公式再確認4。法定相続分16問の内部分数計算を別記。全法令全文・全改正・包括監修ではない。 2026-10-25：公式公表学科問題の様式を参照して設問を独自に短文化。不要な資料を削除。AI編集による限定照合であり、人手の包括監修は未了。",
     "priorSourceReview": "v66"
   },
   {
