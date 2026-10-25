@@ -64,7 +64,7 @@ function calculate(q){
   return {expected:oneDecimal((Number(weights[1])*Number(returns[1])+Number(weights[2])*Number(returns[2]))/capital),actual:pct(q.choices[q.answer])};
  }
  const weights=txt.match(/^(?:期首投資比率|投資比率) \/ A：([0-9]+)％、B：([0-9]+)％/m);
- const returns=txt.match(/^(?:1年間の実現収益率|期待収益率) \/ A：([0-9]+)％、B：([0-9]+)％/m);
+ const returns=txt.match(/^(?:1年間の実現収益率|年間期待収益率|期待収益率) \/ A：([0-9]+)％、B：([0-9]+)％/m);
  assert.ok(weights&&returns,id+' source ratios must be present');
  assert.equal(Number(weights[1])+Number(weights[2]),100);
  return {expected:(Number(weights[1])*Number(returns[1])+Number(weights[2])*Number(returns[2]))/100,actual:pct(q.choices[q.answer])};
@@ -72,7 +72,7 @@ function calculate(q){
 for(const id of [...rentalIds,...portfolioIds]){
  const q=byId.get(id);assert.ok(q,id+' missing');
  assert.equal(q.lawReferenceDate,'2026-04-01');
- assert.equal(q.sourceCheckedDate,id==='fp3-113'?'2026-10-25':'2026-10-24');
+ assert.equal(q.sourceCheckedDate,id==='fp3-148'?'2026-10-26':id==='fp3-113'?'2026-10-25':'2026-10-24');
  assert.match(q.sourceUrl,/^https:\/\//);
  assert.equal(q.verificationStatus,'ai_scoped_arithmetic_and_public_concept_checked_human_review_pending');
  assert.match(q.reviewNote,/人手監修は未了/);
