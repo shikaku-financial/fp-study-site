@@ -533,3 +533,18 @@
   .academic-document .academic-material-notes{padding:4px 9px 7px}
   .academic-document .academic-material-note{font-size:14px;line-height:1.55;margin:4px 0}
 }
+
+/* The price model is two legible, intentionally broken lines, not an
+   arbitrarily wrapped exponent. Text content is unchanged for accessibility. */
+.fp-math-formula{
+  display:block;margin:6px 0 4px;padding:8px 10px;
+  border-left:3px solid #9ebfba;background:#f7faf9;
+  color:#1b3044;font-size:15px;line-height:1.65;
+  font-variant-numeric:tabular-nums
+}
+.fp-math-line{display:block;white-space:nowrap}
+.fp-math-prose{white-space:pre-line}
+@media(max-width:600px){
+  .fp-math-formula{font-size:14px;padding:6px 8px}
+  .fp-math-line{letter-spacing:-.015em}
+}
