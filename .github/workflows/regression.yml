@@ -67,7 +67,9 @@ jobs:
       - name: Check all site links, anchor targets and keyboard access
         run: node .ci/site-integrity-check.cjs
       - name: Check deployed audit syntax
-        run: node --check .ci/live-security-audit.cjs
+        run: |
+          node --check .ci/live-security-audit.cjs
+          node --check .ci/live-search-audit.cjs
       - name: Validate site security policies and GitHub workflow hardening
         run: node .ci/security-check.cjs
       - name: Validate Cloudflare-ready public output
