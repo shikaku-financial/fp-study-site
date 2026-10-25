@@ -66,6 +66,7 @@ async function run(engineName){
    await page.setViewportSize({width:900,height:844});
    assert.equal(await page.locator('.boki-prompt').evaluate(el=>getComputedStyle(el).fontSize),'16px','Boki desktop question matches hub');
    await page.setViewportSize({width:390,height:844});
+   await page.evaluate(()=>window.scrollTo(0,0)); // restore exam heading visibility after the responsive resize
 
    assert.equal((await saved()).active.form,form);
    const firstDeadline=(await saved()).active.deadline;
