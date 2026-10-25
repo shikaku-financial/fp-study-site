@@ -676,27 +676,27 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料の外貨資産の円換算額は、時点Aより時点Bのほうが小さい。\n〈固定外貨額の円換算〉\n項目 / 条件\n保有外貨 / 10,000米ドル（両時点で同額）\n時点A / 1米ドル＝150円\n時点B / 1米ドル＝130円\n時点・相場・資産は独自の比較用仮定で、実際の相場や商品実績ではない。法令基準日：2026年4月1日。\n外貨額の増減、利息、売買、追加投資・引出し、手数料、税額は考慮しない。",
+    "question": "Aさんは1万米ドルを保有している。為替相場が1米ドル＝150円から130円になった場合、保有米ドルの円換算額は減少する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "10,000米ドル×150円／米ドル＝1,500,000円。時点Bは1,300,000円。減少額は200,000円です。これは換算額の比較であり、実売却や確定損失の計算ではありません。",
+    "explanation": "10,000米ドル×150円／米ドル＝1,500,000円、10,000米ドル×130円／米ドル＝1,300,000円となるため、円換算額は200,000円減少します。これは換算額の比較であり、実売却や確定損失の計算ではありません。",
     "choiceExplanations": [
       "正解。外貨額×円／米ドルにより、1,500,000円から1,300,000円へ減少します。",
       "不適切。米ドル保有額が一定でも、1米ドルを換算する円額の低下で円換算額は減少します。"
     ],
     "topic": "固定外貨額の円換算",
-    "revision": 1,
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
     "sourceUrl": "https://www.boj.or.jp/about/education/oshiete/intl/g18.htm",
     "additionalSourceUrls": [],
     "sourceLabel": "日本銀行の円高・円安定義／独自仮定の換算検算",
     "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v122_fx_weighted_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "公式定義2問と内部検算11問を区別。法令改正照合は加算なし。ID初回時期未確定。"
+    "reviewNote": "公式定義2問と内部検算11問を区別。法令改正照合は加算なし。ID初回時期未確定。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "id": "fp3-018",
@@ -1859,7 +1859,7 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "資料の予定について、時期と必要資金の見積額を同じ表に整理すると資金準備の検討に役立つ。\n〈将来の出来事と必要資金〉\n項目 / 条件\n基点 / 2026年\n住宅購入予定 / 2031年（5年後）\n子の進学予定 / 2034年（8年後）\n必要資金 / それぞれの時期の見積額を別途記入\n法令基準日：2026年4月1日。人物・金額は独自の仮定。\n期間・分母・使える資金の指定条件を確認する。年金資格・税率/保険料率・融資審査・全法令の包括監修ではない。",
+    "question": "ライフイベント表には、将来予定している出来事の時期と、そのために必要な資金の見積額を記載する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
@@ -1871,14 +1871,14 @@ const QUESTIONS = [
       "正解。時期と費用を整理して将来の資金準備を検討できます。",
       "不適切。予定時期だけでなく費用の見積りも資金準備に役立ちます。"
     ],
-    "revision": 1,
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
     "sourceUrl": "https://www.jafp.or.jp/know/fp/sheet/",
     "sourceLabel": "日本FP協会の生活設計/家計定義／数値・比率は指定仮定の検算",
     "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v119_life_plan_ratios_shortfall_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "基本定義/生活設計と独自の計算仮定を確認。必要保障額の公式枠組みと指定提示額の検算を併記し、制度受給資格の確認件数とはしない。初回ID時期未確定。"
+    "reviewNote": "基本定義/生活設計と独自の計算仮定を確認。必要保障額の公式枠組みと指定提示額の検算を併記し、制度受給資格の確認件数とはしない。初回ID時期未確定。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "id": "fp3-032",
@@ -2003,17 +2003,17 @@ const QUESTIONS = [
     "level": "3",
     "category": "リスク管理",
     "format": "true_false",
-    "question": "資料の事故Bも、個人賠償責任保険に加入していれば、職務遂行に起因する事故として必ず補償される。\n〈私生活と業務の賠償事故〉\n項目 / 条件\n事故A / 休日に自転車で買い物中、過失で歩行者にけがをさせた\n事故B / 勤務先の仕事として配送中、過失で通行人にけがをさせた\n被害者 / いずれも無関係の第三者\n賠償責任 / いずれも法律上の損害賠償責任を負う\n保険 / 通常の個人賠償責任保険を検討。業務を拡張する特約なし\n法令基準日：2026年4月1日。事故・人物は独自の仮定。\n保険種目の基本区分を問う。実際の保険金支払いは、契約の被保険者・対象事故・免責・限度額などによる。個別商品約款全体の確認は行っていない。",
+    "question": "仕事として商品を配送中、過失により通行人にけがをさせた場合、通常の個人賠償責任保険に加入していれば必ず補償される。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "×。職務遂行に直接起因する事故Bは、通常の個人賠償責任保険の対象外です。業務に対応する賠償責任保険を検討します。",
+    "explanation": "職務遂行に直接起因する賠償事故は、一般的な個人賠償責任保険の補償対象外です。業務上の事故に備える賠償責任保険を検討します。",
     "topic": "個人賠償責任・私生活と職務遂行",
     "choiceExplanations": [
-      "不適切。事故Bは職務遂行に直接起因する賠償事故で、通常の個人賠償責任保険とは対象が異なります。",
-      "正解。事故Bは職務遂行に直接起因する賠償事故で、通常の個人賠償責任保険とは対象が異なります。"
+      "不適切。業務上の賠償事故を通常の個人賠償責任保険の補償対象とすることはできません。",
+      "正解。職務遂行に直接起因する事故は、通常の個人賠償責任保険の補償対象外です。"
     ],
     "sourceUrl": "https://soudanguide.sonpo.or.jp/body/q080.html",
     "sourceLabel": "日本損害保険協会：個人賠償責任保険",
@@ -2021,11 +2021,11 @@ const QUESTIONS = [
       "https://www.sonpo.or.jp/sme_insurance/liability/"
     ],
     "lawReferenceDate": "2026-04-01",
-    "revision": 1,
+    "revision": 2,
     "sourceCheckedDate": "2026-10-14",
-    "contentReview": "v111_liability_insurance_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "Ver.111：事故原因・被害者・被保険者の役割、補償の基本区分、全選択肢・解説・独自資料を限定照合。商品別の拡張特約・全免責・支払査定の包括確認は未完了。"
+    "reviewNote": "Ver.111：事故原因・被害者・被保険者の役割、補償の基本区分、全選択肢・解説・独自資料を限定照合。商品別の拡張特約・全免責・支払査定の包括確認は未完了。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "id": "fp3-037",
@@ -3784,7 +3784,7 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "資料の変動金利型住宅ローンは、適用金利が完済まで必ず固定されるので、金利上昇リスクを検討しなくてよい。\n〈変動金利の見直しと返済額〉\n項目 / 条件\n金利タイプ / 変動金利型\n契約上の金利見直し / 所定の時点で市場金利等を反映して見直す\n返済額の見直し / 適用金利の見直しとは別に契約のルールを確認\n設問の範囲 / 金利タイプの基本。5年ルール/125％上限を全商品共通としない\n法令基準日：2026年4月1日。金利・人物・条件は独自の仮定。\n基本論点の限定確認。個別契約・全法令・全改正・包括監修の完了を示すものではない。",
+    "question": "変動金利型住宅ローンでは、借入期間中の適用金利が必ず一定であるため、金利上昇による返済負担への影響を考慮する必要はない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
@@ -3794,7 +3794,7 @@ const QUESTIONS = [
     "topic": "変動金利の見直しと返済額",
     "sourceUrl": "https://www.flat35.com/hajimete/atoz/01.html",
     "id": "fp3-063",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
@@ -3804,9 +3804,9 @@ const QUESTIONS = [
     "additionalSourceUrls": [],
     "sourceLabel": "住宅金融支援機構/日本FP協会/国税庁の限定論点。実質利回りは指定数式検算",
     "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v120_remaining_life_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "現行商品の金利/統計平均は問題に転載しない。税理士制度No9203は2026-04-01基準、通達は2025-06-01記載、取得日2026-10-15と別記。実質利回りの数式検算と公式制度照合を分離。"
+    "reviewNote": "現行商品の金利/統計平均は問題に転載しない。税理士制度No9203は2026-04-01基準、通達は2025-06-01記載、取得日2026-10-15と別記。実質利回りの数式検算と公式制度照合を分離。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
@@ -3840,17 +3840,17 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "資料の大学進学計画では、入学金だけを準備すれば、授業料や通学費・生活費を見積もる必要はない。\n〈入学時費用と在学中の支出〉\n項目 / 条件\n進学予定 / 4年制大学\n入学時の支出 / 入学金・必要な初期費用\n在学中の支出 / 授業料、教材/通学費、必要な生活費\n通学形態 / 自宅通学か下宿かにより支出項目を確認\n範囲 / 費用の見積対象。全国平均額や奨学金/授業料支援資格は問わない\n法令基準日：2026年4月1日。金利・人物・条件は独自の仮定。\n基本論点の限定確認。個別契約・全法令・全改正・包括監修の完了を示すものではない。",
+    "question": "子どもの大学進学に必要な資金を準備する場合、入学金だけを見積もればよく、入学後の授業料や通学費を考慮する必要はない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "×。入学時の一時費用に加えて、在学中の授業料や通学・生活費を見積もります。自宅通学と下宿では住居費なども異なります。資料の平均額を将来の本人の必要額とせず、期間・進路・生活条件に合わせます。",
+    "explanation": "入学金など入学時の費用だけでなく、在学中の授業料、教材費、通学費、必要な生活費も見積もります。自宅通学か下宿かによっても必要な資金は異なります。",
     "topic": "入学時費用と在学中の支出",
     "sourceUrl": "https://www.jafp.or.jp/personal_finance/student/handbook/files/04.pdf",
     "id": "fp3-065",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
@@ -3860,45 +3860,45 @@ const QUESTIONS = [
     "additionalSourceUrls": [],
     "sourceLabel": "住宅金融支援機構/日本FP協会/国税庁の限定論点。実質利回りは指定数式検算",
     "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v120_remaining_life_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "現行商品の金利/統計平均は問題に転載しない。税理士制度No9203は2026-04-01基準、通達は2025-06-01記載、取得日2026-10-15と別記。実質利回りの数式検算と公式制度照合を分離。"
+    "reviewNote": "現行商品の金利/統計平均は問題に転載しない。税理士制度No9203は2026-04-01基準、通達は2025-06-01記載、取得日2026-10-15と別記。実質利回りの数式検算と公式制度照合を分離。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
     "category": "リスク管理",
     "format": "true_false",
-    "question": "資料の事故Aは、個人賠償責任保険の補償対象として検討できる。実際の支払可否は被保険者の範囲や免責事由などによる。\n〈私生活と業務の賠償事故〉\n項目 / 条件\n事故A / 休日に自転車で買い物中、過失で歩行者にけがをさせた\n事故B / 勤務先の仕事として配送中、過失で通行人にけがをさせた\n被害者 / いずれも無関係の第三者\n賠償責任 / いずれも法律上の損害賠償責任を負う\n保険 / 通常の個人賠償責任保険を検討。業務を拡張する特約なし\n法令基準日：2026年4月1日。事故・人物は独自の仮定。\n保険種目の基本区分を問う。実際の保険金支払いは、契約の被保険者・対象事故・免責・限度額などによる。個別商品約款全体の確認は行っていない。",
+    "question": "休日に自転車で買い物中、過失により歩行者にけがをさせ、法律上の損害賠償責任を負った場合、個人賠償責任保険で補償されることがある。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "〇。事故Aは私生活上の自転車事故で、他人の身体に対する法律上の賠償責任に備える個人賠償責任保険を検討します。契約範囲・免責・支払限度額などを確認する必要があります。",
+    "explanation": "個人賠償責任保険は、日常生活において他人の身体や財物に損害を与え、法律上の賠償責任を負った場合に備えるものです。実際の支払可否は被保険者の範囲、免責事由、契約内容などによります。",
     "topic": "個人賠償責任・私生活と職務遂行",
     "sourceUrl": "https://soudanguide.sonpo.or.jp/body/q080.html",
     "id": "fp3-066",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "正解。事故Aは私生活上の賠償事故として検討対象となり得ます。",
-      "不適切。事故Aは私生活上の賠償事故として検討対象となり得ます。"
+      "正解。私生活での自転車事故は、一般的な個人賠償責任保険で補償を検討できる事故です。",
+      "不適切。日常生活上の第三者に対する法律上の損害賠償責任は、個人賠償責任保険の対象となることがあります。"
     ],
     "sourceLabel": "日本損害保険協会：個人賠償責任保険",
     "additionalSourceUrls": [
       "https://www.sonpo.or.jp/sme_insurance/liability/"
     ],
     "sourceCheckedDate": "2026-10-14",
-    "contentReview": "v111_liability_insurance_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "Ver.111：事故原因・被害者・被保険者の役割、補償の基本区分、全選択肢・解説・独自資料を限定照合。商品別の拡張特約・全免責・支払査定の包括確認は未完了。"
+    "reviewNote": "Ver.111：事故原因・被害者・被保険者の役割、補償の基本区分、全選択肢・解説・独自資料を限定照合。商品別の拡張特約・全免責・支払査定の包括確認は未完了。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
     "category": "リスク管理",
     "format": "true_false",
-    "question": "資料の地震による建物の倒壊損害は、地震保険を付けていなくても、通常の火災保険の火災補償から必ず支払われる。\n〈地震による倒壊と契約条件〉\n項目 / 条件\n建物 / 本人所有の住居専用建物\n火災保険 / 建物を対象として契約\n地震保険 / 付帯していない\n事故原因 / 地震の揺れによる倒壊\n火災の発生 / なし\n拡張特約 / 地震損害を直接補償するものはない\n法令基準日：2026年4月1日。人物・金額・契約条件は独自の仮定。\n地震保険の損害区分認定、個別商品の全約款・拡張特約・実際の保険金査定は今回の確認対象外。",
+    "question": "地震の揺れによって住宅が倒壊した場合、地震保険を付帯していなくても、通常の火災保険の火災補償で倒壊損害の保険金が必ず支払われる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
@@ -3908,7 +3908,7 @@ const QUESTIONS = [
     "topic": "地震による倒壊・通常火災補償との区別",
     "sourceUrl": "https://soudanguide.sonpo.or.jp/home/q050.html",
     "id": "fp3-067",
-    "revision": 3,
+    "revision": 4,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "sourceLabel": "財務省公開資料・日本損害保険協会：火災/地震保険の基本区分",
@@ -3922,9 +3922,9 @@ const QUESTIONS = [
       "https://www.mof.go.jp/about_mof/councils/jishin_benkyoukai/proceeding/material_20260128_02.pdf"
     ],
     "sourceCheckedDate": "2026-10-14",
-    "contentReview": "v112_fire_earthquake_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "Ver.112：建物/家財、事故原因、損害保険金/費用、付帯と保険金額を限定確認。2026年1月28日資料で4月基準以前の制度を照合。個別約款・全支払条件・包括監修は未完了。"
+    "reviewNote": "Ver.112：建物/家財、事故原因、損害保険金/費用、付帯と保険金額を限定確認。2026年1月28日資料で4月基準以前の制度を照合。個別約款・全支払条件・包括監修は未完了。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
@@ -4018,35 +4018,35 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料の債券は、他の条件が同じなら要求利回りの上昇によって理論価格が下がる。\n〈固定キャッシュフローの価格〉\n項目 / 条件\n額面・償還額 / 100円\n年利子 / 2円（固定、年1回、期末払い）\n残存期間 / 1年（次回利払時に償還）\n市場の要求利回り / 年2％から年3％へ上昇\n計算モデル / 価格＝（年利子＋償還額）÷（1＋要求利回り）\n法令基準日：2026年4月1日。金額・利率・期間は独自の仮定で、実際の商品・相場を示さない。\n税金・手数料・信用状態の変化・不履行なし。数値計算の条件であり、現実の商品で元本や収益を保証する説明ではない。",
+    "question": "固定利付債では、償還額や利息などの条件が同じ場合、市場で要求される利回りが上昇すると、債券の理論価格は下落する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "要求利回り2％の価格100円に対し、3％では約99.03円。契約上の年利子2円と償還額100円は変えません。",
-    "topic": "固定キャッシュフローの価格",
+    "explanation": "固定利付債の利息と償還額が変わらない場合、将来受け取る金額をより高い利回りで割り引くほど現在価値は小さくなります。一般に要求利回りと理論価格は逆方向に動きます。",
+    "topic": "債券の利回りと価格",
     "sourceUrl": "https://market.jsda.or.jp/shijyo/saiken/saiken/index9.html",
     "id": "fp3-071",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "正解。102÷1.02＝100円から、102÷1.03≒99.03円へ下がります。",
-      "不適切。固定した受取額をより高い利回りで割り引くと、現在価値は小さくなります。"
+      "正解。将来の固定された受取額を高い利回りで割り引くと、債券の理論価格は低下します。",
+      "不適切。要求利回りの上昇は、固定キャッシュフローの現在価値を高めるものではありません。"
     ],
     "additionalSourceUrls": [],
     "sourceLabel": "JSDA/JPXの限定定義と提示条件の検算",
     "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v123_bond_cashflow_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "価格関係の公式限定照合3と指定条件内部検算8を区別。内部検算の公式枠組み参照は公式件数へ重複加算しない。法令改正照合なし。ID初回時期未確定。"
+    "reviewNote": "価格関係の公式限定照合3と指定条件内部検算8を区別。内部検算の公式枠組み参照は公式件数へ重複加算しない。法令改正照合なし。ID初回時期未確定。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料の普通株式を保有するAさんは、前年に1株60円の配当実績があり、今期も同額の配当予想が公表されているため、今期も必ず6,000円の配当を受け取れる。\n〈配当実績・予想と確定額〉\n項目 / 条件\n保有株式 / 架空の国内上場会社の普通株式100株\n前年の年間配当実績 / 1株60円（税引前）\n今期の年間配当予想 / 1株60円（予想として公表）\n今期の状態 / 業績悪化。予想は修正され得る。今期の実施配当は未確定\n除外条件 / 優先株・株式分割・特別な配当保証契約なし\n配当予想/確定の区別の限定照合。会社法の全配当規制・全決議要件や基準日時点全文を確認したものではない。\n法令基準日2026年4月1日、確認日2026年10月15日。設例・表は独自表現。\n商品定義/開示基本事項の確認であり、前年実績や配当予想は実際の企業データではない。",
+    "question": "Aさんが保有する普通株式100株について、前年の配当実績と当期の配当予想がともに1株60円なら、当期も必ず6,000円の配当金を受け取れる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
@@ -4056,7 +4056,7 @@ const QUESTIONS = [
     "topic": "配当実績・予想と確定額",
     "sourceUrl": "https://faq.jpx.co.jp/disclo/tse/web/knowledge6852.html",
     "id": "fp3-072",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
@@ -4066,9 +4066,9 @@ const QUESTIONS = [
     "additionalSourceUrls": [],
     "sourceLabel": "公式一次資料の配当/J-REIT/所得区分限定照合",
     "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v127_dividends_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂公式論点3、単純再確認0、ID初回時期未確定。法律全文/全改正未確認。金融2に加え共通配当論点の税1をまとめて点検。"
+    "reviewNote": "新改訂公式論点3、単純再確認0、ID初回時期未確定。法律全文/全改正未確認。金融2に加え共通配当論点の税1をまとめて点検。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
@@ -4102,29 +4102,29 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料のように国内株式・外国株式・債券に分散すれば、各資産が同時に下落する期間でも、元本割れは完全になくなる。\n〈分散と元本保証の違い〉\n項目 / 条件\n期首配分 / 国内株式40％、外国株式40％、債券20％\n同一期間の円建て総収益率 / 国内株式－20％、外国株式－10％、債券－3％\n期首投資総額 / 100万円\n外国資産の表示は為替変動を含む。為替損益を再加算しない。\n法令基準日：2026年4月1日。数値・資産は独自例。公式資料の図表・文章の転載ではない。\n円建て同一期間の税引前総収益率。途中の追加投資・引出し・配分変更、手数料・税、レバレッジなし。",
+    "question": "国内株式、外国株式、債券など複数の資産に分散投資をすれば、組み入れた資産が同時に値下がりしても元本割れすることはない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "資産全体の収益率は0.4×（－20）＋0.4×（－10）＋0.2×（－3）＝－12.6％。期末87.4万円。異なる資産も同時に下落する場合があり、分散を元本保証と読み替えません。",
+    "explanation": "分散投資により値動きの異なる資産を組み合わせると、一般に価格変動リスクを抑える効果が期待できます。しかし、複数の資産が同時に下落することもあり、投資元本が保証されるわけではありません。",
     "topic": "分散と元本保証の違い",
     "sourceUrl": "https://www.fsa.go.jp/policy/nisa2/invest/",
     "id": "fp3-074",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "不適切。加重平均は－12.6％であり、分散後も元本割れが生じます。",
-      "正解。40×（－0.20）＋40×（－0.10）＋20×（－0.03）＝－12.6万円。元本割れを完全にはなくせません。"
+      "不適切。分散投資によっても、複数の資産が同時に下落すれば損失が生じます。",
+      "正解。分散投資は元本保証ではないため、元本割れの可能性は残ります。"
     ],
     "additionalSourceUrls": [],
     "sourceLabel": "金融庁/総務省統計局の定義と独自指定モデルの検算",
     "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v124_diversification_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "公式定義の限定照合3/指定モデル内部検算3。公式背景の参照を重複加算しない。法令改正照合0、ID初回時期未確定。"
+    "reviewNote": "公式定義の限定照合3/指定モデル内部検算3。公式背景の参照を重複加算しない。法令改正照合0、ID初回時期未確定。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
@@ -7623,7 +7623,7 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "資料のようにiDeCoで投資信託を選んだ場合、掛金の累計額が同じでも、運用結果によって年金資産の評価額が異なることがある。\n〈iDeCoの投資信託運用〉\n項目 / 内容\n制度 / 個人型確定拠出年金（iDeCo）\n運用商品 / 価格変動のある投資信託\n投資信託の特徴 / 元本保証なし\n比較する条件 / 掛金の累計額は同額\n異なる条件 / 運用期間中の値動き・運用結果\n法令基準日：2026年4月1日。資料・人物・金額は独自の仮定。",
+    "question": "iDeCo（個人型確定拠出年金）で投資信託を運用する場合、掛金の累計額が同じでも、運用結果によって年金資産の評価額が異なることがある。",
     "choices": [
       "〇 正しい",
       "× 誤り"
@@ -7632,13 +7632,13 @@ const QUESTIONS = [
     "explanation": "〇。iDeCoは拠出した資金を加入者が選ぶ商品で運用する制度です。投資信託の評価額は値動きにより変わり、元本割れも起こり得ます。iDeCoという制度に加入したこと自体で、投資信託の元本が保証されるわけではありません。",
     "topic": "iDeCo・投資信託の運用リスク",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-124",
-    "contentReview": "v110_public_insurance_pension_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "choiceExplanations": [
       "正解。掛金累計額が同じでも投資信託の運用結果によって評価額は変わります。",
       "不適切。投資信託の元本保証を前提に、評価額が常に同じとはいえません。"
@@ -7647,7 +7647,7 @@ const QUESTIONS = [
     "sourceLabel": "国民年金基金連合会：iDeCo公式・投資信託の運用",
     "additionalSourceUrls": [],
     "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.110：本人/世帯・加入区分・対象年度・支払者・全選択肢・解説・資料を公式一次資料と限定照合。2026年4月1日以後の未対象の改正を適用せず、全例外・約款・包括監修は未完了。"
+    "reviewNote": "Ver.110：本人/世帯・加入区分・対象年度・支払者・全選択肢・解説・資料を公式一次資料と限定照合。2026年4月1日以後の未対象の改正を適用せず、全例外・約款・包括監修は未完了。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
@@ -7968,25 +7968,25 @@ const QUESTIONS = [
     "level": "3",
     "category": "リスク管理",
     "format": "true_false",
-    "question": "資料の事故Aは、施設所有（管理）者賠償責任保険で検討する事故の例である。\n〈店舗の賠償事故の原因と被害者〉\n事例 / 条件\n事故A / 店舗床の水濡れを放置し、来店客が転倒して負傷\n事故B / 販売・引渡し後の弁当の衛生上の欠陥により購入者が食中毒\n事故C / 業務中の従業員が労災事故で負傷\n事故D / 保管を引き受けた顧客のカメラを破損\n共通条件 / 事業者がそれぞれの被害者に法律上の賠償責任を負う\n法令基準日：2026年4月1日。事故・人物は独自の仮定。\n保険種目の基本区分を問う。実際の保険金支払いは、契約の被保険者・対象事故・免責・限度額などによる。個別商品約款全体の確認は行っていない。",
+    "question": "店舗の床に生じた水濡れを放置したため、来店客が転倒してけがをし、店舗が法律上の損害賠償責任を負った場合、施設所有（管理）者賠償責任保険で補償されることがある。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "〇。施設の管理不備による来店客のけがへの賠償は、施設所有（管理）者賠償責任保険を検討します。引渡し後の食品が原因の事故Bとは原因が異なります。",
-    "topic": "施設・生産物・使用者・受託財物の賠償責任",
+    "explanation": "施設所有（管理）者賠償責任保険は、施設の構造上の欠陥や管理不備などに起因する第三者への法律上の賠償責任に備える保険です。実際の支払可否は契約条件によります。",
+    "topic": "施設所有（管理）者賠償責任",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-135",
-    "contentReview": "v111_liability_insurance_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "choiceExplanations": [
-      "正解。店舗床の管理不備が原因の事故Aは施設管理に伴う賠償事故です。",
-      "不適切。施設管理の不備と引渡し後の生産物の欠陥を区別します。"
+      "正解。床の水濡れを放置した店舗の管理不備による賠償事故は、施設管理者の賠償責任保険で補償されることがあります。",
+      "不適切。店舗施設の管理不備に伴う第三者への賠償責任は、施設所有（管理）者賠償責任保険の基本的な対象です。"
     ],
     "sourceUrl": "https://www.sonpo.or.jp/sme_insurance/liability/",
     "sourceLabel": "日本損害保険協会：事業者の賠償責任保険",
@@ -7996,7 +7996,7 @@ const QUESTIONS = [
       "https://www.tokiomarine-nichido.co.jp/hojin/pdf/ippan_yakkan_20220101.pdf"
     ],
     "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.111：事故原因・被害者・被保険者の役割、補償の基本区分、全選択肢・解説・独自資料を限定照合。商品別の拡張特約・全免責・支払査定の包括確認は未完了。"
+    "reviewNote": "Ver.111：事故原因・被害者・被保険者の役割、補償の基本区分、全選択肢・解説・独自資料を限定照合。商品別の拡張特約・全免責・支払査定の包括確認は未完了。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
@@ -8172,7 +8172,7 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "日経平均株価は、東京証券取引所の全上場銘柄の株価合計を銘柄数で割るだけの、未調整の単純平均指数である。\n〈日経平均の対象と調整〉\n項目 / 条件\n参照する論点 / 日経平均株価の対象銘柄と算出方法\n対象から除外するもの / 特定日の株価、指数値、実際の除数・銘柄入替結果\n比較 / 全上場銘柄の未調整単純平均かどうかを判断\n算出方法の限定確認。2026年4月1日時点の個別銘柄一覧や全算出要領改訂履歴を照合したという意味ではない。\n法令基準日：2026年4月1日。確認日と資料公表日を区別し、基本定義・指定例の限定点検として扱う。\n設例・表は独自表現で、公式資料の文章や画像を転載しない。全商品約款や全法令改正の包括監修ではない。",
+    "question": "日経平均株価は、東京証券取引所に上場するすべての株式の株価を合計し、銘柄数で割って算出する単純平均の株価指数である。",
     "choices": [
       "〇 正しい",
       "× 誤り"
@@ -8181,13 +8181,13 @@ const QUESTIONS = [
     "explanation": "対象は東証プライム市場から選定される225銘柄です。株価換算係数や除数による調整があり、全上場株式を同じ重みで単純平均する説明は誤りです。除数の実数は時点で変わるため固定値として覚えません。",
     "topic": "日経平均の対象と調整",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-141",
-    "contentReview": "v125_funds_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "choiceExplanations": [
       "不適切。選定された225銘柄が対象で、全上場銘柄の未調整単純平均ではありません。",
       "正解。選定225銘柄の株価に株価換算係数の調整を行い、合計を除数で割って算出します。"
@@ -8198,13 +8198,13 @@ const QUESTIONS = [
     ],
     "sourceLabel": "公式発行元の基本定義・費用・取引方法の限定照合",
     "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂公式定義7問。指定数値の補助検算は別の法令改正照合件数に加算しない。単純再確認0、ID初回時期未確定。"
+    "reviewNote": "新改訂公式定義7問。指定数値の補助検算は別の法令改正照合件数に加算しない。単純再確認0、ID初回時期未確定。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料のETFは、取引所の取引時間中に市場価格で売買するため、通常の株式と同様に指値や成行の注文を出すことができる。\n〈ETFの注文と約定〉\n項目 / 条件\n商品 / 東京証券取引所に上場する架空ETF\n市場価格の例 / 同一取引日の時点A：1口1,000円、時点B：1口1,020円\n注文条件 / 取引時間中で注文受付可能。売買停止・システム障害等はない\n時刻・取引時間の具体的な制度変更を問わず、注文方法の基本を限定確認。価格は独自仮定。\n法令基準日：2026年4月1日。確認日と資料公表日を区別し、基本定義・指定例の限定点検として扱う。\n設例・表は独自表現で、公式資料の文章や画像を転載しない。全商品約款や全法令改正の包括監修ではない。",
+    "question": "上場投資信託（ETF）は、取引所の取引時間中に市場価格で売買でき、通常の株式と同様に指値注文や成行注文ができる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
@@ -8213,13 +8213,13 @@ const QUESTIONS = [
     "explanation": "ETFには市場での需給で変わる取引価格があります。指値は希望価格を指定する注文、成行は価格を指定しない注文です。注文を出せることと、希望価格で必ず約定することは別で、基準価額での約定も保証されません。",
     "topic": "ETFの注文と約定",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-142",
-    "contentReview": "v125_funds_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "choiceExplanations": [
       "正解。ETFは取引所で市場価格により売買でき、指値・成行等の注文方法が使えます。",
       "不適切。通常の非上場投資信託と同じ価格決定方式に限定されるわけではありません。"
@@ -8230,31 +8230,31 @@ const QUESTIONS = [
     ],
     "sourceLabel": "公式発行元の基本定義・費用・取引方法の限定照合",
     "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂公式定義7問。指定数値の補助検算は別の法令改正照合件数に加算しない。単純再確認0、ID初回時期未確定。"
+    "reviewNote": "新改訂公式定義7問。指定数値の補助検算は別の法令改正照合件数に加算しない。単純再確認0、ID初回時期未確定。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料のETFでは、1日に1回公表される基準価額と取引所の市場価格が常に一致するため、取引時間中の市場価格は動かない。\n〈基準価額と市場価格〉\n項目 / 条件\n商品 / 取引所に上場する架空ETF\n直近公表された基準価額 / 前日評価時点、1口当たり1,005円\n当日の市場価格 / 時点A：1口1,000円、時点B：1口1,020円\n時点の注意 / 前日基準価額と当日市場価格は同一時刻の評価ではない\n口数単位はすべて1口当たり。1万口当たりの表示と混同しない。架空価格で実データではない。\n法令基準日：2026年4月1日。確認日と資料公表日を区別し、基本定義・指定例の限定点検として扱う。\n設例・表は独自表現で、公式資料の文章や画像を転載しない。全商品約款や全法令改正の包括監修ではない。",
+    "question": "上場投資信託（ETF）の市場価格は、基準価額と常に一致するため、取引所の取引時間中に変動することはない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "ETFの基準価額は純資産に基づく値、市場価格は取引所での需給等で決まる値です。両者は乖離する場合があります。資料は公表時点が異なるので、この差だけで同時点のプレミアムや裁定利益を断定しません。",
+    "explanation": "ETFの基準価額は投資信託の純資産を基に算出される一方、市場価格は取引所の需給などによって決まります。両者は一致しない場合があり、市場価格は取引時間中に変動します。",
     "topic": "基準価額と市場価格",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-143",
-    "contentReview": "v125_funds_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "choiceExplanations": [
-      "不適切。市場価格は取引時間中に動き、基準価額との一致は保証されません。",
-      "正解。基準価額の公表頻度と市場価格の値動きは別です。資料でも市場価格は1,000円から1,020円へ動いています。"
+      "不適切。ETFの市場価格は取引中に変動し、基準価額と常に一致するわけではありません。",
+      "正解。基準価額と市場価格は異なる仕組みで決まるため、市場価格は取引時間中に変動します。"
     ],
     "sourceUrl": "https://www.jpx.co.jp/faq/listed_product.html",
     "additionalSourceUrls": [
@@ -8262,37 +8262,39 @@ const QUESTIONS = [
     ],
     "sourceLabel": "公式発行元の基本定義・費用・取引方法の限定照合",
     "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂公式定義7問。指定数値の補助検算は別の法令改正照合件数に加算しない。単純再確認0、ID初回時期未確定。"
+    "reviewNote": "新改訂公式定義7問。指定数値の補助検算は別の法令改正照合件数に加算しない。単純再確認0、ID初回時期未確定。 2026-10-25：公式学科公表問題の設問様式を参照した独自の短文設問へ改訂。非必須資料を撤去し、正答は保持。全問の人手監修ではない。"
   },
   {
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料の2債券では、要求利回りの上昇による理論価格の下落率は、残存4年の方が残存1年より小さい。\n〈残存期間と理論価格変化〉\n項目 / 条件\n共通の額面・償還額 / 100円\n共通の年利子 / 2円（固定、各年末払い）\n残存期間 / 短期債1年、長期債4年\n要求利回り / 両債券とも年2％から年3％へ上昇\n評価モデル / 各年利子の割引現在価値の合計＋償還額の割引現在価値\n固定利付・満期一括償還、途中償還権なし。各年の割引率は同じと仮定する。\n法令基準日：2026年4月1日。金額・利率・期間は独自の仮定で、実際の商品・相場を示さない。\n税金・手数料・信用状態の変化・不履行なし。数値計算の条件であり、現実の商品で元本や収益を保証する説明ではない。",
+    "question": "個人向け国債の「変動10年」は、発行時に決まった適用利率が満期まで変わらない固定金利型の商品である。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "価格P＝Σ（t＝1～n）2÷（1＋y）^t＋100÷（1＋y）^n。y＝0.02でP＝100円。y＝0.03でn＝1は約99.0291円、n＝4は約96.2829円です。下落率は約0.9709％と約3.7171％。この比較は固定された提示条件の計算であり、利率や信用条件の違う全商品で同じ関係を保証するものではありません。",
-    "topic": "残存期間と理論価格変化",
+    "explanation": "個人向け国債の「変動10年」は、半年ごとに適用利率が見直される変動金利型の商品です。一方、「固定5年」と「固定3年」は発行時に設定された適用利率が満期まで変わりません。",
+    "topic": "個人向け国債の金利タイプ",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_mof_product_rules_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-144",
-    "contentReview": "v123_bond_cashflow_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "choiceExplanations": [
-      "不適切。1年債は約0.97％、4年債は約3.72％の下落なので、4年債の方が大きくなります。",
-      "正解。上昇前はどちらも100円、上昇後は1年債約99.03円、4年債約96.28円。提示条件では4年債の方が下落率は大きいです。"
+      "不適切。「変動10年」の適用利率は半年ごとに見直されるため、満期まで固定されません。",
+      "正解。「変動10年」は変動金利型であり、固定金利型は「固定5年」「固定3年」です。"
     ],
-    "sourceUrl": "https://market.jsda.or.jp/shijyo/saiken/saiken/index9.html",
-    "additionalSourceUrls": [],
-    "sourceLabel": "JSDA/JPXの限定定義と提示条件の検算",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "価格関係の公式限定照合3と指定条件内部検算8を区別。内部検算の公式枠組み参照は公式件数へ重複加算しない。法令改正照合なし。ID初回時期未確定。"
+    "sourceUrl": "https://www.mof.go.jp/jgbs/individual/kojinmuke/main/outline/",
+    "additionalSourceUrls": [
+      "https://www.mof.go.jp/jgbs/individual/kojinmuke/main/outline/hendou/"
+    ],
+    "sourceLabel": "財務省：個人向け国債の商品概要（変動10年・固定5年・固定3年）",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "2026-10-25：旧版の高度な債券価格比較をFP3級向け基礎知識へ再作問。財務省「個人向け国債の商品概要」「変動10年」を限定照合。正答・解説の人手監修は未完了。"
   },
   {
     "level": "3",

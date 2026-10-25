@@ -33,7 +33,7 @@ async function main(){
         practicalLoaded:!!document.querySelector('script[src*="practical-materials.js"]'),
         authored:QUESTIONS.filter(q=>window.__fpAcademicMaterialView.lookup(q)).length
       }));
-      assert.deepEqual(visibleAssets,{parser:'function',practicalLoaded:false,authored:347},
+      assert.deepEqual(visibleAssets,{parser:'function',practicalLoaded:false,authored:331},
         'all authored academic materials must work without loading the large practical library');
       for(const width of [320,390]){
         await page.setViewportSize({width,height:780});
@@ -42,7 +42,7 @@ async function main(){
           article.className='card';article.id='academic-mobile-fixture';
           const content=document.createElement('div');content.className='question-text';
           article.append(content);document.querySelector('main').append(article);
-          const q=QUESTIONS.find(item=>item.id==='fp3-144');
+          const q=QUESTIONS.find(item=>item.id==='fp3-003');
           window.__fpAcademicMaterialView.render(content,q);
           const table=article.querySelector('table');
           const wrap=table.closest('.material-table-wrap');
@@ -56,12 +56,12 @@ async function main(){
           };
           article.remove();return res;
         });
-        assert.deepEqual(info.headings,['項目','条件'],'bond table headings');
-        assert.equal(info.cells.length,5,'five original bond rows');
-        assert.equal(info.cells[0][1],'100円','redemption unchanged');
-        assert.equal(info.cells[1][1],'2円（固定、各年末払い）','coupon unchanged');
+        assert.deepEqual(info.headings,['項目','内容'],'bond direct-yield table headings');
+        assert.equal(info.cells.length,3,'three bond direct-yield rows');
+        assert.equal(info.cells[0][1],'90円','bond purchase price');
+        assert.equal(info.cells[1][1],'1.8％','bond coupon percentage');
         assert.ok(info.tableWidth<=info.available+2 && info.horizontalScroll<=info.available+2 &&
-          info.bodyWidth<=width+2,'bond table fits screen '+width+': '+JSON.stringify(info));
+          info.bodyWidth<=width+2,'bond yield table fits screen '+width+': '+JSON.stringify(info));
       }
       const family=await page.evaluate(()=>{
         const box=document.createElement('div'),q=QUESTIONS.find(item=>item.id==='fp3-006');
@@ -111,7 +111,7 @@ async function main(){
           }finally{staging.remove();}
           return {count,stacked,three,checkedCells,viewport:innerWidth,errors:errors.slice(0,16)};
         });
-        assert.equal(report.count,345,'345 structured source tables expected (two family-only diagrams)');
+        assert.equal(report.count,329,'329 structured source tables expected (two family-only diagrams)');
         assert.equal(report.three,5,'all five academic three-column tables audited');
         assert.ok(report.checkedCells>1800,'every academic table cell measured');
         assert.deepEqual(report.errors,[],'numeric value overflow at '+width+': '+JSON.stringify(report));
@@ -543,20 +543,6 @@ async function main(){
           const feedback=await page.locator('#feedback').innerText();
           assert.ok(feedback.replace(/\s/g,'').includes(q.explanation.replace(/\s/g,'')),'missing explanation '+q.id);
           assert.ok(feedback.includes(q.choices[q.answer]),'missing correct answer '+q.id);
-          if(q.id==='fp3-144'){
-            const formula=await page.locator('#feedback .fp-math-formula').evaluate(node=>({
-              lines:[...node.querySelectorAll('.fp-math-line')].map(line=>({
-                text:line.textContent,left:line.getBoundingClientRect().left,
-                right:line.getBoundingClientRect().right,width:line.scrollWidth,
-                client:line.clientWidth
-              })),viewport:innerWidth
-            }));
-            assert.equal(formula.lines.length,2,'bond price formula must have two intentional lines');
-            assert.ok(formula.lines[0].text.includes('^t') && formula.lines[1].text.includes('^n'),
-              'both bond formula exponents must stay attached');
-            assert.ok(formula.lines.every(line=>line.left>=0&&line.right<=formula.viewport+2&&line.width<=line.client+2),
-              'bond formula must not clip an exponent on phone: '+JSON.stringify(formula));
-          }
           assert.ok(feedback.includes(selected===q.answer?'正解です！':'不正解です'),'incorrect feedback '+q.id);
           await page.locator('#next').click();
         }

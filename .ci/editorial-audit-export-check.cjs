@@ -8,7 +8,7 @@ const {issueDetail, buildExport, renderCsv, csvCell, writeExport} = require('./e
 
 const entries = loadQuestions();
 const records = {schemaVersion:1, records:[]};
-const date = '2026-10-24';
+const date = '2026-10-25';
 const auditResult = audit(entries, records, {today:date});
 const exported = buildExport(auditResult, {today:date, commit:'a'.repeat(40)});
 assert.equal(exported.schemaVersion, 1);
