@@ -379,27 +379,27 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "資料の家計の純資産は800万円である。\n〈同一時点の資産・負債〉\n区分・項目 / 金額（万円）\n時点 / 2026年4月1日現在\n資産：預金 / 500\n資産：住宅時価 / 2,000\n負債：住宅ローン残高 / 1,700\n資料外の資産・負債はない。住宅等は提示時価、借入は同日の残高。売却費用・税額・評価差は考慮しない。\n法令基準日：2026年4月1日。金額・計算条件は独自の仮定。\n定義・指定条件の計算確認。税率・保険料率・全法令・包括監修の確認とは区別する。",
+    "question": "家計のバランスシートでは、住宅の現在の市場価格を資産、住宅ローンの借入残高を負債にそれぞれ計上し、資産合計から負債合計を差し引いて純資産を求める。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "資産合計2,500万円－負債合計1,700万円＝純資産800万円です。すべて同じ時点の残高であり、年間収入や年間返済額とは区別します。",
+    "explanation": "家計のバランスシートは特定の時点の資産と負債を整理するものです。住宅はその時点の市場価格を資産として、住宅ローンは未返済の借入残高を負債として別々に計上し、資産合計から負債合計を差し引いた額を純資産とします。住宅の購入価格や年間の返済額をそのまま用いるわけではありません。",
     "choiceExplanations": [
-      "正解。同一時点の資産から負債残高を引くと記述の純資産額になります。",
-      "不適切。負債残高を資産合計から一度控除する計算です。"
+      "正解。住宅の現在価値は資産、住宅ローン残高は負債です。両者を区分して計上し、資産合計から負債合計を差し引きます。",
+      "不適切。住宅価格からローン残高だけを控除して資産欄に記載するのではなく、資産と負債をそれぞれ記載します。"
     ],
-    "topic": "家計の純資産",
-    "revision": 1,
+    "topic": "家計のバランスシート：資産と負債",
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
     "sourceUrl": "https://www.jafp.or.jp/know/fp/sheet/",
     "additionalSourceUrls": [],
-    "sourceLabel": "日本FP協会：家計の基本定義／提示額の独立計算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v118_household_math_scoped_migration",
-    "verificationStatus": "given_assumptions_math_checked_comprehensive_audit_incomplete",
-    "reviewNote": "家計の定義は公式説明、設例数値・全誤答式は内部検算。税制改正/個別保険料率の照合件数にしない。初回ID時期未確定。"
+    "sourceLabel": "日本FP協会：家計のバランスシートの作成方法",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concepts_instead_of_numeric_tables_batch5",
+    "verificationStatus": "ai_scoped_primary_definitions_checked_human_review_pending",
+    "reviewNote": "2026-10-25：単純な数字代入・比較に偏る設問を、関連する制度・計算区分の理解を問う独自短文に改訂。日本FP協会の家計資料または建築基準法第52・53条に基づき要点を限定照合。元の資料や数値を使う旧解説を置換した。専門家による人手監修は未了。"
   },
   {
     "id": "fp3-008",
@@ -876,26 +876,26 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料の条件で、建ぺい率は50％である。正しければ〇、誤っていれば×を選びなさい。\n〈建築面積と敷地面積の比〉\n項目 / 条件\n敷地面積 / 200㎡（算定に用いる敷地面積として確定）\n建築面積 / 100㎡（算定上の値として確定）\n計算範囲 / 提示された確定面積から比率を計算する。既存建物の適法性や建築許可の可否は判定しない\n端数処理 / 必要な場合、百分率は小数第2位を四捨五入して小数第1位まで。整数で表せるものは整数表示\n面積単位は㎡、比率単位は％。図表の面積はこの設例の計算条件。法令基準日2026年4月1日。\n他の建築規制・具体的な不算入要件の適用判定は、この計算問題の範囲外。",
+    "question": "建ぺい率は、原則として敷地面積に対する建築面積の割合を示すものであり、建築物の各階の床面積を合計した延べ面積を用いる容積率とは異なる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "建築面積100㎡を敷地面積200㎡で割り、100を掛けると50％です。分母は建築面積や延べ面積ではなく敷地面積です。",
+    "explanation": "建ぺい率は原則として建築面積を敷地面積で割った割合です。一方、容積率は法令上の算定対象となる延べ面積を敷地面積で割って求めます。建築面積と延べ面積は異なるため、建ぺい率と容積率の算定に用いる面積を混同しないことが重要です。",
     "choiceExplanations": [
-      "正解。記述は正しく、建築面積100㎡を敷地面積200㎡で割り、100を掛けると50％です。分母は建築面積や延べ面積ではなく敷地面積です。",
-      "不適切。記述は正しく、建築面積100㎡を敷地面積200㎡で割り、100を掛けると50％です。分母は建築面積や延べ面積ではなく敷地面積です。"
+      "正解。建ぺい率は建築面積、容積率は算定対象の延べ面積を基礎として求めます。",
+      "不適切。建ぺい率の分子に各階の床面積を合計した延べ面積を用いるという説明ではありません。"
     ],
-    "topic": "建築面積と敷地面積の比",
-    "revision": 1,
+    "topic": "建ぺい率と容積率の違い",
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
-    "sourceUrl": "https://www.mlit.go.jp/plateaudocument/toc4/toc4_02/toc4_02_03/toc4_02_03_02/_urobuildingdetailattribute/",
-    "sourceLabel": "国土交通省：比率の基本定義と指定条件の検算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v133_building_ratio_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "公式定義の代表照合2問と同根拠の指定条件内部検算16問を分離。条文全文・全改正・建築可能性の包括監修ではない。"
+    "sourceUrl": "https://laws.e-gov.go.jp/law/325AC0000000201",
+    "sourceLabel": "建築基準法第52条・第53条：容積率と建ぺい率",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concepts_instead_of_numeric_tables_batch5",
+    "verificationStatus": "ai_scoped_primary_definitions_checked_human_review_pending",
+    "reviewNote": "2026-10-25：単純な数字代入・比較に偏る設問を、関連する制度・計算区分の理解を問う独自短文に改訂。日本FP協会の家計資料または建築基準法第52・53条に基づき要点を限定照合。元の資料や数値を使う旧解説を置換した。専門家による人手監修は未了。"
   },
   {
     "id": "fp3-025",
@@ -1885,29 +1885,29 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "資料の年間可処分所得は430万円となる。\n〈家計の年間収支・残高〉\n項目・期間 / 金額（万円、明記の利率を除く）\n給与収入（控除前、年額） / 600\n所得税・住民税（年額合計） / 90\n社会保険料（年額） / 80\n2026年の年間計画の提示額を使う。他の収入・支出、物価変動はない。税額・社会保険料を法令から計算する問題ではない。\n法令基準日：2026年4月1日。金額・計算条件は独自の仮定。\n定義・指定条件の計算確認。税率・保険料率・全法令・包括監修の確認とは区別する。",
+    "question": "給与所得者の年間可処分所得を求めるときは、給与収入から所得税・住民税および社会保険料を差し引くが、食費や住宅ローンの元金返済額は差し引かない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "〇。600－90－80＝430万円です。提示された給与収入から税・社会保険料を引いた手取りを求めます。食費やローン返済などの生活支出を追加で差し引いた黒字額とは別です。",
-    "topic": "年間収支・手取り・金融資産残高",
+    "explanation": "可処分所得とは、給与収入などから税金と社会保険料を差し引いた、家計で自由に使える収入をいいます。食費や住宅ローンの元金返済額は可処分所得から支払う家計の支出であり、可処分所得そのものを求める段階では控除しません。年間収支の黒字額とは区別します。",
+    "topic": "可処分所得と家計支出の区別",
     "choiceExplanations": [
-      "正解。600－90－80＝430万円が提示条件での手取りです。",
-      "不適切。可処分所得と、手取りから生活費等を引いた年間収支を混同しません。"
+      "正解。可処分所得は税金・社会保険料控除後の収入であり、食費や住宅ローン元金返済は家計の支出です。",
+      "不適切。家計の支出まで差し引いた残額は年間収支に関係し、可処分所得とは異なります。"
     ],
-    "revision": 1,
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
     "sourceUrl": "https://www.jafp.or.jp/know/fp/sheet/",
     "additionalSourceUrls": [
       "https://jafp.or.jp/know/fp/sheet/files/2_Income_outgo.pdf"
     ],
-    "sourceLabel": "日本FP協会：家計の基本定義／提示額の独立計算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v118_household_math_scoped_migration",
-    "verificationStatus": "given_assumptions_math_checked_comprehensive_audit_incomplete",
-    "reviewNote": "家計の定義は公式説明、設例数値・全誤答式は内部検算。税制改正/個別保険料率の照合件数にしない。初回ID時期未確定。"
+    "sourceLabel": "日本FP協会：家計の可処分所得と収支",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concepts_instead_of_numeric_tables_batch5",
+    "verificationStatus": "ai_scoped_primary_definitions_checked_human_review_pending",
+    "reviewNote": "2026-10-25：単純な数字代入・比較に偏る設問を、関連する制度・計算区分の理解を問う独自短文に改訂。日本FP協会の家計資料または建築基準法第52・53条に基づき要点を限定照合。元の資料や数値を使う旧解説を置換した。専門家による人手監修は未了。"
   },
   {
     "id": "fp3-033",
@@ -2445,26 +2445,26 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料の条件で、建ぺい率は80％である。正しければ〇、誤っていれば×を選びなさい。\n〈建築面積と敷地面積の比〉\n項目 / 条件\n敷地面積 / 200㎡（算定に用いる敷地面積として確定）\n建築面積 / 80㎡（算定上の値として確定）\n容積率算定対象の延べ面積 / 160㎡（算入・不算入の調整後の確定値）\n計算範囲 / 提示された確定面積から比率を計算する。既存建物の適法性や建築許可の可否は判定しない\n端数処理 / 必要な場合、百分率は小数第2位を四捨五入して小数第1位まで。整数で表せるものは整数表示\n面積単位は㎡、比率単位は％。図表の面積はこの設例の計算条件。法令基準日2026年4月1日。\n他の建築規制・具体的な不算入要件の適用判定は、この計算問題の範囲外。",
+    "question": "同一の敷地内に２棟の建築物がある場合、建ぺい率の算定には建築面積が大きい方の１棟だけを用い、もう１棟の建築面積は合計しない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "建築面積80㎡を敷地面積200㎡で割り、100を掛けると40％です。分母は建築面積や延べ面積ではなく敷地面積です。80％は160÷200×100で算出した容積率で、建ぺい率を取り違えています。",
-    "topic": "建築面積と敷地面積の比",
+    "explanation": "建築基準法第53条では、同一敷地内に２以上の建築物があるとき、建ぺい率の算定に用いる建築面積はそれらの合計です。最も大きい１棟だけの建築面積を用いることはできません。算定された建築面積の合計を敷地面積で割って割合を求めます。",
+    "topic": "同一敷地内の複数建築物と建ぺい率",
     "choiceExplanations": [
-      "不適切。記述は誤りで、建築面積80㎡を敷地面積200㎡で割り、100を掛けると40％です。分母は建築面積や延べ面積ではなく敷地面積です。",
-      "正解。記述は誤りで、建築面積80㎡を敷地面積200㎡で割り、100を掛けると40％です。分母は建築面積や延べ面積ではなく敷地面積です。"
+      "不適切。同一敷地内に複数棟があれば、それぞれの建築面積を合計して計算します。",
+      "正解。建築基準法第53条は、同一敷地内の２以上の建築物について建築面積の合計を用いると定めています。"
     ],
-    "revision": 1,
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
-    "sourceUrl": "https://www.mlit.go.jp/plateaudocument/toc4/toc4_02/toc4_02_03/toc4_02_03_02/_urobuildingdetailattribute/",
-    "sourceLabel": "国土交通省：比率の基本定義と指定条件の検算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v133_building_ratio_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "公式定義の代表照合2問と同根拠の指定条件内部検算16問を分離。条文全文・全改正・建築可能性の包括監修ではない。"
+    "sourceUrl": "https://laws.e-gov.go.jp/law/325AC0000000201",
+    "sourceLabel": "建築基準法第53条：同一敷地内の建築面積",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concepts_instead_of_numeric_tables_batch5",
+    "verificationStatus": "ai_scoped_primary_definitions_checked_human_review_pending",
+    "reviewNote": "2026-10-25：単純な数字代入・比較に偏る設問を、関連する制度・計算区分の理解を問う独自短文に改訂。日本FP協会の家計資料または建築基準法第52・53条に基づき要点を限定照合。元の資料や数値を使う旧解説を置換した。専門家による人手監修は未了。"
   },
   {
     "id": "fp3-052",
@@ -3756,29 +3756,29 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "資料の家計の純資産は700万円である。\n〈同一時点の資産・負債〉\n区分・項目 / 金額（万円）\n時点 / 2026年4月1日現在\n資産：預金 / 300\n資産：投資信託時価 / 200\n資産：住宅時価 / 2,000\n負債：住宅ローン残高 / 1,800\n資料外の資産・負債はない。住宅等は提示時価、借入は同日の残高。売却費用・税額・評価差は考慮しない。\n法令基準日：2026年4月1日。金額・計算条件は独自の仮定。\n定義・指定条件の計算確認。税率・保険料率・全法令・包括監修の確認とは区別する。",
+    "question": "家計のバランスシートを作成する場合、保有する投資信託は購入時の取得金額ではなく、原則として作成日時点の時価で資産に計上する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "資産合計2,500万円－負債合計1,800万円＝純資産700万円です。すべて同じ時点の残高であり、年間収入や年間返済額とは区別します。",
-    "topic": "家計の純資産",
+    "explanation": "家計のバランスシートは作成時点の財産状況を示します。投資信託など価格が変動する金融資産は、購入時の金額ではなく、その時点の評価額を用いるのが基本です。取得額で計上すると、値上がりや値下がりが純資産に適切に反映されません。",
+    "topic": "家計のバランスシート：金融資産の評価",
     "sourceUrl": "https://www.jafp.or.jp/know/fp/sheet/",
     "id": "fp3-062",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "正解。同一時点の資産から負債残高を引くと記述の純資産額になります。",
-      "不適切。負債残高を資産合計から一度控除する計算です。"
+      "正解。購入後の価格変動を反映するため、投資信託は原則として作成時点の時価で評価します。",
+      "不適切。家計の資産状況を把握するには取得時の金額に固定せず、現在の評価額を使います。"
     ],
     "additionalSourceUrls": [],
-    "sourceLabel": "日本FP協会：家計の基本定義／提示額の独立計算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v118_household_math_scoped_migration",
-    "verificationStatus": "given_assumptions_math_checked_comprehensive_audit_incomplete",
-    "reviewNote": "家計の定義は公式説明、設例数値・全誤答式は内部検算。税制改正/個別保険料率の照合件数にしない。初回ID時期未確定。"
+    "sourceLabel": "日本FP協会：家計のバランスシートの作成方法",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concepts_instead_of_numeric_tables_batch5",
+    "verificationStatus": "ai_scoped_primary_definitions_checked_human_review_pending",
+    "reviewNote": "2026-10-25：単純な数字代入・比較に偏る設問を、関連する制度・計算区分の理解を問う独自短文に改訂。日本FP協会の家計資料または建築基準法第52・53条に基づき要点を限定照合。元の資料や数値を使う旧解説を置換した。専門家による人手監修は未了。"
   },
   {
     "level": "3",
@@ -4328,28 +4328,28 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料の条件で、容積率は180％である。正しければ〇、誤っていれば×を選びなさい。\n〈算定対象延べ面積と敷地面積の比〉\n項目 / 条件\n敷地面積 / 200㎡（算定に用いる敷地面積として確定）\n容積率算定対象の延べ面積 / 360㎡（算入・不算入の調整後の確定値）\n計算範囲 / 提示された確定面積から比率を計算する。既存建物の適法性や建築許可の可否は判定しない\n端数処理 / 必要な場合、百分率は小数第2位を四捨五入して小数第1位まで。整数で表せるものは整数表示\n面積単位は㎡、比率単位は％。図表の面積はこの設例の計算条件。法令基準日2026年4月1日。\n他の建築規制・具体的な不算入要件の適用判定は、この計算問題の範囲外。",
+    "question": "容積率の算定に用いる延べ面積は、建築物の各階の床面積を単純に合計した値と常に一致するわけではなく、法令により一定の部分の床面積が算入されない場合がある。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "容積率算定対象の延べ面積360㎡を敷地面積200㎡で割り、100を掛けると180％です。分母は建築面積や延べ面積ではなく敷地面積です。",
-    "topic": "算定対象延べ面積と敷地面積の比",
-    "sourceUrl": "https://www.mlit.go.jp/plateaudocument/toc4/toc4_02/toc4_02_03/toc4_02_03_02/_urobuildingdetailattribute/",
+    "explanation": "容積率は、法令上の算定対象となる延べ面積を敷地面積で割って求めます。建築基準法には、共同住宅の共用廊下・階段など、容積率算定上の延べ面積に算入しない部分について定めがあります。したがって、すべての床面積が必ず分子に含まれるわけではありません。",
+    "topic": "容積率の算定対象となる延べ面積",
+    "sourceUrl": "https://laws.e-gov.go.jp/law/325AC0000000201",
     "id": "fp3-082",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "正解。記述は正しく、容積率算定対象の延べ面積360㎡を敷地面積200㎡で割り、100を掛けると180％です。分母は建築面積や延べ面積ではなく敷地面積です。",
-      "不適切。記述は正しく、容積率算定対象の延べ面積360㎡を敷地面積200㎡で割り、100を掛けると180％です。分母は建築面積や延べ面積ではなく敷地面積です。"
+      "正解。容積率の算定では、法令が定める一定の不算入部分の床面積は分子に含めません。",
+      "不適切。容積率の算定対象の延べ面積は、床面積を一切調整せずに合計したものとは限りません。"
     ],
-    "sourceLabel": "国土交通省：比率の基本定義と指定条件の検算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v133_building_ratio_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "公式定義の代表照合2問と同根拠の指定条件内部検算16問を分離。条文全文・全改正・建築可能性の包括監修ではない。"
+    "sourceLabel": "建築基準法第52条：容積率算定からの床面積不算入",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concepts_instead_of_numeric_tables_batch5",
+    "verificationStatus": "ai_scoped_primary_definitions_checked_human_review_pending",
+    "reviewNote": "2026-10-25：単純な数字代入・比較に偏る設問を、関連する制度・計算区分の理解を問う独自短文に改訂。日本FP協会の家計資料または建築基準法第52・53条に基づき要点を限定照合。元の資料や数値を使う旧解説を置換した。専門家による人手監修は未了。"
   },
   {
     "level": "3",
