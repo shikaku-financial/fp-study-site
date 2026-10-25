@@ -649,27 +649,27 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料のように複数資産へ分散していても、同じ期間に両資産が下落し、資産全体に損失が生じる場合がある。\n〈分散後にも残る損失〉\n項目 / 条件\n期首投資額 / 国内株式50万円、外国債券50万円\n同一期間の収益率 / 国内株式－10％、外国債券－5％\n外国債券の表示 / 為替変動を含む円建て総収益率（為替を重ねて加減しない）\n1期間の仮定結果で、実際の市場や常に発生する値動きを示すものではない。\n法令基準日：2026年4月1日。数値・資産は独自例。公式資料の図表・文章の転載ではない。\n円建て同一期間の税引前総収益率。途中の追加投資・引出し・配分変更、手数料・税、レバレッジなし。",
+    "question": "国内株式と外国債券など値動きの異なる資産に分散投資しても、投資した元本を下回る損失が生じる可能性はある。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "期末は45万円＋47.5万円＝92.5万円。期首100万円から7.5万円減少しています。分散投資は価格変動を抑える効果が期待できても、元本保証ではありません。",
+    "explanation": "正しい。値動きの異なる資産を組み合わせる分散投資には価格変動リスクを抑える効果が期待できますが、損失の可能性をなくすものではありません。分散投資と元本保証は異なります。",
     "choiceExplanations": [
-      "正解。収益は－5万円と－2.5万円、合計－7.5万円。分散していても損失です。",
-      "不適切。分散は損失の可能性を完全に消すものではありません。資料では両資産の収益率が負です。"
+      "正解。分散しても元本割れの可能性は残ります。",
+      "不適切。分散投資にはリスク軽減効果が期待されますが、元本を保証するものではありません。"
     ],
     "topic": "分散後にも残る損失",
-    "revision": 1,
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
     "sourceUrl": "https://www.fsa.go.jp/policy/nisa2/invest/",
     "additionalSourceUrls": [],
     "sourceLabel": "金融庁/総務省統計局の定義と独自指定モデルの検算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v124_diversification_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "公式定義の限定照合3/指定モデル内部検算3。公式背景の参照を重複加算しない。法令改正照合0、ID初回時期未確定。"
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_academic_concepts_batch8_scoped_primary_review",
+    "verificationStatus": "ai_scoped_primary_concept_checked_human_review_pending",
+    "reviewNote": "金融庁・法務省・裁判所・国税庁の該当論点を限定照合し、独自の短文○×として再構成。2026年4月1日法令基準日。全法令の包括照合・人手による全問監修は未完了。"
   },
   {
     "id": "fp3-017",
@@ -902,29 +902,29 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料の土地と建物は常に同一人の所有とみなされ、別々に登記することはできない。正しければ〇、誤っていれば×を選びなさい。\n〈土地と戸建建物の所有者〉\n項目 / 条件\n土地 / 独立した1筆の土地をAさんが所有している\n建物 / その土地上の独立した戸建建物1個をBさんが所有している\n前提 / 資料の所有関係は有効に成立しているものとする\n範囲 / 通常の土地・戸建建物の登記の区別。区分建物の敷地権や借地権の成立要件は扱わない\n独自設例。法令基準日は2026年4月1日。申請義務・期限等の改正事項は今回の出題対象外。",
+    "question": "わが国では、土地とその上に建つ独立した戸建建物は、常に一体の不動産として扱われ、土地と建物の所有者を別々に登記することはできない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "法務省『不動産登記のABC』のとおり、登記記録は1筆の土地または1個の建物ごとに作成されます。通常の土地と独立した戸建建物は別個の不動産として扱うため、土地の所有者Aさんと建物の所有者Bさんが異なることもあり、別々に登記できます。『常に同一人の所有とみなす』という記述は誤りです。資料では有効な所有関係を前提としており、借地権の成立や区分建物の敷地権は問うていません。",
+    "explanation": "誤り。土地と建物は原則として別個の不動産です。登記記録は1筆の土地または1個の建物ごとに作成され、土地と建物の所有者が異なる場合もあります。区分建物の敷地権など特殊な取扱いとは区別します。",
     "choiceExplanations": [
-      "不適切。土地と建物を常に同一人の所有とみなす説明は誤りです。",
-      "正解。通常、土地と建物は別個の不動産として扱われ、別々に登記されます。"
+      "不適切。土地と建物が常に一体として扱われるわけではありません。",
+      "正解。土地と独立した建物はそれぞれ登記され、所有者が異なることもあります。"
     ],
     "topic": "土地と戸建建物の所有者",
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "sourceUrl": "https://www.moj.go.jp/MINJI/minji02.html",
     "additionalSourceUrls": [
       "https://laws.e-gov.go.jp/law/417M60000010018?occasion_date=20260401"
     ],
     "sourceLabel": "法務省『不動産登記のABC』／e-Gov不動産登記規則第4条（土地・建物の登記対象の限定照合）",
-    "sourceCheckedDate": "2026-10-24",
-    "contentReview": "20261024_registration_and_deposit_primary_scoped_check",
-    "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
-    "reviewNote": "法務省公式案内の土地と建物それぞれに登記記録を作る原則をAI支援で限定照合。所有者の具体的な権原・借地権、区分建物、全法令・改正経過および運営者の人手監修は未了。"
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_academic_concepts_batch8_scoped_primary_review",
+    "verificationStatus": "ai_scoped_primary_concept_checked_human_review_pending",
+    "reviewNote": "金融庁・法務省・裁判所・国税庁の該当論点を限定照合し、独自の短文○×として再構成。2026年4月1日法令基準日。全法令の包括照合・人手による全問監修は未完了。"
   },
   {
     "id": "fp3-026",
@@ -2590,31 +2590,31 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料の配偶者は、友人に対して遺留分侵害額に相当する金銭の支払を請求できる。正しければ〇、誤っていれば×を選びなさい。\n〈遺留分の対象者と侵害額の請求〉\n項目 / 条件\n相続開始 / 2026年3月1日に被相続人が死亡。2019年7月1日以後の相続として扱う\n範囲 / 遺留分の有無と金銭請求の基本。具体的な請求額・期間計算は問わない\n遺言の内容 / 全財産を友人へ遺贈する有効な遺言がある\n配偶者の条件 / 法律上の配偶者が相続人であり、その遺留分が侵害されている\n請求の前提 / 遺留分の放棄や請求権の消滅等はなく、権利行使に必要な要件を満たす\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "被相続人が全財産を友人に遺贈する有効な遺言を残した場合でも、遺留分を侵害された配偶者は、友人に対して遺留分侵害額に相当する金銭の支払を請求できる。なお、請求権は消滅していないものとする。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "資料の配偶者は遺留分権利者で、侵害と権利行使の要件が満たされています。全財産を友人へ遺贈する遺言があっても、そのことだけで配偶者の遺留分侵害額請求が排除されるわけではありません。",
+    "explanation": "正しい。配偶者は遺留分を有する相続人であり、友人への遺贈によって遺留分が侵害された場合、遺留分侵害額に相当する金銭の支払を請求できます。遺贈そのものが当然に無効になるわけではありません。",
     "topic": "遺留分の対象者と侵害額の請求",
     "sourceUrl": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/lkazi_07_26/index.html",
     "sourceLabel": "裁判所・日本公証人連合会・千葉県立図書館・衆議院制定法律の対象論点限定照合",
     "reviewedAt": "2026-10-13",
     "v68ReviewScope": "兄弟姉妹の除外・金銭請求・2019年7月1日以後開始の相続という適用条件の限定確認。初回公式照合時期不明。",
-    "revision": 3,
+    "revision": 4,
     "choiceExplanations": [
-      "正解。資料の条件では、友人に侵害額に相当する金銭の支払を請求できます。",
-      "不適切。全財産を遺贈する遺言の存在だけを理由に、配偶者の請求が当然にできなくなるものではありません。"
+      "正解。遺留分の侵害を受けた配偶者は、要件を満たせば受遺者に金銭請求できます。",
+      "不適切。全財産を遺贈する遺言だけでは、配偶者の遺留分侵害額請求権は排除されません。"
     ],
     "lawReferenceDate": "2026-04-01",
     "additionalSourceUrls": [
       "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/19620180713072.htm"
     ],
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v140_reserved_portion_handwritten_will_inheritance_start_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂主要点2/共通適用1/過去公式再確認7。基準日統合全文・全改正の確認ではない。",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_academic_concepts_batch8_scoped_primary_review",
+    "verificationStatus": "ai_scoped_primary_concept_checked_human_review_pending",
+    "reviewNote": "金融庁・法務省・裁判所・国税庁の該当論点を限定照合し、独自の短文○×として再構成。2026年4月1日法令基準日。全法令の包括照合・人手による全問監修は未完了。",
     "priorSourceReview": "v68"
   },
   {
@@ -4273,29 +4273,29 @@ const QUESTIONS = [
     "level": "3",
     "category": "タックスプランニング",
     "format": "true_false",
-    "question": "2026年中に毎月の給与から所得税等が源泉徴収されていても、その合計額と年間の本来の税額が一致しないことがあるため、勤務先が年末調整で差額を精算する場合がある。\n〈給与の源泉徴収と年末調整〉\n項目 / 内容\n毎月の給与 / 支払者が所得税等を源泉徴収\n年末調整 / 年間の源泉徴収税額と本来の年税額を比較\n源泉徴収額が多い場合 / 差額を還付\n源泉徴収額が少ない場合 / 差額を徴収\n年末調整の対象者・対象給与には要件がある。",
+    "question": "年末調整は、対象となる給与所得者について、1年間の給与から源泉徴収した所得税等の合計額と、その年に納めるべき税額との差額を精算する手続である。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "〇。毎月の源泉徴収額の合計は、その人が年間に納めるべき税額と必ずしも一致しません。年末調整は両者を一致させ、多ければ還付、少なければ徴収する手続です。給与所得者の扶養控除等（異動）申告書の提出など、対象者の要件は別途判定します。",
+    "explanation": "正しい。給与の支払時に源泉徴収した所得税等の合計額は、その年の本来の年税額と一致しない場合があります。年末調整では、源泉徴収税額が多ければ還付し、少なければ不足額を徴収します。年末調整の対象者には所定の要件があります。",
     "topic": "源泉徴収・年末調整・確定申告",
     "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2662.htm",
     "id": "fp3-080",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "正解。年末調整は年間の源泉徴収額と本来の年税額との差を精算します。",
-      "誤り。毎月源泉徴収されていても、年間税額との過不足を年末調整する場合があります。"
+      "正解。源泉徴収の合計額と本来の年税額との差を精算する手続です。",
+      "不適切。毎月の源泉徴収だけでは年税額との過不足が生じる場合があります。"
     ],
     "taxYear": 2026,
     "sourceLabel": "国税庁：No.2662 年末調整のしかた",
-    "sourceCheckedDate": "2026-10-14",
-    "contentReview": "v87_withholding_year_end_adjustment_return_scoped_primary_review",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "Ver.87：給与の源泉徴収と年末調整、給与所得者の確定申告基準、普通預金利息の源泉分離課税を初回公式照合。包括監修未完了。"
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_academic_concepts_batch8_scoped_primary_review",
+    "verificationStatus": "ai_scoped_primary_concept_checked_human_review_pending",
+    "reviewNote": "金融庁・法務省・裁判所・国税庁の該当論点を限定照合し、独自の短文○×として再構成。2026年4月1日法令基準日。全法令の包括照合・人手による全問監修は未完了。"
   },
   {
     "level": "3",
