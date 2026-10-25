@@ -4627,32 +4627,32 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "three_choice",
-    "question": "毎年末に15万円ずつ6回積み立て、年3％の年1回複利で運用する。最後の積立直後の元利合計を求めるために毎年の積立額に乗じる係数は（　）である。\n〈年3％・6年の独自計算による係数表〉\n係数 / 値\n終価係数 / 1.1941\n現価係数 / 0.8375\n年金終価係数 / 6.4684\n減債基金係数 / 0.1546\n年金現価係数 / 5.4172\n資本回収係数 / 0.1846\n利率は全期間固定。税金・手数料は考慮しない。係数は小数第5位を四捨五入して表示。今回の問いは係数名の選択であり、表の丸め値から金額を算定しない。",
+    "question": "現在の資金600万円を年3％（年1回複利）で運用しながら今後6年間、毎年末に同額を受け取り、6回目の受取り直後に残高を0円とする。元本600万円に乗じて毎年の受取額を求めるための係数として、最も適切なものはどれか。",
     "choices": [
-      "年金終価係数",
+      "資本回収係数",
       "年金現価係数",
-      "資本回収係数"
+      "年金終価係数"
     ],
     "answer": 0,
-    "explanation": "年金終価係数を用います。毎年末の積立額から最後の積立直後の元利合計を求めます。係数は年利と期間だけでなく、資金移動の向きと期末の積立・受取りに対応させます。",
-    "topic": "6つの係数・年金終価係数",
+    "explanation": "正解は資本回収係数です。一定額の元本を複利運用しながら毎年末に定額を受け取り、所定期間終了時に残高を0円にする場合、元本×資本回収係数で毎年の受取額を求めます。年金現価係数は逆に、毎年の受取額から必要な現在資金を求める係数です。年金終価係数は毎年積み立てた場合の将来額を求める係数です。",
+    "topic": "6つの係数・資本回収係数と年金現価係数の区別",
     "sourceUrl": "https://www.jafp.or.jp/exam/mohan/files/g2_202605_qa.pdf",
     "id": "fp3-092",
-    "revision": 3,
+    "revision": 4,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
-    "contentReview": "v109_time_value_and_repayment_scoped_check",
-    "verificationStatus": "math_and_stated_assumptions_checked_comprehensive_audit_incomplete",
-    "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.109：2026年4月1日をサイト基準日として、数学的定義・与件・全選択肢・解説・単位・資料を限定確認。法令の施行日や税年に依存しない固定仮定。制度改正照合・包括監修の完了数には含めない。",
+    "contentReview": "20261025_fp3_coefficients_adopted_child_exam_quality_batch16",
+    "verificationStatus": "ai_scoped_primary_concepts_checked_human_review_pending",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "複利・資本回収係数と年金現価係数の算術定義を限定照合。積立の年金終価係数とは区別。法令基準日2026年4月1日の教材における独自設例であり、過去問文面の転載なし。人手監修は未了。",
     "sourceLabel": "日本FP協会：係数の出題テーマ／係数値は数学式による独立計算",
     "additionalSourceUrls": [
       "https://www.jafp.or.jp/exam/mohan/files/j2_202605_q.pdf"
     ],
     "choiceExplanations": [
-      "正解。毎年末の積立額から最後の積立直後の元利合計を求めます。",
-      "不適切。毎年末の受取額から現在必要な元金を求めます。",
-      "不適切。現在の元金から毎年末の一定取崩額を求めます。"
+      "正解。現在の元本に資本回収係数を掛けると、定期取崩しの毎年の受取可能額を求められます。",
+      "不適切。年金現価係数は毎年受け取る金額をもとに、必要な現在の元本を計算する際に用います。",
+      "不適切。年金終価係数は毎年一定額を積み立てた場合の将来の元利合計額を求める係数です。"
     ]
   },
   {
@@ -9402,34 +9402,36 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "three_choice",
-    "question": "資料の遺産に係る基礎控除額はいくらか。\n〈相続税の基礎控除〉\n項目 / 条件\n相続開始 / 2026年3月1日に被相続人Aさんが死亡した\n法定相続人 / 法律上の配偶者と実子1人のみ。全員存命で、相続放棄・欠格・廃除・養子・代襲等はない\n人数の範囲 / 資料の相続人だけを数え、ほかの者を重複して加えない\n求めるもの / 遺産全体に係る相続税の基礎控除額。配偶者個人の税額軽減や死亡保険金の非課税枠ではない\n独自設例。法令基準日は2026年4月1日。金額は資料の条件に限定します。",
+    "question": "被相続人には配偶者がなく、相続人は実子1人と普通養子2人のみである。普通養子はいずれも特別養子等の実子とみなす例外に該当しない。この場合、相続税の遺産に係る基礎控除額として、最も適切なものはどれか。",
     "choices": [
       "3,600万円",
       "4,200万円",
       "4,800万円"
     ],
     "answer": 1,
-    "explanation": "法定相続人は2人なので、遺産に係る基礎控除は3,000万円＋600万円×2＝4,200万円です。相続人ごとに3,000万円を付ける計算ではなく、遺産全体の控除額です。",
-    "topic": "相続税の基礎控除",
+    "explanation": "遺産に係る基礎控除額は3,000万円＋600万円×相続税法上の法定相続人の数です。被相続人に実子がいる場合、普通養子は原則1人まで人数に算入するため、本問では実子1人＋普通養子1人＝2人として計算します。したがって3,000万円＋600万円×2＝4,200万円です。民法上の相続人の人数と、基礎控除の計算に算入する養子の人数は区別します。",
+    "topic": "相続税基礎控除・普通養子の人数算入制限",
     "createdVersion": 9,
-    "revision": 4,
+    "revision": 5,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_concepts_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
-    "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
-    "sourceLabel": "国税庁タックスアンサー（2026年4月1日現在法令等）対象点",
+    "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4170.htm",
+    "sourceLabel": "国税庁：No.4170 相続人の中に養子がいるとき・No.4152 相続税の計算",
     "id": "fp3-179",
-    "contentReview": "v142_inheritance_tax_policy_and_land_scoped_migration",
+    "contentReview": "20261025_fp3_coefficients_adopted_child_exam_quality_batch16",
     "sourceName": "制度確認用の公的資料",
     "choiceExplanations": [
-      "不適切。法定相続人を1人と数えた場合の額です。資料は2人です。",
-      "正解。資料の法定相続人2人で計算すると4,200万円です。",
-      "不適切。法定相続人を3人と数えた場合の額です。資料は2人です。"
+      "不適切。3,600万円は実子1人のみとして計算した額です。普通養子も原則として1人まで人数に含めます。",
+      "正解。実子がいる場合、普通養子は原則1人まで含めるため、3,000万円＋600万円×2＝4,200万円です。",
+      "不適切。4,800万円は実子1人と普通養子2人の全員を人数に含めた計算ですが、本問では普通養子の算入は1人までです。"
     ],
-    "additionalSourceUrls": [],
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "主要点限定公式照合5/共通適用2/過去点再確認6。独立計算10を別記。統合条文全文/全改正/包括監修ではない。",
+    "additionalSourceUrls": [
+      "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm"
+    ],
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "国税庁No.4170とNo.4152（2026年4月1日現在法令等）を限定照合。普通養子は一般の養子縁組であり、特別養子等の例外には該当しない設例。全法令や他の特例の包括監査・人手監修は未了。",
     "priorSourceReview": "v25_source_metadata"
   },
   {
