@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,239,'239 academic questions retain structured source materials');
+assert.equal(tables,237,'237 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=156,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=154,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -116,6 +116,33 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch26: jurisdiction and start of the renunciation window depend on
+// decedent residence and when the heir learned of their inheritance,
+// while fund strategy is classified by objective rather than realized return.
+for(const [id,index] of Object.entries({'fp3-030':1,'fp3-104':0})){
+ const q=questions.find(z=>z.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','batch26 question '+id);
+ assert.equal(q.answer,index,'historical answer position '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','fixed 2026 legal reference date '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-26','source review date '+id);
+ assert.equal(q.choices.length,3,'three answer choices '+id);
+ assert.equal(new Set(q.choices).size,3,'distinct choices '+id);
+ assert.equal(q.choiceExplanations.length,3,'every choice explained '+id);
+ assert.ok(q.choiceExplanations.every(x=>x.length>=35),'explain misleading alternatives '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'not an answer-bearing source table '+id);
+ assert.equal(view.lookup(q),null,'obsolete structured source material must not render '+id);
+ assert.ok(q.question.length<205,'self-contained mobile friendly scenario '+id);
+}
+const waiver=questions.find(z=>z.id==='fp3-030');
+assert.match(waiver.question,/2026年1月5日に死亡.*最後の住所地は大阪市.*東京都在住.*3月10日に.*初めて知り/s,'decedent address differs from heir; knowledge differs from death');
+assert.match(waiver.choices[waiver.answer],/Aさんの最後の住所地の家庭裁判所.*相続開始を知った時から3か月以内/,'correct jurisdiction and knowledge-based 3-month window');
+assert.match(waiver.choiceExplanations[0],/住所地.*最後の住所地.*死亡日.*知った時/s,'first distractor must explain both mistakes');
+assert.match(waiver.sourceUrl,/^https:\/\/www\.courts\.go\.jp\//,'court primary source');
+const objectives=questions.find(z=>z.id==='fp3-104');
+assert.match(objectives.question,/Aは指数とできるだけ同じ値動き.*Bは運用担当者が銘柄を独自に選んで指数を上回る.*Bの成績が指数を下回った/s,'both objectives and underperformance specified');
+assert.match(objectives.choices[objectives.answer],/Aはインデックス型、Bはアクティブ型.*分類は変わらない/,'do not reclassify strategy based on historical results');
+assert.match(objectives.explanation,/指数を上回る成果.*成績.*インデックス型/s,'explain distinction between objective and outcome');
+assert.match(objectives.sourceUrl,/^https:\/\/www\.imaj\.or\.jp\//,'fund trade group source');
 // Batch25: recover real planning shortfall and directly capitalized price
 // independently from the values specified in the application questions.
 for(const [id,index] of Object.entries({'fp3-095':1,'fp3-114':2})){
