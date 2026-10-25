@@ -282,6 +282,55 @@
       table.classList.add('material-table-distribution');
     }
   }
+
+  // Compact display only: source materials, numeric answers and grading stay intact.
+  // Keep wider multi-column sheets readable without hiding the rightmost values.
+  function improveMobileMaterialTables(container){
+    for(const table of container.querySelectorAll('table.material-table')){
+      const headers=[...(table.tHead?.rows[0]?.cells||[])];
+      const labels=headers.map(cell=>cell.textContent.trim());
+      if(headers.length===3 && labels[0]==='項目' &&
+         ['数値','金額'].includes(labels[1]) &&
+         ['単位','表示単位','単位・時点'].includes(labels[2])){
+        headers[1].textContent=labels[1]+'・'+labels[2];
+        headers[2].remove();
+        for(const row of table.tBodies[0]?.rows||[]){
+          const value=row.cells[1],unit=row.cells[2];
+          if(!value||!unit)continue;
+          const number=document.createElement('strong');
+          number.className='material-compact-value';
+          number.textContent=value.textContent.trim();
+          const suffix=document.createElement('span');
+          suffix.className='material-compact-unit';
+          suffix.textContent=unit.textContent.trim();
+          value.replaceChildren(number,suffix);
+          unit.remove();
+        }
+        table.classList.remove('material-table-matrix');
+        table.classList.add('material-table-unit-pair');
+        const wrapper=table.closest('.material-table-wrap');
+        if(wrapper?.getAttribute('role')==='region'){
+          wrapper.removeAttribute('tabindex');
+          wrapper.removeAttribute('role');
+          wrapper.removeAttribute('aria-label');
+        }
+      }else if(headers.length>=4){
+        table.classList.add('material-table-mobile-cards');
+        for(const row of table.tBodies[0]?.rows||[]){
+          [...row.cells].forEach((cell,i)=>{
+            const previous=labels[i-1]||'';
+            cell.dataset.columnLabel=labels[i]==='金額' && previous && !/金額|数値/.test(previous)
+              ?previous+'の金額':(labels[i]||'項目');
+          });
+        }
+        const wrapper=table.closest('.material-table-wrap');
+        if(wrapper?.getAttribute('role')==='region'){
+          wrapper.setAttribute('aria-label',
+            (table.caption?.textContent.trim()||'資料表')+'。スマートフォンでは項目別に、広い画面では横スクロールして確認できます。');
+        }
+      }
+    }
+  }
   function renderQuestion(){
     if(!attempt)return;
     const tr=trackFor(attempt.track),q=attempt.questions[attempt.pos];
@@ -293,6 +342,7 @@
     if(window.__fpMaterialView)window.__fpMaterialView.render($p('prCaseText'),q);
     else $p('prCaseText').textContent=String(q.caseText).replaceAll('【2026年4月1日基準の独自演習】','')+`\n（注）法令基準日：${q.lawReferenceDate||'未登録'}。`;
     markDistributionAmountTable($p('prCaseText'),q);
+    improveMobileMaterialTables($p('prCaseText'));
     $p('prTopic').textContent=`学習テーマ：${q.topic}｜この問題の法令基準日：${q.lawReferenceDate || "未登録"}（数値条件は設例指定）`;
     $p('prQuestion').textContent=String(q.question).replace(/。(?!\s|$)/g,'。\n');
     $p('prChoices').replaceChildren();
@@ -467,6 +517,7 @@
       const material=document.createElement('div');
       if(window.__fpMaterialView)window.__fpMaterialView.render(material,q);else material.textContent='設例：'+q.caseText;
       markDistributionAmountTable(material,q);
+      improveMobileMaterialTables(material);
       body.append(material);
       [['問題：',q.question],['あなたの回答：',answerStr(q,r.answers[i])],['正解：',correctStr(q)],['解説：',q.explanation]].forEach(([k,v])=>{const p=document.createElement('p');if(k==='解説：'){p.className='fp-explanation';p.textContent=k+String(v).replace(/。(?!\s|$)/g,'。\n');}else p.textContent=k+v;body.append(p);});
       if(q.kind==='choice' && typeof appendChoiceExplanations==='function')appendChoiceExplanations(body,q);
