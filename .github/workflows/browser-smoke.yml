@@ -18,6 +18,7 @@ on:
       - 'info.css'
       - 'style.css'
       - 'app.js'
+      - 'academic-view.js'
       - 'questions.js'
       - 'practical.js'
       - 'practical-loader.js'
