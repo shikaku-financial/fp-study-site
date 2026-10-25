@@ -2710,31 +2710,31 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "three_choice",
-    "question": "資料の承継を一般に何というか。\n〈相続の開始と死亡・遺産分割の時点〉\n項目 / 条件\n出来事 / Aさんが死亡し、その財産に関する権利義務を相続人が承継する\n範囲 / この承継の基本的な名称を問う。承継財産や債務の個別の範囲、放棄等の例外は問わない\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "Aさんは生前、子Bに現金100万円を無償で与えると申し込み、Bが承諾した。その後Aさんが死亡し、残された預貯金を法定相続人Bが承継した。生前の契約と死亡後の財産承継を表す組合せとして最も適切なものはどれか。",
     "choices": [
-      "贈与",
-      "売買",
-      "相続"
+      "生前：相続／死亡後：贈与",
+      "生前：売買／死亡後：贈与",
+      "生前：贈与／死亡後：相続"
     ],
     "answer": 2,
-    "explanation": "死亡を契機として相続人が財産に関する権利義務を承継することを相続といいます。無償で財産を与える合意による贈与や、代金との交換である売買とは区別します。",
-    "topic": "相続の開始と死亡・遺産分割の時点",
-    "contentReview": "v140_reserved_portion_handwritten_will_inheritance_start_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "revision": 2,
+    "explanation": "財産を無償で与える申込みと相手方の承諾で成立する生前の契約は、民法549条の贈与です。一方、Aさんの死亡によって相続が開始し、Bが法定相続人として財産を承継するのは民法882条・896条の相続です。売買は対価を支払って財産権を取得する契約なので、本問の生前の無償移転に当たりません。贈与税・相続税の課税額や相続放棄などは本問の対象外です。",
+    "topic": "生前贈与と死亡による相続の法的取得原因の比較",
+    "contentReview": "20261026_fp3_gift_inheritance_bond_return_batch21",
+    "verificationStatus": "ai_scoped_official_civil_law_checked_human_review_pending",
+    "revision": 3,
     "choiceExplanations": [
-      "不適切。贈与は財産を無償で与える契約であり、資料の死亡に伴う承継の名称ではありません。",
-      "不適切。売買は代金との交換による取引であり、資料の死亡に伴う承継の名称ではありません。",
-      "正解。資料の死亡を契機とする承継は相続です。"
+      "不適切。生前の無償移転の契約は贈与であり、死亡を契機とした法定相続人の財産承継が相続です。順序が逆です。",
+      "不適切。売買は対価の授受を伴う契約です。今回の生前の無償移転は贈与、死亡後の法定相続人による承継は相続です。",
+      "正解。子Bが承諾した生前の無償移転契約は贈与、Aさん死亡後に相続人Bが財産を承継することは相続です。"
     ],
     "lawReferenceDate": "2026-04-01",
-    "sourceUrl": "https://www.nta.go.jp/about/organization/ntc/kohon/souzoku/pdf/all.pdf",
+    "sourceUrl": "https://laws.e-gov.go.jp/law/129AC0000000089",
     "additionalSourceUrls": [
-      "https://www.library.pref.chiba.lg.jp/reference/pathfinder/pf_souzoku.html"
+      "https://www.nta.go.jp/about/organization/ntc/kenkyu/ronsou/84/02/01.pdf"
     ],
-    "sourceLabel": "国税庁税務大学校 令和8年度相続税法講本（法令・通達基準2026年1月1日）対象論点・千葉県立図書館",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂主要点2/共通適用1/過去公式再確認7。基準日統合全文・全改正の確認ではない。 国税庁講本12/122/123頁の開始・承継、47頁の贈与定義を追加確認。講本の1月1日基準を4月1日統合全文と呼ばない。"
+    "sourceLabel": "e-Gov民法549条・882条・896条：贈与・相続の基本区分",
+    "sourceCheckedDate": "2026-10-26",
+    "reviewNote": "民法549条の贈与の申込み・承諾、882条の死亡による相続開始、896条の承継を限定照合。生前贈与と相続の時点・取得原因を区別する独自設例。課税上の加算調整・死因贈与・相続放棄等の例外と人手監修は範囲外。"
   },
   {
     "id": "fp2-031",
@@ -4942,31 +4942,33 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "three_choice",
-    "question": "資料の債券の償還差益はいくらか。\n〈償還差益と元本〉\n項目 / 条件\n購入価格 / 95万円（経過利子なし）\n満期償還額 / 100万円\n計算対象 / 償還額－購入価格。利子収入は別で、本問には加算しない\n法令基準日：2026年4月1日。金額・利率・期間は独自の仮定で、実際の商品・相場を示さない。\n税金・手数料・信用状態の変化・不履行なし。数値計算の条件であり、現実の商品で元本や収益を保証する説明ではない。",
+    "question": "Aさんは債券を95万円で購入し、1年後の満期に100万円で償還を受けた。また、保有中に合計4万円の利息を受け取った。税金・手数料・経過利子がなく、予定どおり全額が支払われた場合、購入から満期までの税引前の総収益（投資元本の回収を除く）はいくらか。",
     "choices": [
-      "95万円",
-      "100万円",
-      "5万円"
+      "4万円",
+      "5万円",
+      "9万円"
     ],
     "answer": 2,
-    "explanation": "償還差益は5万円。償還額全額を利益とせず、購入に使った95万円を差し引きます。",
-    "topic": "償還差益と元本",
-    "sourceUrl": "https://www.jpx.co.jp/glossary/sa/519.html",
+    "explanation": "債券の償還差益は償還額100万円－購入額95万円＝5万円です。これに保有中の利息4万円を加えると、元本回収を除いた税引前の総収益は5＋4＝9万円となります。4万円は利息だけ、5万円は償還差益だけを数えた額です。償還額100万円の全額を収益に含めることも誤りです。実際の債券の収益・リスクは条件や信用状態等によって異なります。",
+    "topic": "債券の利息・償還差益から税引前総収益を算定",
+    "sourceUrl": "https://www.j-flec.go.jp/links/jikan/qa/045.html",
     "id": "fp3-102",
-    "revision": 3,
+    "revision": 4,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "不適切。95万円は購入価格そのものです。",
-      "不適切。100万円は元本償還額そのものです。",
-      "正解。100－95＝5万円です。"
+      "不適切。4万円は受取利息だけです。償還額100万円と購入額95万円の差額5万円も総収益に含まれます。",
+      "不適切。5万円は100万円－95万円で求める償還差益だけです。保有中の利息4万円も加える必要があります。",
+      "正解。満期までの総収益は、利息4万円＋償還差益（100万円－95万円）5万円＝9万円です。投資元本95万円の回収そのものは収益ではありません。"
     ],
-    "additionalSourceUrls": [],
-    "sourceLabel": "JSDA/JPXの限定定義と提示条件の検算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v123_bond_cashflow_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "価格関係の公式限定照合3と指定条件内部検算8を区別。内部検算の公式枠組み参照は公式件数へ重複加算しない。法令改正照合なし。ID初回時期未確定。"
+    "additionalSourceUrls": [
+      "https://www.jpx.co.jp/glossary/sa/519.html"
+    ],
+    "sourceLabel": "J-FLEC（旧日本証券業協会の金融経済教育コンテンツ）：債券利息と償還差益",
+    "sourceCheckedDate": "2026-10-26",
+    "contentReview": "20261026_fp3_gift_inheritance_bond_return_batch21",
+    "verificationStatus": "ai_scoped_bond_income_math_checked_human_review_pending",
+    "reviewNote": "金融経済教育推進機構掲載の債券収益（利息・償還差益）区分を限定照合。95万円の購入額・100万円の償還額・受取利息4万円から5万円の差益と9万円の総収益を独立検算。実商品・課税方式全般および人手監修の対象外。"
   },
   {
     "level": "3",

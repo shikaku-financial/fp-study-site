@@ -7,7 +7,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {loadQuestions, audit, questionLink} = require('./editorial-audit.cjs');
+const {loadQuestions, audit, todayInTokyo, questionLink} = require('./editorial-audit.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const SEVERITY_ORDER = {'高': 3, '中': 2, '低': 1, '指摘なし': 0};
 const RULES = Object.freeze({
@@ -58,7 +58,7 @@ function issueDetail(entry, message, today) {
   return {ruleId, severity, message, evidence};
 }
 
-function buildExport(auditResult, {today = new Date().toISOString().slice(0,10), commit = null} = {}) {
+function buildExport(auditResult, {today = todayInTokyo(), commit = null} = {}) {
   assert.match(today, /^\d{4}-\d{2}-\d{2}$/, 'audit date must be ISO');
   const rows = auditResult.findings.map(entry => {
     const findings = entry.reasons.map(message => issueDetail(entry, message, today));

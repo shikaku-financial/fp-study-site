@@ -53,7 +53,16 @@ function validDate(date){
  const parsed=new Date(date+'T00:00:00Z');
  return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===date;
 }
-function reasonsFor(e,{today=new Date().toISOString().slice(0,10)}={}){
+// Content/source review dates are entered in Japan local time. Hosted GitHub
+// runners usually use UTC; at 00:00-08:59 JST that is still the previous UTC day.
+function todayInTokyo(now=new Date()){
+ const parts=new Intl.DateTimeFormat('en-US',{
+  timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'
+ }).formatToParts(now);
+ const date=Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));
+ return date.year+'-'+date.month+'-'+date.day;
+}
+function reasonsFor(e,{today=todayInTokyo()}={}){
  assert.ok(validDate(today),'reference date must be valid');
  const {q,bank,id}=e;
  const findings=[];
@@ -137,7 +146,7 @@ function reasonsFor(e,{today=new Date().toISOString().slice(0,10)}={}){
  }
  return findings;
 }
-function audit(entries,records,{today=new Date().toISOString().slice(0,10)}={}){
+function audit(entries,records,{today=todayInTokyo()}={}){
  assert.ok(validDate(today),'audit date must be valid');
  assert.equal(entries.length,660,'unexpected FP/Boki question count');
  const broken=entries.flatMap(e=>structureIssues(e).map(issue=>e.id+'：'+issue));
@@ -324,4 +333,4 @@ function main(){
  console.log('PASS: '+report.findings.length+' unique problems; '+report.reviewedCount+' verifiable human review records; '+report.flagged.length+' flagged editorial candidates. Not expert-certified.');
 }
 if(require.main===module)main();
-module.exports={loadQuestions,fingerprint,reasonsFor,audit,renderMarkdown,questionLink,displayAnswer,renderReviewPacket,selectReviewEntries};
+module.exports={loadQuestions,fingerprint,todayInTokyo,reasonsFor,audit,renderMarkdown,questionLink,displayAnswer,renderReviewPacket,selectReviewEntries};
