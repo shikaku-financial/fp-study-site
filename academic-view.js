@@ -68,9 +68,6 @@
       .filter(Boolean);
   }
   function examStem(q,stem){
-    if(q.id==='fp3-144'){
-      return '下記の固定利付債について、要求利回りが年2％から年3％に上昇した場合、残存期間4年の債券の理論価格の下落率は、残存期間1年の債券より小さい。';
-    }
     // The ○/× controls already communicate how to answer; unlike the
     // original exam booklet, individual questions need not repeat it.
     if(q.level==='3'&&q.format==='true_false'){
