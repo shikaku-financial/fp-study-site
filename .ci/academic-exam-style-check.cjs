@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,241,'241 academic questions retain structured source materials');
+assert.equal(tables,239,'239 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=158,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=156,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -116,6 +116,43 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch25: recover real planning shortfall and directly capitalized price
+// independently from the values specified in the application questions.
+for(const [id,index] of Object.entries({'fp3-095':1,'fp3-114':2})){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','batch25 item '+id);
+ assert.equal(q.answer,index,'preserve historical answer position '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','unchanged legal reference date '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-26','source check recorded '+id);
+ assert.equal(q.choices.length,3,'all choice options '+id);
+ assert.equal(new Set(q.choices).size,3,'unique options '+id);
+ assert.equal(q.choiceExplanations.length,3,'all distractor explanations '+id);
+ assert.ok(q.choiceExplanations.every(t=>t.length>=35),'substantive rationales '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'self-contained application item '+id);
+ assert.equal(view.lookup(q),null,'old answer-oriented material is not rendered '+id);
+ assert.ok(q.question.length<205,'question is readable on mobile '+id);
+}
+const eventGap=questions.find(q=>q.id==='fp3-095');
+const p=eventGap.question.match(/預貯金([0-9]+)万円.*2027年末と2028年末にそれぞれ([0-9]+)万円.*積立後.*進学費用([0-9]+)万円と住宅改修費用([0-9]+)万円/s);
+assert.ok(p,'event timing, annual savings and two costs explicitly stated');
+const [opening,annual,education,renovation]=p.slice(1).map(Number);
+const available=opening+annual*2,expense=education+renovation,shortfall=expense-available;
+assert.equal(available,290,'2027 and 2028 savings incorporated exactly once');
+assert.equal(expense,370,'both life event outflows counted');
+assert.equal(shortfall,80,'shortfall recomputed from actual stem');
+assert.equal(eventGap.choices[eventGap.answer],shortfall+'万円','computed correct answer');
+assert.equal(eventGap.choices[0],expense-opening+'万円','incorrectly ignores contributions');
+assert.equal(eventGap.choices[2],available+'万円','available funds is not a shortfall');
+const cap=questions.find(q=>q.id==='fp3-114');
+const c=cap.question.match(/年間純収益は([0-9]+)万円.*還元利回りは年([0-9]+)％/);
+assert.ok(c,'annual stabilized income and capitalization rate both supplied');
+const noi=Number(c[1]),rate=Number(c[2]),capitalized=noi/(rate/100);
+assert.equal(capitalized,4000,'independently calculate direct capitalization');
+assert.equal(cap.choices[cap.answer],capitalized.toLocaleString('en-US')+'万円','capitalized price keyed');
+assert.equal(cap.choices[0],(noi*rate).toLocaleString('en-US')+'万円','rate-as-multiplier distractor');
+assert.equal(cap.choices[1],noi+'万円','annual income is not the whole property price');
+assert.match(cap.explanation,/240万円÷0.06＝4,000万円/,'state formula and calculation');
+assert.match(cap.sourceUrl,/^https:\/\/www\.mlit\.go\.jp\//,'official ministry primary method');
 // Batch24: distinguish repayment schedule trade-offs and income protection
 // without disclosing the keyed policy or repayment method in a source table.
 for(const [id,correct] of Object.entries({'fp3-094':1,'fp3-040':2})){
