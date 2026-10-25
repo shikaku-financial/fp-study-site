@@ -8813,33 +8813,33 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料では、Aさんは2026年度分の固定資産税の法令上の納税義務者には通常ならない。正しければ〇、誤っていれば×を選びなさい。\n〈賦課期日と売買後の精算〉\n項目 / 条件\n2026年1月1日 / 売主Bさんが土地の所有者として登記され、固定資産課税台帳にも登録されている\n2026年1月2日 / 買主Aさんが売買により取得し、同日に所有権移転登記も完了した\nその後 / 2026年末までAさんが所有。Bさんも存命で、相続や所有者不明などの特別な取扱いはない\n精算の仮定 / 売買当事者が税相当額を日割り等で精算する合意をしても、法令上の納税義務者とは区別する\n対象 / 2026年度分の固定資産税。次年度の課税や精算額は問わない\n法令基準日2026年4月1日、確認日とは別。税目の基本事項または提示設例の適用を確認する。",
+    "question": "固定資産税は原則として毎年1月1日現在の登記簿等の所有者に課税されるため、同年1月2日に土地を取得した買主は、その年度分の固定資産税の法令上の納税義務者には原則としてならない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "固定資産税の賦課期日は毎年1月1日です。資料ではその時点の登記等の名義はBさんなので、通常はBさんが2026年度分の納税義務者です。1月2日以後の売買による移転と、当事者間の合意による税相当額の精算を、法令上の納税義務の変更と混同しないこと。",
+    "explanation": "正しい。固定資産税の賦課期日は毎年1月1日であり、通常はその時点で登記簿等に所有者として登録されている人がその年度の納税義務者です。1月2日以降に土地が売却されても納税義務者は変更されません。売買当事者が税相当額を日割り精算する場合も、法令上の納税義務者とは区別します。",
     "topic": "賦課期日と売買後の精算",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-161",
-    "contentReview": "v135_property_tax_scoped_migration",
+    "contentReview": "20261025_fp3_property_inheritance_exam_style_batch9_scoped_review",
     "choiceExplanations": [
-      "正解。賦課期日である1月1日の登記等の条件から、通常はBさんが納税義務者です。",
-      "不適切。日割り等でAさんに負担が生じても、本問の法令上の納税義務者がAさんへ変わるわけではありません。"
+      "正解。1月1日現在の登記簿等の所有者がその年度分の固定資産税の納税義務者となるのが原則です。",
+      "不適切。1月2日以降の所有権移転や当事者間の精算によってその年度の納税義務者が当然に変わるわけではありません。"
     ],
-    "sourceUrl": "https://www.city.joso.lg.jp/data/doc/1774848303_doc_149_0.pdf",
+    "sourceUrl": "https://www.tax.metro.tokyo.lg.jp/shitsumon/real_estate/o",
     "additionalSourceUrls": [
       "https://www.tax.metro.tokyo.lg.jp/kazei/real_estate/kotei_tosi"
     ],
     "sourceLabel": "自治体・国税庁の不動産税基本事項と設例適用の限定照合",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂主要論点3/共通公式ルール適用2/過去論点再確認2を区別。法令全文/全改正/免税点等の包括監修ではない。"
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "公的機関の対象制度・基本要件を限定照合し、公式過去問本文を転載せず短文に独自再作問。法令基準日は2026年4月1日。人手監修は未了であり、全法令の包括監査も未実施。"
   },
   {
     "level": "3",
@@ -8878,25 +8878,25 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料では、あらかじめ農業委員会に所定の届出をすることにより、農地法の転用許可が不要となる取扱いがある。正しければ〇、誤っていれば×を選びなさい。\n〈市街化区域内の自己転用〉\n項目 / 条件\n区域 / 都市計画法上の市街化区域内であると確認された農地\n転用する者 / 既にその農地を所有するAさん。売買や賃借による権利移転は伴わない\n転用の目的 / 自己の住宅の敷地にする\n前提 / 生産緑地指定等の別の制限はなく、届出の適用条件を満たすものとする\n範囲 / 農地法上の自己転用の手続を問う。建築確認等、他法令による手続は別に確認する\n独自設例。法令基準日は2026年4月1日。資料の前提に従い、問われた範囲を判断する。",
+    "question": "市街化区域内の農地を所有者自らが住宅用地に転用する場合、あらかじめ農業委員会に所定の届出をすれば、原則として農地法第4条の転用許可は不要となる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "本問は農地所有者自身が自分の住宅敷地へ転用するため、農地法第4条に関する問題です。市街化区域内の自己転用で所定の要件を満たす場合は、農業委員会にあらかじめ届出をすることにより転用許可が不要となるため、「〇 正しい」です。市街化区域だから無手続で転用してよいわけではありません。転用に伴い売買・賃借などの権利移動を行う場合は第5条の手続になり、今回の第4条のケースとは区別します。",
+    "explanation": "正しい。農地法第4条の自己転用について、市街化区域内の農地ではあらかじめ農業委員会に届出を行えば原則として転用許可は不要です。ただし無手続で転用できるわけではありません。所有権移転等を伴う転用は第5条に関する手続となり、生産緑地等の別の制限にも注意が必要です。",
     "topic": "市街化区域内の自己転用",
     "createdVersion": 9,
-    "revision": 3,
+    "revision": 4,
     "lawReferenceDate": "2026-04-01",
     "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-163",
-    "contentReview": "20261024_selected_official_sources_ai_scoped_human_review_pending",
+    "contentReview": "20261025_fp3_property_inheritance_exam_style_batch9_scoped_review",
     "choiceExplanations": [
-      "正解。市街化区域内の自己転用で所定の条件を満たす場合、事前の農業委員会への届出で許可不要となる扱いがあります。",
-      "不適切。資料の条件では届出による許可不要の扱いがあります。ただし無手続でよいという意味ではありません。"
+      "正解。市街化区域内の自己転用は、所定の事前届出で第4条の許可が不要となる場合があります。",
+      "不適切。市街化区域内であっても届出が不要になるわけではなく、許可との違いを区別します。"
     ],
     "sourceUrl": "https://www.maff.go.jp/j/nousin/noukei/totiriyo/ihan_tenyo.html",
     "additionalSourceUrls": [
@@ -8905,8 +8905,8 @@ const QUESTIONS = [
       "https://laws.e-gov.go.jp/law/327AC0000000229?occasion_date=20260401"
     ],
     "sourceLabel": "農林水産省：農地転用・違反転用の案内、名古屋市：市街化区域の第4条届出（2026年4月1日基準の限定論点）",
-    "sourceCheckedDate": "2026-10-24",
-    "reviewNote": "農林水産省の農地転用・違反転用案内と自治体の第4条自己転用／第5条権利移動の区分に限定してAI支援で照合。2026年4月1日基準の全条文・改正経過・地域固有の届出運用・生産緑地の別規制の包括監査および人手監修は未了。"
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "公的機関の対象制度・基本要件を限定照合し、公式過去問本文を転載せず短文に独自再作問。法令基準日は2026年4月1日。人手監修は未了であり、全法令の包括監査も未実施。"
   },
   {
     "level": "3",
@@ -9139,33 +9139,33 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料のBさんは、預金700万円を相続する一方で、借入金500万円だけを承継しないと一方的に選ぶことはできない。正しければ〇、誤っていれば×を選びなさい。\n〈単純承認と財産・債務の承継〉\n項目 / 条件\n相続開始 / 2026年3月1日にAさんが死亡した\n相続人 / 成人の子Bさん1人のみ。配偶者やほかの子・代襲相続人はいない\nBさんの選択 / 単純承認した。相続放棄・限定承認はしていない\n借入金の条件 / Aさん本人の確定した借入債務。団体信用生命保険等による弁済や、債権者による免除はない\n財産と債務 / 預金700万円、借入金500万円が残っている\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "被相続人の預金と借入金を単純承認により相続した人は、預金だけを取得し、借入金だけを一方的に相続対象から除外することはできない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "単純承認は、相続財産のうち都合のよいものだけを選んで承継する制度ではありません。資料ではBさんが唯一の相続人であり、預金と借入債務をともに承継します。限定承認や相続放棄とは制度・手続を区別します。",
+    "explanation": "正しい。単純承認は被相続人の権利と義務を原則として包括的に承継するものです。預金などのプラスの財産のみを取得し、借入金などの債務だけを一方的に除外することはできません。財産も債務も受け継がない相続放棄や、相続財産の限度で債務を負担する限定承認とは区別します。",
     "topic": "単純承認と財産・債務の承継",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-171",
-    "contentReview": "v141_acceptance_partition_gift_and_net_assets_scoped_migration",
+    "contentReview": "20261025_fp3_property_inheritance_exam_style_batch9_scoped_review",
     "choiceExplanations": [
-      "正解。単純承認では、預金だけ受け取り借入金を一方的に除外する選択はできません。",
-      "不適切。単純承認と、所定の手続を要する限定承認・相続放棄を混同しています。"
+      "正解。単純承認では財産と債務を包括的に受け継ぐのが原則です。",
+      "不適切。都合のよい財産だけを選んで相続する仕組みではありません。"
     ],
     "sourceUrl": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_14/index.html",
     "additionalSourceUrls": [
       "https://www.nta.go.jp/about/organization/ntc/kohon/souzoku/pdf/all.pdf"
     ],
     "sourceLabel": "裁判所・法テラス・国税庁講本の対象論点限定照合",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "主要点公式限定照合4/共通適用5/内部計算のみ2。ID初回時期不明は計上しない。国税庁講本は2026年1月1日基準で、4月1日統合全文を確認したものではない。"
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "公的機関の対象制度・基本要件を限定照合し、公式過去問本文を転載せず短文に独自再作問。法令基準日は2026年4月1日。人手監修は未了であり、全法令の包括監査も未実施。"
   },
   {
     "level": "3",
@@ -9238,33 +9238,33 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料では、Bさんが単純承認しても、預金額を超える400万円の借入債務だけは自動的に免除される。正しければ〇、誤っていれば×を選びなさい。\n〈単純承認と財産・債務の承継〉\n項目 / 条件\n相続開始 / 2026年3月1日にAさんが死亡した\n相続人 / 成人の子Bさん1人のみ。配偶者やほかの子・代襲相続人はいない\nBさんの選択 / 単純承認した。相続放棄・限定承認はしていない\n借入金の条件 / Aさん本人の確定した借入債務。団体信用生命保険等による弁済や、債権者による免除はない\n財産と債務 / 預金800万円、借入金1,200万円のみが残っている\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "相続人が被相続人の債務について、相続によって得た財産の限度でのみ負担する制度は、限定承認ではなく単純承認である。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "1,200万円－800万円＝400万円の不足があっても、単純承認ではその部分が自動的に免除されることはありません。資料では弁済や免除の事情がなく、Bさんは自己の財産からも弁済する責任を負い得ます。限定承認による責任の限定と区別します。",
+    "explanation": "誤り。相続財産の限度で被相続人の債務を負担するのは限定承認です。単純承認では、原則として被相続人の権利や借金などの義務を包括的に承継します。限定承認は相続人全員で家庭裁判所に申述する必要があり、単純承認と異なります。",
     "topic": "単純承認と財産・債務の承継",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-174",
-    "contentReview": "v141_acceptance_partition_gift_and_net_assets_scoped_migration",
+    "contentReview": "20261025_fp3_property_inheritance_exam_style_batch9_scoped_review",
     "choiceExplanations": [
-      "不適切。財産の不足額400万円が、単純承認によって自動で免除されることはありません。",
-      "正解。単純承認では、相続で得た預金額を超える債務も原則として承継します。"
+      "不適切。相続財産の限度で債務を負担する制度は限定承認です。",
+      "正解。単純承認ではなく限定承認の説明になっているため誤りです。"
     ],
     "sourceUrl": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_14/index.html",
     "additionalSourceUrls": [
       "https://www.nta.go.jp/about/organization/ntc/kohon/souzoku/pdf/all.pdf"
     ],
     "sourceLabel": "裁判所・法テラス・国税庁講本の対象論点限定照合",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "主要点公式限定照合4/共通適用5/内部計算のみ2。ID初回時期不明は計上しない。国税庁講本は2026年1月1日基準で、4月1日統合全文を確認したものではない。"
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "公的機関の対象制度・基本要件を限定照合し、公式過去問本文を転載せず短文に独自再作問。法令基準日は2026年4月1日。人手監修は未了であり、全法令の包括監査も未実施。"
   },
   {
     "level": "3",
