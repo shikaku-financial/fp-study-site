@@ -63,7 +63,10 @@ jobs:
 
   webkit-mobile:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # WebKit's system libraries are installed via apt and can exceed 15 min on
+    # fresh Ubuntu runners when the default Azure mirror is slow. Keep all
+    # WebKit smoke assertions rather than cancelling them during installation.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,7 +78,17 @@ jobs:
       - name: Install isolated browser test dependency
         run: npm install --no-save --no-package-lock playwright@1.56.1
       - name: Install WebKit runtime
-        run: npx playwright install --with-deps webkit
+        run: |
+          # Ubuntu hosted runners can use Azure apt mirrors that are
+          # unexpectedly slow. Match the repository's Boki browser runner:
+          # switch only to the official Ubuntu archive before installing
+          # Playwright WebKit's required OS dependencies.
+          for source in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
+            if [ -f "$source" ]; then
+              sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' "$source"
+            fi
+          done
+          npx playwright install --with-deps webkit
       - name: Run WebKit mobile viewport smoke
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/fp-lab-http.log 2>&1 &
