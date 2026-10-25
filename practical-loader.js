@@ -4,7 +4,7 @@
   const scripts = [
     'practical-questions.js?v=b20317f65322',
     'practical-materials.js?v=1726c5125a1c',
-    'practical.js?v=20261025material'
+    'practical.js?v=4d04dbdf8b73d1'
   ];
   const buttons = ['openPractical','openPracticalTop'].map(id => document.getElementById(id));
   const status = document.getElementById('practicalLoadStatus');
