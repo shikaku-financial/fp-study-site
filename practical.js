@@ -314,6 +314,8 @@
           wrapper.removeAttribute('role');
           wrapper.removeAttribute('aria-label');
         }
+      }else if(headers.length===3){
+        table.classList.add('material-table-three-compact');
       }else if(headers.length>=4){
         table.classList.add('material-table-mobile-cards');
         for(const row of table.tBodies[0]?.rows||[]){
@@ -331,6 +333,25 @@
       }
     }
   }
+  function renderPracticalPrompt(container,q){
+    // Shared reading hierarchy: never mutate question content or answer data.
+    // A leading instruction can be followed by conditions for the answer fields.
+    const text=String(q.question).replace(/。(?!\s|$)/g,'。\n');
+    const firstBreak=text.indexOf('\n');
+    const instruction=firstBreak<0?'':text.slice(0,firstBreak+1);
+    const remainder=firstBreak<0?'':text.slice(firstBreak+2);
+    const conditions=/^(?:[①-⑳](?:は|について|：)|なお[、，]|ただし[、，]|いずれも|単位は|計算途中|条件は)/.test(remainder);
+    const asks=/選びなさい|求めなさい|答えなさい|計算しなさい|各欄|正しいもの|適切なら|不適切なら/.test(instruction);
+    container.replaceChildren();
+    if(!conditions||!asks){container.textContent=text;return;}
+    const main=document.createElement('span');main.className='pr-question-primary';
+    main.textContent=text.slice(0,firstBreak+2);
+    const supplementary=document.createElement('span');
+    supplementary.className='pr-question-conditions';
+    supplementary.textContent=remainder;
+    supplementary.setAttribute('aria-label','設問の前提・補足：'+remainder);
+    container.append(main,supplementary);
+  }
   function renderQuestion(){
     if(!attempt)return;
     const tr=trackFor(attempt.track),q=attempt.questions[attempt.pos];
@@ -344,7 +365,7 @@
     markDistributionAmountTable($p('prCaseText'),q);
     improveMobileMaterialTables($p('prCaseText'));
     $p('prTopic').textContent=`学習テーマ：${q.topic}｜この問題の法令基準日：${q.lawReferenceDate || "未登録"}（数値条件は設例指定）`;
-    $p('prQuestion').textContent=String(q.question).replace(/。(?!\s|$)/g,'。\n');
+    renderPracticalPrompt($p('prQuestion'),q);
     $p('prChoices').replaceChildren();
     const number=q.kind==='numeric',multi=isMulti(q);
     $p('prAutoNextLabel').classList.toggle('hidden',number||multi);
