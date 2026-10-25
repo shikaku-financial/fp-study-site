@@ -5,7 +5,7 @@ const hub=read('index.html'),fp=read('fp.html'),bk=read('boki.html');
 assert.ok(hub.includes('id="labs"')&&hub.includes('href="fp.html"')&&hub.includes('href="boki.html"'));
 assert.ok(!hub.includes('id="quiz"'),'parent home must not be an FP exam');
 assert.ok(hub.includes('href="fp.html?level=2"')&&hub.includes('href="fp.html?level=3"'));
-for(const file of ['fp.html','boki.html','guide.html','fp2-study.html','fp3-study.html','fp-level-comparison.html','fp-calculation-guide.html','practical-tracks.html','fp2-nonlife-practical.html','fp3-mock-exam.html','about.html','privacy.html','contact.html']){
+for(const file of ['fp.html','boki.html','guide.html','fp2-study.html','fp3-study.html','fp-level-comparison.html','fp-calculation-guide.html','practical-tracks.html','fp2-nonlife-practical.html','fp3-mock-exam.html','boki3-study.html','boki2-study.html','about.html','privacy.html','contact.html']){
  const html=read(file);assert.ok(html.includes('class="fll-header"')&&html.includes('class="fll-footer"'),file+' common brand shell');
  assert.ok(html.includes('href="index.html"')&&html.includes('href="brand.css?v=20261023d"'),file+' parent entry and theme');
 }
@@ -17,6 +17,7 @@ for(const file of ['practical-questions.js','practical-materials.js','practical.
 assert.ok(loader.indexOf('practical-questions.js?')<loader.indexOf('practical-materials.js?')&&loader.indexOf('practical-materials.js?')<loader.indexOf('practical.js?'),'practical module ordering');
 assert.ok(fp.includes('id="practicalLoadStatus"')&&fp.includes('aria-live="polite"'),'lazy module status required');
 assert.ok(bk.includes('boki-data.js?')&&bk.includes('boki-extra.js?')&&bk.includes('boki-core.js?')&&bk.includes('boki.js?'));
+for(const grade of ['2','3'])assert.ok(bk.includes('href="boki'+grade+'-study.html"'),'bookkeeping grade guide not discoverable '+grade);
 // Public trust disclosures must not claim unperformed human expert review or hide enabled analytics.
 const about=read('about.html');
 assert.ok(about.includes('id="review-policy"'),'review process must have a public anchor');
