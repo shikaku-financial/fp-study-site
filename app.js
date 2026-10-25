@@ -332,7 +332,7 @@ function submitAnswer() {
   const fb = $('feedback'); fb.replaceChildren(); fb.classList.remove('hidden');
   const head = document.createElement('strong'); head.className = isCorrect ? 'correct' : 'wrong'; head.textContent = isCorrect ? '正解です！' : '不正解です';
   const answer = document.createElement('p'); answer.textContent = `正解：${q.choices[q.answer]}`;
-  const explanation = document.createElement('p'); explanation.className = 'fp-explanation'; renderAcademicExplanation(explanation,q);
+  const explanation = document.createElement('p'); explanation.className = 'fp-explanation'; explanation.textContent = String(q.explanation).replace(/。(?!\s|$)/g,'。\n'); if(q.id==='fp3-144' && typeof renderAcademicExplanation==='function') renderAcademicExplanation(explanation,q);
   fb.append(head, answer, explanation); appendChoiceExplanations(fb, q); appendQuestionSource(fb, q);
   [...$('choices').children].forEach(b => { b.disabled = true; });
   $('submit').classList.add('hidden'); $('next').classList.remove('hidden');
@@ -615,7 +615,7 @@ function renderExamReview() {
     const question = document.createElement('div'); question.className = 'review-question'; renderAcademicQuestion(question,q);
     const yours = document.createElement('p'); yours.textContent = `あなたの回答：${answer === null ? '未回答' : q.choices[answer]}`;
     const right = document.createElement('p'); right.textContent = `正解：${q.choices[q.answer]}`;
-    const why = document.createElement('p'); why.className = 'muted fp-explanation'; renderAcademicExplanation(why,q,'解説：');
+    const why = document.createElement('p'); why.className = 'muted fp-explanation'; why.textContent = `解説：${String(q.explanation).replace(/。(?!\s|$)/g,'。\n')}`; if(q.id==='fp3-144' && typeof renderAcademicExplanation==='function') renderAcademicExplanation(why,q,'解説：');
     body.append(question, yours, right, why); appendChoiceExplanations(body, q); appendQuestionSource(body, q);
     item.append(heading, body); container.append(item);
   });
