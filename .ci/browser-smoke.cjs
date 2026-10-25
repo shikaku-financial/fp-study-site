@@ -527,6 +527,83 @@ async function main(){
       }
       await page.setViewportSize({width:390,height:844});
     });
+    await step('FP2 supplemental conditions are visually distinct and keep four answers',async()=>{
+      await visible('#home');
+      await page.locator('#openPractical').click();
+      await page.locator('#practicalHome').waitFor({state:'visible',timeout:15000});
+      await page.locator('#prSelectLevel2').click();
+      await page.locator('#prTracks .pr-track').first().locator('button.primary').click();
+      await visible('#practicalExam');
+      assert.match(await page.locator('#prProgress').innerText(),/^1\/40問/);
+      const prompt=page.locator('#prQuestion');
+      const main=prompt.locator('.pr-question-primary');
+      const support=prompt.locator('.pr-question-conditions');
+      assert.equal(await main.count(),1,'numbered question has a primary instruction');
+      assert.equal(await support.count(),1,'numbered condition text has a supporting block');
+      const rendered=await prompt.textContent();
+      const source=await page.evaluate(()=>PRACTICAL_QUESTIONS.find(q=>q.id==='pr-jafp2-001').question.replace(/。(?!\s|$)/g,'。\n'));
+      assert.equal(rendered,source,'visual split must preserve question content and punctuation');
+      assert.match(await support.textContent(),/①は同種の代理交渉/);
+      assert.match(await support.textContent(),/③は仮定事例/);
+      assert.equal(await page.locator('#prMultiNumeric fieldset').count(),4,'all four ○× answer fields must remain');
+      for(const width of [320,390]){
+        await page.setViewportSize({width,height:780});
+        const styles=await prompt.evaluate(el=>{
+          const main=el.querySelector('.pr-question-primary'),support=el.querySelector('.pr-question-conditions');
+          return {primary:Number.parseInt(getComputedStyle(main).fontWeight,10),
+            supporting:Number.parseInt(getComputedStyle(support).fontWeight,10),
+            supportingSize:Number.parseFloat(getComputedStyle(support).fontSize),
+            primarySize:Number.parseFloat(getComputedStyle(main).fontSize),
+            lineHeight:Number.parseFloat(getComputedStyle(support).lineHeight),
+            page:document.documentElement.scrollWidth,viewport:innerWidth};
+        });
+        assert.ok(styles.primary>=600&&styles.supporting<=400,
+          'conditions must be less bold than the question '+width+': '+JSON.stringify(styles));
+        assert.ok(styles.supportingSize>=14&&styles.supportingSize<styles.primarySize&&
+          styles.page<=styles.viewport+2,'readable supporting block at '+width+': '+JSON.stringify(styles));
+      }
+      await page.locator('#prSaveExit').click();
+      await visible('#practicalHome');
+      await page.locator('#prBackHome').click();
+      await visible('#home');
+      await page.setViewportSize({width:390,height:844});
+    });
+    await step('FP2 rental income tables keep numeric column while reducing cell wrapping',async()=>{
+      await visible('#home');
+      await page.locator('#openPractical').click();
+      await page.locator('#practicalHome').waitFor({state:'visible',timeout:15000});
+      await page.locator('#prSelectLevel2').click();
+      await page.locator('#prTracks .pr-track').first().locator('button.primary').click();
+      await visible('#practicalExam');
+      for(let i=0;i<10;i++)await page.locator('#prNext').click();
+      assert.match(await page.locator('#prProgress').innerText(),/^11\/40問/);
+      const tables=page.locator('#prCaseText table.material-table-three-compact');
+      assert.equal(await tables.count(),2,'two rental income and expense sheets need 3-column fitting');
+      const allText=await page.locator('#prCaseText').innerText();
+      for(const value of ['360','96','84','18','24','16','62'])
+        assert.ok(allText.includes(value),'rental amount absent '+value);
+      for(const width of [320,390]){
+        await page.setViewportSize({width,height:780});
+        for(const table of await tables.all()){
+          const geometry=await table.evaluate(el=>{
+            const w=el.closest('.material-table-wrap');
+            const second=el.tHead.rows[0].cells[1];
+            return {total:el.getBoundingClientRect().width,client:w.clientWidth,
+              scroll:w.scrollWidth,numberWidth:second.getBoundingClientRect().width,
+              nowrap:getComputedStyle(second).whiteSpace,
+              page:document.documentElement.scrollWidth,viewport:innerWidth};
+          });
+          assert.ok(geometry.total<=geometry.client+2&&geometry.scroll<=geometry.client+2 &&
+            geometry.numberWidth>=32&&geometry.nowrap==='nowrap'&&geometry.page<=geometry.viewport+2,
+            'rental table must show all 3 columns @'+width+': '+JSON.stringify(geometry));
+        }
+      }
+      await page.locator('#prSaveExit').click();
+      await visible('#practicalHome');
+      await page.locator('#prBackHome').click();
+      await visible('#home');
+      await page.setViewportSize({width:390,height:844});
+    });
     await step('JAFP2 investment distribution values remain readable at 320px and 390px',async()=>{
       // Reported iPhone screenshot: FP2 JAFP practical question 3, "分配時の資料".
       await visible('#home');
