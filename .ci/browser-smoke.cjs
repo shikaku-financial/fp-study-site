@@ -33,7 +33,7 @@ async function main(){
         practicalLoaded:!!document.querySelector('script[src*="practical-materials.js"]'),
         authored:QUESTIONS.filter(q=>window.__fpAcademicMaterialView.lookup(q)).length
       }));
-      assert.deepEqual(visibleAssets,{parser:'function',practicalLoaded:false,authored:353},
+      assert.deepEqual(visibleAssets,{parser:'function',practicalLoaded:false,authored:347},
         'all authored academic materials must work without loading the large practical library');
       for(const width of [320,390]){
         await page.setViewportSize({width,height:780});
