@@ -235,7 +235,7 @@ console.log('PASS: six property-law question pairs have current primary citation
  }
  const afterFive=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
  assert.equal(afterFive.reviewedCount,0,'automated legal citations must not certify human review');
- assert.equal(afterFive.flagged.length,0,'no mechanical audit candidates remain');
+ assert.equal(afterFive.flagged.length,0,'no mechanical audit candidates remain: '+JSON.stringify(afterFive.flagged.map(e=>({id:e.id,reasons:e.reasons}))));
  assert.ok(!afterFive.flagged.some(e=>e.id==='fp2-114'),'self-contained balance-sheet arithmetic is now scoped and sourced');
  assert.ok(!afterFive.flagged.some(e=>e.id==='b3-ledger'),'validated ledger symmetry is not an answer leak');
 }
