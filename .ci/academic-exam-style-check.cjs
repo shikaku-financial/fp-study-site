@@ -24,10 +24,10 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,331,'16 exam-style true/false questions no longer require source tables');
+assert.equal(tables,325,'22 reauthored true/false questions no longer require source tables');
 assert.ok(cleaned>=200,'editorial caveats should be removed from most long academic materials');
-const convertedIds=['fp3-017','fp3-031','fp3-036','fp3-063','fp3-065','fp3-066','fp3-067','fp3-071','fp3-072','fp3-074','fp3-124','fp3-135','fp3-141','fp3-142','fp3-143','fp3-144'];
-const originalAnswers={'fp3-017':0,'fp3-031':0,'fp3-036':1,'fp3-063':1,'fp3-065':1,'fp3-066':0,'fp3-067':1,'fp3-071':0,'fp3-072':1,'fp3-074':1,'fp3-124':0,'fp3-135':0,'fp3-141':1,'fp3-142':0,'fp3-143':1,'fp3-144':1};
+const convertedIds=['fp3-017','fp3-031','fp3-036','fp3-063','fp3-065','fp3-066','fp3-067','fp3-071','fp3-072','fp3-074','fp3-124','fp3-135','fp3-141','fp3-142','fp3-143','fp3-144','fp3-037','fp3-069','fp3-070','fp3-131','fp3-132','fp3-133'];
+const originalAnswers={'fp3-017':0,'fp3-031':0,'fp3-036':1,'fp3-063':1,'fp3-065':1,'fp3-066':0,'fp3-067':1,'fp3-071':0,'fp3-072':1,'fp3-074':1,'fp3-124':0,'fp3-135':0,'fp3-141':1,'fp3-142':0,'fp3-143':1,'fp3-144':1,'fp3-037':0,'fp3-069':1,'fp3-070':1,'fp3-131':0,'fp3-132':0,'fp3-133':0};
 for(const id of convertedIds){
  const q=questions.find(item=>item.id===id);
  assert.ok(q,'missing reauthored exam question '+id);
@@ -36,6 +36,22 @@ for(const id of convertedIds){
  assert.equal(q.answer,originalAnswers[id],'correct answer unexpectedly changed '+id);
  assert.ok(q.choiceExplanations.every(s=>typeof s==='string'&&s.length>=15),'choice reasoning missing '+id);
 }
+// The previous insurance study text exposed the keyed answer as a direct
+// 1,100万円 / 1,200万円 comparison. The actual proposition must require
+// product knowledge and must not depend on the removed source table.
+const productBasics=['fp3-037','fp3-069','fp3-070','fp3-131','fp3-132','fp3-133'];
+for(const id of productBasics){
+ const q=questions.find(item=>item.id===id);
+ assert.ok(q&&!q.question.includes('〈'),'no table captions in reauthored insurance question '+id);
+ assert.ok(!/資料|提示額|独自設例/.test(q.question),'must be answerable without inspection of a data table '+id);
+ assert.ok(q.question.split('\n').length===1,'standalone insurance proposition '+id);
+ assert.ok(q.explanation.length>=65,'teach the rationale after answering '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','trace scoped source verification '+id);
+}
+const payout=questions.find(q=>q.id==='fp3-132');
+assert.match(payout.question,/現価/,'income-protection item should assess discounted present value');
+assert.ok(!/1,100万円|1,200万円/.test(payout.question),'the answer cannot be given away by two amounts');
+assert.match(payout.explanation,/将来の年金を現在価値に換算/);
 const bond=questions.find(q=>q.id==='fp3-003');
 const material=view.lookup(bond);
 assert.equal(material.rows.length,3,'FP3 direct-yield calculation still shows three data rows');
