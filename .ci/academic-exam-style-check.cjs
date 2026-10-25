@@ -24,7 +24,7 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,306,'41 self-contained exam questions do not require source tables');
+assert.equal(tables,301,'46 self-contained exam questions do not require source tables');
 assert.ok(cleaned>=200,'editorial caveats should be removed from most long academic materials');
 const convertedIds=['fp3-017','fp3-031','fp3-036','fp3-063','fp3-065','fp3-066','fp3-067','fp3-071','fp3-072','fp3-074','fp3-124','fp3-135','fp3-141','fp3-142','fp3-143','fp3-144','fp3-042','fp3-061','fp3-075','fp3-083','fp3-121','fp3-122','fp3-131','fp3-132','fp3-133','fp3-151','fp3-152','fp3-154','fp3-162','fp3-164','fp3-172','fp3-037','fp3-069','fp3-070','fp3-068','fp3-134'];
 const originalAnswers={'fp3-017':0,'fp3-031':0,'fp3-036':1,'fp3-063':1,'fp3-065':1,'fp3-066':0,'fp3-067':1,'fp3-071':0,'fp3-072':1,'fp3-074':1,'fp3-124':0,'fp3-135':0,'fp3-141':1,'fp3-142':0,'fp3-143':1,'fp3-144':1,'fp3-042':0,'fp3-061':0,'fp3-075':0,'fp3-083':0,'fp3-121':1,'fp3-122':1,'fp3-131':0,'fp3-132':0,'fp3-133':0,'fp3-151':0,'fp3-152':1,'fp3-154':0,'fp3-162':0,'fp3-164':1,'fp3-172':1,'fp3-037':0,'fp3-069':1,'fp3-070':1,'fp3-068':0,'fp3-134':0};
@@ -54,6 +54,16 @@ for(const [id,answer] of Object.entries(insuranceChoiceKey)){
  assert.ok(q.question.length<155&&!/資料の|〈/.test(q.question));
  assert.equal(q.choiceExplanations.length,3);
  assert.equal(q.sourceCheckedDate,'2026-10-25');
+}
+const inheritanceKeys={'fp3-027':0,'fp3-086':1,'fp3-087':0,'fp3-089':1,'fp3-090':1};
+for(const [id,answer] of Object.entries(inheritanceKeys)){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='true_false','inheritance format '+id);
+ assert.equal(q.answer,answer,'key unchanged '+id);
+ assert.equal(view.lookup(q),null,'superseded source table must stay hidden '+id);
+ assert.ok(q.question.length<=115&&!q.question.includes('資料'),'authentic concise text '+id);
+ assert.ok(q.explanation.length>=50&&q.choiceExplanations.length===2,'reasoned answer '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','primary source checked '+id);
 }
 const bond=questions.find(q=>q.id==='fp3-003');
 const material=view.lookup(bond);

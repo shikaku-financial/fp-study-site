@@ -20,7 +20,7 @@ for(const [id,answer,expected] of cases){
 }
 const noSibling=get('fp3-027');
 assert.equal(noSibling.answer,0);
-assert.match(noSibling.question,/兄弟姉妹には、遺留分が認められない/);
+assert.match(noSibling.question,/兄弟姉妹には、?遺留分が認められない/);
 const monetary=get('fp3-056');
 assert.equal(monetary.answer,0);
 assert.match(monetary.question,/金銭の支払を請求できる/);
