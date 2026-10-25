@@ -2260,29 +2260,31 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "three_choice",
-    "question": "資料の外貨資産だけの円換算額はどれか。\n〈外貨のみの円換算〉\n項目 / 条件\n外貨資産 / 100米ドル\n提示レート / 1米ドル＝150円\n別の円預金 / 15,000円（本問の計算対象外）\n時点・相場・資産は独自の比較用仮定で、実際の相場や商品実績ではない。法令基準日：2026年4月1日。\n外貨額の増減、利息、売買、追加投資・引出し、手数料、税額は考慮しない。",
+    "question": "Aさんは外貨預金に預けるため1,000米ドルを、1米ドル＝151円のTTS（円から米ドルへの預入時のレート）で購入した。後日、利息は付かず、1,000米ドルを1米ドル＝149円のTTB（米ドルから円への払戻時のレート）で全額円に戻した。この往復取引の円ベースの損益として最も適切なものはどれか。適用レートには為替手数料が含まれ、別途の費用・税金はない。",
     "choices": [
-      "150円",
-      "3万円",
-      "1万5,000円"
+      "2,000円の利益",
+      "損益なし（0円）",
+      "2,000円の損失"
     ],
     "answer": 2,
-    "explanation": "外貨だけなら15,000円。別の円預金を重複して加算しません。",
-    "topic": "外貨のみの円換算",
-    "revision": 4,
-    "contentReview": "v122_fx_weighted_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "explanation": "円から米ドルに換える際はTTSを使用するため、1,000米ドルの購入に151,000円を支払います。米ドルを円に戻す際はTTBを使用し、1,000米ドル×149円＝149,000円を受け取ります。円ベースの損益は149,000円－151,000円＝－2,000円で、2,000円の損失です。TTSとTTBには為替手数料相当分が含まれ、両者の差によって為替相場の仲値が変わらなくても円ベースで損失が生じ得ます。",
+    "topic": "外貨預金のTTS・TTB適用と円ベースの往復為替損益",
+    "revision": 5,
+    "contentReview": "20261026_fp3_fx_roundtrip_and_household_target_batch23",
+    "verificationStatus": "ai_scoped_primary_bank_rules_and_math_checked_human_review_pending",
     "choiceExplanations": [
-      "不適切。150円は1米ドル当たりのレートであり、100米ドル分ではありません。",
-      "不適切。30,000円は円預金15,000円を加えた合計で、外貨だけの換算額ではありません。",
-      "正解。100米ドル×150円／米ドル＝15,000円です。"
+      "不適切。受取額149,000円は預入時の支払額151,000円より2,000円少ないため、利益ではありません。外貨払戻しにはTTBを適用します。",
+      "不適切。米ドル数量は1,000米ドルで変わらなくても、円に換えるTTSとTTBが異なるため円ベースでは損失が生じています。",
+      "正解。預入額1,000×151＝151,000円、払戻額1,000×149＝149,000円。差額は－2,000円なので損失です。"
     ],
     "lawReferenceDate": "2026-04-01",
-    "sourceUrl": "https://www.boj.or.jp/about/education/oshiete/intl/g18.htm",
-    "additionalSourceUrls": [],
-    "sourceLabel": "日本銀行の円高・円安定義／独自仮定の換算検算",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "公式定義2問と内部検算11問を区別。法令改正照合は加算なし。ID初回時期未確定。"
+    "sourceUrl": "https://www.bk.mufg.jp/tameru/gaika/hajimeru/kiso/kawase.html",
+    "additionalSourceUrls": [
+      "https://www.bk.mufg.jp/tameru/gaika/column/011/index.html"
+    ],
+    "sourceLabel": "三菱UFJ銀行：外貨預金のTTS・TTBと円貨換算損益",
+    "sourceCheckedDate": "2026-10-26",
+    "reviewNote": "MUFG公式の外貨預金TTS・TTB（円→外貨はTTS、外貨→円はTTB）を限定照合。1,000米ドル、TTS151円、TTB149円は独自仮定。151,000円支払い・149,000円受取りで差損2,000円を独立検算。実際の相場・手数料率や税法全般・人手監修は未確認。"
   },
   {
     "id": "fp3-046",
@@ -4657,33 +4659,33 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "three_choice",
-    "question": "資料の年間収支は（　）である。\n〈家計の年間収支・残高〉\n項目・期間 / 金額（万円、明記の利率を除く）\n手取り収入（年額） / 420（税・社会保険料控除後）\n生活費（年額） / 300\nその他支出（年額） / 60（生活費との重複なし）\n2026年の年間計画の提示額を使う。他の収入・支出、物価変動はない。税額・社会保険料を法令から計算する問題ではない。\n法令基準日：2026年4月1日。金額・計算条件は独自の仮定。\n定義・指定条件の計算確認。税率・保険料率・全法令・包括監修の確認とは区別する。",
+    "question": "Aさんの家計は、年間手取り収入420万円、生活費300万円、その他支出150万円であり、ほかの収入・支出はない。来年の収入を変えず、年間収支を30万円の黒字にするには、年間支出を最低いくら減らす必要があるか。支出の重複や利息等の変動はなく、削減額だけを変更する。",
     "choices": [
-      "60万円の赤字",
-      "120万円の黒字",
-      "60万円の黒字"
+      "30万円",
+      "90万円",
+      "60万円"
     ],
     "answer": 2,
-    "explanation": "420－300－60＝60万円の黒字です。収入が支出を上回ると黒字で、赤字とは符号が逆です。手取り額なので税・社会保険料を追加控除しません。",
-    "topic": "年間収支・手取り・金融資産残高",
+    "explanation": "現在の年間収支は420万円－（生活費300万円＋その他支出150万円）＝－30万円（赤字）です。目標は30万円の黒字なので、収支を－30万円から＋30万円へ60万円改善する必要があります。収入を一定とする本問では、必要な年間支出削減額は60万円です。30万円の削減では収支は0円、90万円減らすと60万円の黒字になり、目標に対して過大です。",
+    "topic": "家計の赤字から目標黒字へ改善する年間支出削減額",
     "sourceUrl": "https://www.jafp.or.jp/know/fp/sheet/",
     "id": "fp3-093",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "不適切。収入420万円が支出360万円を上回るので、60万円は赤字ではありません。",
-      "不適切。その他支出60万円を控除しないと420－300＝120万円の黒字です。",
-      "正解。420－300－60＝60万円の黒字です。"
+      "不適切。30万円の削減で現在の30万円の赤字は解消しますが、収支は0円にとどまり、目標の30万円の黒字には届きません。",
+      "不適切。90万円の削減では収支が60万円の黒字となり、30万円の黒字を達成するための最低必要額を超えます。",
+      "正解。現在30万円の赤字から目標30万円の黒字まで、30＋30＝60万円の年間支出削減が必要です。"
     ],
     "additionalSourceUrls": [
       "https://jafp.or.jp/know/fp/sheet/files/2_Income_outgo.pdf"
     ],
     "sourceLabel": "日本FP協会：家計の基本定義／提示額の独立計算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v118_household_math_scoped_migration",
-    "verificationStatus": "given_assumptions_math_checked_comprehensive_audit_incomplete",
-    "reviewNote": "家計の定義は公式説明、設例数値・全誤答式は内部検算。税制改正/個別保険料率の照合件数にしない。初回ID時期未確定。"
+    "sourceCheckedDate": "2026-10-26",
+    "contentReview": "20261026_fp3_fx_roundtrip_and_household_target_batch23",
+    "verificationStatus": "given_assumptions_math_checked_human_review_pending",
+    "reviewNote": "日本FP協会の家計収支という概念に沿う独自金額の算術設例。現在の収支420−300−150＝−30万円から、目標＋30万円へ必要な改善額60万円を独立計算。既存fp3-035は給与額から手取りと黒字額を算定する基礎練習として維持。人手監修・実際の家計への適用判断は未完了。"
   },
   {
     "level": "3",
