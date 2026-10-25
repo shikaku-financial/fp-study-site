@@ -2622,33 +2622,33 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料では本文等を本人が自書する一方、添付財産目録はパソコンで作成でき、その目録の毎葉（自書でない記載が両面にあれば両面）に本人が署名・押印する必要がある。正しければ〇、誤っていれば×を選びなさい。\n〈紙の自筆証書遺言と添付財産目録〉\n項目 / 条件\n作成時点 / 2026年3月1日。紙の自筆証書遺言を作成する\n保管の前提 / 本人が自宅で保管する。法務局の保管申請の用紙・余白等の様式は問わない\n比較する部分 / 財産を誰に承継させるかを書く本文、日付・氏名、添付する財産目録\n範囲 / 自書と署名・押印の方式を問う。遺言能力等を含めた有効性全体の審査ではない\n財産目録 / パソコンで作成し、紙の両面に自書でない記載がある\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "自筆証書遺言は本文を遺言者本人が自書する必要があるが、別紙の財産目録はパソコンで作成することもでき、その場合は遺言者が目録の所定の箇所に署名・押印する必要がある。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "本文、日付、氏名の自書と押印が基本です。添付する財産目録には自書の例外がありますが、各葉に署名・押印を要し、自書でない記載が両面にあれば両面に必要です。目録の例外を、誰へ何を承継させるかを書く本文に広げてはいけません。",
+    "explanation": "正しい。自筆証書遺言の本文、日付、氏名は遺言者本人が自書して押印します。一方、添付する財産目録はパソコン等で作成できます。ただし自書しない財産目録の毎葉に遺言者本人の署名・押印が必要で、自書でない記載が両面にある場合は両面に必要です。財産目録の例外を本文には適用できません。",
     "topic": "紙の自筆証書遺言と添付財産目録",
-    "sourceUrl": "https://www.koshonin.gr.jp/notary/ow02/2-q18",
-    "sourceLabel": "裁判所・日本公証人連合会・千葉県立図書館・衆議院制定法律の対象論点限定照合",
+    "sourceUrl": "https://www.moj.go.jp/MINJI/minji07_00240.html",
+    "sourceLabel": "法務省：自筆証書遺言の方式（財産目録の自書例外と署名押印）",
     "lawReferenceDate": "2026-04-01",
-    "revision": 4,
+    "revision": 5,
     "reviewStatus": "primary_source_checked",
     "reviewedAt": "2026-10-13",
     "v69ReviewScope": "紙の自筆証書遺言の本文・日付・氏名の自書、財産目録の例外、両面を含む署名押印の限定確認。",
     "v69PreviousSourceUrl": "https://www.moj.go.jp/MINJI/minji07_00240.html",
     "choiceExplanations": [
-      "正解。自書の例外は添付財産目録であり、資料の両面にはそれぞれ署名・押印が必要です。",
-      "不適切。添付目録は所定の署名・押印をすればパソコン作成が認められます。本文までパソコンでよいという意味ではありません。"
+      "正解。本文は自書、添付財産目録は所定の署名・押印をすればパソコンで作成できます。",
+      "不適切。自書の例外が認められるのは添付財産目録であり、本文までパソコンで作成できるわけではありません。"
     ],
     "additionalSourceUrls": [
       "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/19620180713072.htm"
     ],
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v140_reserved_portion_handwritten_will_inheritance_start_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂主要点2/共通適用1/過去公式再確認7。基準日統合全文・全改正の確認ではない。",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_will_pension_tax_exam_style_batch10",
+    "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
+    "reviewNote": "法務省・日本年金機構・国税庁の公表資料で対象概念を限定照合。法令基準日は2026年4月1日。過去問の本文転載なし。全条文・全年度の包括監修および人手監修は未了。",
     "priorSourceReview": "v69"
   },
   {
@@ -7593,30 +7593,30 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "資料の加入記録では期間の合計が132月であるため、老齢基礎年金の受給資格期間も132月となる。\n〈国民年金の加入記録〉\n項目 / 内容\n保険料納付済期間 / 108月\n学生納付特例の承認期間 / 12月（追納なし）\n未納期間 / 12月（納付・追納等なし）\n各期間は重複せず、20歳以上60歳未満の期間である。ほかに保険料免除期間、合算対象期間、厚生年金加入期間等はない。",
+    "question": "国民年金の学生納付特例の承認を受けた期間は、保険料を追納しなかった場合、老齢基礎年金の受給資格期間にも年金額の計算にも算入されない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "×。納付済108月と学生納付特例の承認12月は受給資格期間に含まれますが、未納12月は含まれません。受給資格期間は120月（10年）です。また、追納していない学生納付特例期間は年金額の計算には反映されないため、年金額に反映するのは納付済108月です。",
+    "explanation": "誤り。学生納付特例の承認期間は、保険料を追納しなくても老齢基礎年金の受給資格期間には算入されます。ただし、追納しない限り老齢基礎年金額には反映されません。保険料の未納期間は受給資格期間にも原則として算入されないため、学生納付特例と未納を区別します。",
     "topic": "学生納付特例と受給資格期間",
     "createdVersion": 9,
-    "revision": 3,
+    "revision": 4,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-123",
-    "contentReview": "v93_pension_scoped_primary_review",
+    "contentReview": "20261025_fp3_will_pension_tax_exam_style_batch10",
     "sourceUrl": "https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html",
     "sourceName": "制度確認用の公的資料",
     "sourceLabel": "日本年金機構：国民年金保険料の学生納付特例制度",
-    "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.93：学生納付特例、付加年金、繰上げ・繰下げの条件・数値・各選択肢を限定確認。2026年4月1日基準。包括監修は未完了。",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "法務省・日本年金機構・国税庁の公表資料で対象概念を限定照合。法令基準日は2026年4月1日。過去問の本文転載なし。全条文・全年度の包括監修および人手監修は未了。",
     "choiceExplanations": [
-      "不適切。加入記録上の期間と受給資格期間は同じとは限らず、未納12月を加えることはできません。",
-      "正解。108＋12＝120月。学生納付特例を単なる未納と同じ扱いにしない点にも注意します。"
+      "不適切。学生納付特例の承認期間は、追納しなくても受給資格期間には含まれます。",
+      "正解。学生納付特例の承認期間は受給資格期間に算入されますが、追納がなければ年金額に反映されません。"
     ]
   },
   {
@@ -8556,25 +8556,25 @@ const QUESTIONS = [
     "level": "3",
     "category": "タックスプランニング",
     "format": "true_false",
-    "question": "資料の純損失は、法令基準日時点の制度の原則では、翌年以後3年間にわたり繰り越して所得金額から控除することができる。正しければ〇、誤っていれば×を選びなさい。\n〈純損失の原則的な繰越期間〉\n項目 / 条件\n対象者 / 日本の居住者で、小売業を営む個人Aさん\n損失の発生 / 2025年分について青色申告。事業の損失を損益通算しても控除しきれない純損失が残った\n申告等 / 損失が生じた年の申告とその後の連続申告など、繰越しの要件を満たす\n損失の区分 / 災害による損失ではなく、特定非常災害等による5年特例の適用なし\nほかの制度 / 前年への繰戻し還付は受けず、株式の譲渡損失・居住用財産の特例などは扱わない\n期間内でも既に控除した損失は再利用しない。各年の控除額は未控除残高や所得により決まり、本問はその金額を計算しない。",
+    "question": "青色申告者が事業所得等の損失を損益通算してもなお純損失が生じた場合、所定の要件を満たせば、原則として翌年以後3年間にわたり繰り越して所得金額から控除できる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "損益通算をしても残る純損失について、提示条件では原則として翌年以後3年間繰り越せます。2025年分の損失なら、法令基準日時点の制度で対象となる年分は2026～2028年分です。事業の赤字全額をそのまま純損失とせず、先に損益通算を行います。災害特例の5年とは区別し、繰戻し還付に使用した同じ損失を重ねて繰り越すものではありません。",
+    "explanation": "正しい。青色申告者に純損失が生じ、申告などの要件を満たすときは、損益通算後も残る純損失を原則として翌年以後3年間に繰り越して所得金額から控除できます。特定非常災害に伴う一定の純損失については5年間となる特例があります。損失が生じた事業所得の赤字全額と、損益通算後の純損失は区別します。",
     "topic": "純損失の原則的な繰越期間",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_rule_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-153",
-    "contentReview": "v131_blue_return_loss_scoped_migration",
+    "contentReview": "20261025_fp3_will_pension_tax_exam_style_batch10",
     "choiceExplanations": [
-      "正解。資料は通常の青色申告による純損失で、原則の3年繰越しに該当します。",
-      "不適切。資料の条件で原則3年とする記述は正しいため、×ではありません。"
+      "正解。通常の純損失の繰越控除期間は翌年以後3年間で、一定の災害特例は別です。",
+      "不適切。要件を満たした青色申告者の純損失は、原則として翌年以後3年間繰り越せます。"
     ],
     "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm",
     "additionalSourceUrls": [
@@ -8582,8 +8582,8 @@ const QUESTIONS = [
       "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm"
     ],
     "sourceLabel": "国税庁：青色申告・損益通算・損失申告の手引き",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂主要事項公式照合3/過去確認論点の再確認1を区別。法令基準日と2025損失発生年・2026以後の対象年分、確認日は別。条文全文・全例外は未確認。"
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "法務省・日本年金機構・国税庁の公表資料で対象概念を限定照合。法令基準日は2026年4月1日。過去問の本文転載なし。全条文・全年度の包括監修および人手監修は未了。"
   },
   {
     "level": "3",
