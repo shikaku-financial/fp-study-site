@@ -33,7 +33,7 @@ async function main(){
         practicalLoaded:!!document.querySelector('script[src*="practical-materials.js"]'),
         authored:QUESTIONS.filter(q=>window.__fpAcademicMaterialView.lookup(q)).length
       }));
-      assert.deepEqual(visibleAssets,{parser:'function',practicalLoaded:false,authored:237},
+      assert.deepEqual(visibleAssets,{parser:'function',practicalLoaded:false,authored:236},
         'all authored academic materials must work without loading the large practical library');
       for(const width of [320,390]){
         await page.setViewportSize({width,height:780});
@@ -111,7 +111,7 @@ async function main(){
           }finally{staging.remove();}
           return {count,stacked,three,checkedCells,viewport:innerWidth,errors:errors.slice(0,16)};
         });
-        assert.equal(report.count,235,'235 structured source tables expected (two family-only diagrams)');
+        assert.equal(report.count,234,'234 structured source tables expected (two family-only diagrams)');
         assert.equal(report.three,5,'all five academic three-column tables audited');
         assert.ok(report.checkedCells>1800,'every academic table cell measured');
         assert.deepEqual(report.errors,[],'numeric value overflow at '+width+': '+JSON.stringify(report));

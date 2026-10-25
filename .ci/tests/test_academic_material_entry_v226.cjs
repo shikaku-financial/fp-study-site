@@ -40,11 +40,13 @@ for(const [id,source] of Object.entries(expected)){
   assert.deepEqual(JSON.parse(JSON.stringify(actual.rows)),source.rows,'table data mismatch '+id);
  }
 }
-assert.equal(matched,230,'current authored materials must remain source-identical');
-assert.equal(stale,123,'track editorial changes including 50 newly changed exam questions');
-assert.equal(restored,7,'revised questions that still have a table must reconstruct from current text');
-assert.equal(ordinary,116,'revised standalone questions must not retain stale source tables');
-assert.equal(qs.filter(q=>lookup(q)).length,237,'237 current structured materials render');
+assert.equal(matched,228,'current authored materials must remain source-identical');
+assert.equal(stale,125,'track editorial changes including 52 newly changed exam questions');
+assert.equal(restored,8,'revised questions that still have a table must reconstruct from current text');
+assert.equal(ordinary,117,'revised standalone questions must not retain stale source tables');
+assert.equal(qs.filter(q=>lookup(q)).length,236,'236 current structured materials render');
+assert.equal(lookup(qs.find(q=>q.id==='fp2-014')),null,'batch27 old type comparison table must not be displayed');
+assert.ok(lookup(qs.find(q=>q.id==='fp2-010')),'batch27 revised 6-factor table must be reconstructed from current problem');
 for(const id of ['fp3-030','fp3-104']) assert.equal(lookup(qs.find(q=>q.id===id)),null,'batch26 old source table must remain stale '+id);
 for(const id of ['fp3-095','fp3-114']) assert.equal(lookup(qs.find(q=>q.id===id)),null,'batch25 obsolete definition table must stay absent '+id);
 for(const id of ['fp3-094','fp3-040']) assert.equal(lookup(qs.find(q=>q.id===id)),null,'batch24 obsolete descriptive tables must not reappear '+id);
@@ -59,4 +61,4 @@ assert.ok(!lookup({id:'test',question:'A question.'}),'ordinary text should reta
 const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert.match(page,/academic-view\.js\?v=/,'academic renderer must load on regular FP entry');
 assert.ok(page.indexOf('academic-view.js')<page.indexOf('app.js'),'renderer should load before academic quiz logic');
-console.log('PASS: 230 authored tables/diagrams match source; 7 revised tables reconstructed; 116 standalone questions remain plain text.');
+console.log('PASS: 228 authored tables/diagrams match source; 8 revised tables reconstructed; 117 standalone questions remain plain text.');

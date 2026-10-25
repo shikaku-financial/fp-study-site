@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,237,'237 academic questions retain structured source materials');
+assert.equal(tables,236,'236 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=154,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=153,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -116,6 +116,48 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch27: FP2 four-choice calculations must preserve grading indexes
+// and teach when a compound lump-sum future factor is applicable.
+{
+for(const [id,index] of Object.entries({'fp2-010':2,'fp2-014':2})){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q&&q.level==='2'&&q.format==='four_choice','batch27 FP2 question '+id);
+ assert.equal(q.answer,index,'unchanged historical answer index '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','unchanged site statute baseline '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-26','scoped verification date '+id);
+ assert.equal(q.choices.length,4,'four exam options '+id);
+ assert.equal(new Set(q.choices).size,4,'each exam choice distinct '+id);
+ assert.equal(q.choiceExplanations.length,4,'explain every choice '+id);
+ assert.ok(q.choiceExplanations.every(t=>t.length>=28),'substantive distractor reasons '+id);
+}
+const future=questions.find(x=>x.id==='fp2-010');
+const futureMaterials=view.lookup(future);
+assert.ok(futureMaterials,'keep coefficient source material for a real numeric exam calculation');
+assert.match(future.question,/4年後の税引前元利合計額/,'future value not coefficient label');
+assert.match(future.question,/表中の数値をそのまま用い/,'rounded displayed factor defines numerical answer');
+assert.ok(!future.question.includes('係数名の選択'),'obsolete name-lookup instruction removed');
+const p=future.question.match(/現在の([0-9]+)万円を年([0-9]+)％.*([0-9]+)年間/);
+const coef=future.question.match(/終価係数 \/ ([0-9.]+)/);
+assert.ok(p&&coef,'present capital, return, duration and future-value coefficient specified');
+const capital=Number(p[1]),years=Number(p[3]),rate=Number(p[2]),givenFactor=Number(coef[1]);
+assert.equal(years,4,'4 annual compounding periods');
+assert.equal(rate,3,'annual quoted rate');
+assert.ok(Math.abs(givenFactor-(1+rate/100)**years)<0.0001,'rounded factor independently checked');
+const futureAmount=capital*givenFactor; // amount in 10,000-yen units
+assert.equal(Math.round(futureAmount*1000),225100,'future yen-thousands calculated');
+assert.equal(future.choices[future.answer],'225万1,000円','computed answer at the original grading index');
+assert.equal(future.choices[0],'177万7,000円','current-value factor as distractor');
+assert.equal(future.choices[1],'836万7,200円','annuity factor as distractor');
+assert.equal(future.choices[3],'47万8,000円','sinking fund factor as distractor');
+const insurance=questions.find(x=>x.id==='fp2-014');
+assert.equal(view.lookup(insurance),null,'outdated answer-disclosing type table must not display');
+assert.equal(insurance.question.split(String.fromCharCode(10)).length,1,'four-choice scenario is self-contained');
+assert.match(insurance.question,/定期保険.*養老保険.*終身保険/,'all three contract types stated');
+assert.match(insurance.question,/10年後、Aさんが生存.*終身保険は有効/,'maturity and continued coverage conditions explicit');
+assert.match(insurance.choices[insurance.answer],/養老保険から満期保険金500万円.*終身保険の死亡保障300万円.*継続/,'endowment payout and whole life coverage distinguished');
+assert.match(insurance.explanation,/満期保険金.*死亡保険金.*同時に受け取ることはできません/,'death and survival benefits not simultaneous');
+assert.match(insurance.sourceUrl,/^https:\/\/www\.jili\.or\.jp\//,'primary life-insurance public foundation');
+}
 // Batch26: jurisdiction and start of the renunciation window depend on
 // decedent residence and when the heir learned of their inheritance,
 // while fund strategy is classified by objective rather than realized return.
