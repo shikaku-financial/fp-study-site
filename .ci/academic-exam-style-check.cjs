@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,267,'80 self-contained exam questions do not require source tables');
+assert.equal(tables,264,'264 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=184,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=181,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -62,6 +62,28 @@ for(const id of ['fp3-078','fp3-079']){
 assert.match(questions.find(q=>q.id==='fp3-078').explanation,/全体.*12万円/,'combined annual limit unchanged');
 assert.match(questions.find(q=>q.id==='fp3-079').explanation,/上限5万円/,'old-only ceiling');
 assert.match(questions.find(q=>q.id==='fp3-079').explanation,/適用限度額は4万円/,'combined ceiling');
+// New exam-style three-choice items must require rule application, not data copied from a table.
+const revisedThreeChoices={'fp3-150':2,'fp3-170':1,'fp3-180':2};
+for(const [id,key] of Object.entries(revisedThreeChoices)){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q && q.format==='three_choice' && q.level==='3','three-choice item exists '+id);
+ assert.equal(q.answer,key,'scoring key unchanged '+id);
+ assert.equal(q.choices.length,3,'three options '+id);
+ assert.equal(q.choiceExplanations.length,3,'choice explanations '+id);
+ assert.equal(view.lookup(q),null,'no stale answer-indicating table '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'self-contained exam-style stem '+id);
+ assert.ok(q.question.length<170,'concise exam stem '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','law baseline '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','source reviewed '+id);
+ assert.ok(q.sourceUrl.startsWith('https://'),'official reference '+id);
+ assert.ok(q.choiceExplanations.every(x=>x.length>=35),'specific rationale for all choices '+id);
+}
+const qNewNisa=questions.find(q=>q.id==='fp3-150');
+assert.match(qNewNisa.choices[qNewNisa.answer],/20年間.*無期限/,'old and new NISA contrasted');
+const qFixedTax=questions.find(q=>q.id==='fp3-170');
+assert.equal(qFixedTax.choices[qFixedTax.answer],'売主Bさん','January 1 registered seller is liable');
+const qBareTitle=questions.find(q=>q.id==='fp3-180');
+assert.equal(qBareTitle.choices[qBareTitle.answer],'底地','landowner side is bare title');
 const batch10Answers={'fp3-057':0,'fp3-123':1,'fp3-153':0};
 for(const [id,answer] of Object.entries(batch10Answers)){
  const q=questions.find(item=>item.id===id);
