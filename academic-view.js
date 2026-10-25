@@ -84,6 +84,13 @@
     if(m.rows.length){
       const wrap=el('div','material-table-wrap');
       const table=el('table','material-table academic-mobile-table');
+      // Keep three-column schedules legible: on phones, each source row is an
+      // item with its original column labels, never a squashed numeric column.
+      // Exceptionally long amounts in two-column tables use the same layout.
+      const hasLongAmount=m.rows.some(row=>row.some(value=>
+        (String(value).match(/[0-9０-９][0-9０-９,.，]*(?:万円|千円|円|％|%|㎡|倍|年)?/g)||[])
+          .some(token=>token.length>=12)));
+      if(m.headers.length>=3||hasLongAmount)table.classList.add('academic-mobile-stacked');
       if(m.headers.length===3)table.classList.add('material-table-matrix','academic-three-column');
       table.append(el('caption','',m.title));
       const head=el('thead'),hrow=el('tr');
@@ -95,6 +102,11 @@
         sourceRow.forEach((value,i)=>{
           const cell=el(i===0?'th':'td');
           if(i===0)cell.scope='row';
+          cell.dataset.colLabel=m.headers[i];
+          // Pure short amounts can be aligned without forcing the label or
+          // explanatory prose to stay on one overwide line.
+          if(i>0&&/^[+-]?[0-9０-９][0-9０-９,.，]*(?:万円|千円|円|％|%|㎡|倍|年|人|か月|カ月)?$/.test(value.trim()))
+            cell.classList.add('academic-amount');
           emphasize(cell,value);row.append(cell);
         });
         body.append(row);
