@@ -10,6 +10,8 @@ const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
 const publicHtml = [
   'boki.html',
+  'boki3-study.html',
+  'boki2-study.html',
   'index.html',
   'fp.html',
   'guide.html',
