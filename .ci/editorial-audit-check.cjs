@@ -247,7 +247,7 @@ console.log('PASS: five FP legal cases use official guidance, original answer ke
  const cases=[
   ['fp2-025',1,'https://www.moj.go.jp/MINJI/minji02.html',/登記規則第4条第4項.*甲区.*乙区.*表題部/s],
   ['fp2-053',3,'https://www.moj.go.jp/MINJI/minji02.html',/1筆の土地.*1個の建物.*別個の不動産/s],
-  ['fp3-025',1,'https://www.moj.go.jp/MINJI/minji02.html',/1筆の土地.*1個の建物.*Aさん.*Bさん/s],
+  ['fp3-025',1,'https://www.moj.go.jp/MINJI/minji02.html',/土地と建物.*別個の不動産.*1筆の土地.*1個の建物/s],
   ['fp3-055',0,'https://www.moj.go.jp/MINJI/minji02.html',/第4条第4項.*甲区.*所有権.*乙区.*表題部/s],
   ['fp2-054',3,'https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20260401',/民法第557条第1項.*100万円.*200万円.*相手方の履行着手/s]
  ];
@@ -269,9 +269,9 @@ console.log('PASS: five FP legal cases use official guidance, original answer ke
   assert.equal(q.choices[q.answer],originalChoices[id],id+' original correct choice retained');
   assert.equal(q.lawReferenceDate,'2026-04-01',id+' fixed law baseline');
   assert.equal(q.sourceUrl,url,id+' accessible official source');
-  assert.equal(q.sourceCheckedDate,'2026-10-24',id+' source check date');
-  assert.equal(q.verificationStatus,'ai_scoped_primary_rule_checked_human_review_pending',id+' AI only');
-  assert.match(q.reviewNote,/人手監修は未了/,id+' human review boundary');
+  assert.equal(q.sourceCheckedDate,id==='fp3-025'?'2026-10-25':'2026-10-24',id+' source check date');
+  assert.equal(q.verificationStatus,id==='fp3-025'?'ai_scoped_primary_concept_checked_human_review_pending':'ai_scoped_primary_rule_checked_human_review_pending',id+' AI only');
+  assert.match(q.reviewNote,id==='fp3-025'?/人手による全問監修は未完了/:/人手監修は未了/,id+' human review boundary');
   assert.match(q.explanation,explanation,id+' legal distinction explained');
   assert.ok(q.additionalSourceUrls.every(s=>s.startsWith('https://')),id+' supplementary HTTPS sources');
   assert.equal(structureIssues(entry).length,0,id+' scoring contract');
