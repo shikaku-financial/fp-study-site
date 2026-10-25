@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,245,'245 academic questions retain structured source materials');
+assert.equal(tables,243,'243 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=162,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=160,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -116,6 +116,43 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch23: currency round-trip profit/loss and the spending needed to
+// turn a deficit into a target surplus are calculated from actual givens.
+for(const [id,answer] of Object.entries({'fp3-045':2,'fp3-093':2})){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','batch23 item '+id);
+ assert.equal(q.answer,answer,'unchanged answer position '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','fixed site law date '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-26','new source/math check date '+id);
+ assert.equal(q.choices.length,3,'three choices '+id);
+ assert.equal(new Set(q.choices).size,3,'distinct options '+id);
+ assert.equal(q.choiceExplanations.length,3,'per-answer explanations '+id);
+ assert.ok(q.choiceExplanations.every(t=>t.length>=29),'explain each outcome '+id);
+ assert.equal(view.lookup(q),null,'no obsolete source table '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'standalone, exam-like stem '+id);
+ assert.ok(q.question.length<210,'avoid overlong conditions '+id);
+}
+const fxRound=questions.find(q=>q.id==='fp3-045');
+const fxParams=fxRound.question.match(/([0-9,]+)米ドルを、1米ドル＝([0-9]+)円のTTS.*1米ドル＝([0-9]+)円のTTB/s);
+assert.ok(fxParams,'foreign currency units and both buy/sell rates must be supplied');
+const [units,tts,ttb]=fxParams.slice(1).map(x=>Number(x.replace(/,/g,'')));
+assert.ok(tts>ttb&&units>0,'verify rates make a loss');
+const fxPnL=units*(ttb-tts);
+assert.equal(fxPnL,-2000,'independent TTS/TTB profit-loss calculation');
+assert.equal(fxRound.choices[fxRound.answer],Math.abs(fxPnL).toLocaleString('en-US')+'円の損失','loss is correct choice');
+assert.match(fxRound.explanation,/151,000円.*149,000円.*－2,000円/s,'explain principal and receipts');
+assert.match(fxRound.sourceUrl,/bk\.mufg\.jp\/tameru\/gaika/,'official bank FX guidance');
+const cashflow=questions.find(q=>q.id==='fp3-093');
+const household=cashflow.question.match(/年間手取り収入([0-9]+)万円、生活費([0-9]+)万円、その他支出([0-9]+)万円.*年間収支を([0-9]+)万円の黒字/s);
+assert.ok(household,'all budget inputs and goal are present');
+const [income,living,other,target]=household.slice(1).map(Number);
+const baseline=income-living-other;
+assert.equal(baseline,-30,'baseline cashflow deficit independently derived');
+const required=target-baseline;
+assert.equal(required,60,'minimum improvement to target surplus independently derived');
+assert.equal(cashflow.choices[cashflow.answer],required+'万円','correct improvement choice');
+assert.equal(cashflow.choices[0],-baseline+'万円','breakeven-only distractor');
+assert.equal(cashflow.choices[1],(required+target)+'万円','excessive-cut distractor');
 // Batch22: paying down principal reduces assets and liabilities equally;
 // unequal portfolio weights require a weighted, not arithmetic, mean.
 for(const [id,index] of Object.entries({'fp3-091':0,'fp3-148':1})){
