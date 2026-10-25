@@ -498,29 +498,29 @@ const QUESTIONS = [
     "level": "3",
     "category": "リスク管理",
     "format": "true_false",
-    "question": "資料の死亡保険契約は、契約者と被保険者が別人であるため、被保険者の同意があっても保険法上は一律に効力を生じない。\n〈契約当事者以外を対象とする死亡保険〉\n項目 / 条件\n契約時点 / 2026年4月1日以後の新規契約\n契約者 / 母A（保険会社と契約し、保険料を支払う）\n被保険者 / 意思能力のある成人の子B（30歳）\n保険事故 / Bの死亡\n同意 / Bが当該死亡保険契約に同意\n問う範囲 / 保険法38条の同意要件。告知等の他要件・引受審査は別途\n法令基準日：2026年4月1日。人物・契約条件は独自設例。\n明示した条文/課税区分の限定確認。全法令・全約款・個別請求/税額の包括監修ではない。",
+    "question": "契約者と被保険者が異なる死亡保険契約では、保険金受取人が同意していれば、被保険者本人の同意がなくても契約は効力を生じる。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "×。契約当事者以外の人を被保険者とする死亡保険では、その被保険者の同意がなければ効力を生じません。別人であること自体を一律の禁止理由とする規定ではありません。同意があるだけで、告知義務や引受条件を含むすべての要件を満たすという意味でもありません。",
+    "explanation": "保険法第38条では、契約当事者以外の者を被保険者とする死亡保険契約について、被保険者本人の同意がなければ効力を生じないと定めています。受取人の同意だけでは代わりになりません。告知や引受条件は別途確認します。",
     "choiceExplanations": [
-      "不適切。別人であること自体の一律禁止と、被保険者の同意要件を取り違えています。",
-      "正解。母Aと成人の子Bが別人という理由だけで一律に効力を否定しません。"
+      "不適切。保険金受取人の同意と、被保険者本人に必要な同意を混同しています。",
+      "正解。第三者を被保険者とする死亡保険契約は、保険法第38条の被保険者本人の同意がなければ効力を生じません。"
     ],
-    "topic": "契約当事者以外を対象とする死亡保険",
-    "revision": 1,
+    "topic": "第三者を被保険者とする死亡保険の同意",
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
-    "sourceUrl": "https://laws.e-gov.go.jp/law/420AC0000000056",
+    "sourceUrl": "https://laws.e-gov.go.jp/law/420AC0000000056?occasion_date=20260401",
     "additionalSourceUrls": [
       "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/16920080606056.htm"
     ],
-    "sourceLabel": "保険法38条/95条限定照合、または国税庁1750（2026年4月1日現在）",
-    "sourceCheckedDate": "2026-10-14",
-    "contentReview": "v116_consent_limitation_roles_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "Article38; enactment text plus official indexed clause/current-effective metadata; full 2026-date page unavailable; ID初回確認時期未確定。条文照合と基準日時点全改正/個別契約監修は区別。"
+    "sourceLabel": "e-Gov法令検索：保険法第38条（被保険者の同意）",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concept_not_number_batch6",
+    "verificationStatus": "ai_scoped_primary_definition_checked_human_review_pending",
+    "reviewNote": "Article38; enactment text plus official indexed clause/current-effective metadata; full 2026-date page unavailable; ID初回確認時期未確定。条文照合と基準日時点全改正/個別契約監修は区別。 2026-10-25：公式一次資料の定義を限定照合して、資料の数値で正答が読める設問を自己完結の制度・概念問題へ再作問。全問の人手監修は未完了。"
   },
   {
     "id": "fp3-012",
@@ -731,55 +731,55 @@ const QUESTIONS = [
     "level": "3",
     "category": "タックスプランニング",
     "format": "true_false",
-    "question": "資料のAさんの給与所得は、給与所得控除を使わず、自宅の住宅ローン元本の年間返済額を給与収入から直接引いて計算する。正しければ〇、誤っていれば×を選びなさい。\n〈給与収入と給与所得の区別〉\n項目 / 条件\n対象者・年分 / 日本の居住者である会社員Aさん、2026年分\n給与収入 / 源泉徴収前の給与等の収入金額\n追加控除 / 特定支出控除・所得金額調整控除は適用なし\n住宅ローン / 私生活用の自宅の借入元本返済額。給与所得の計算と区別する\n法令基準日2026年4月1日。資料は独自の設例。指定する計算段階を確認すること。",
+    "question": "給与所得の金額は、給与の収入金額から所得税や社会保険料を差し引いた手取り額と同じであり、給与所得控除額は用いない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "本問の条件では、源泉徴収前の給与収入から給与所得控除額を差し引いて給与所得を求めます。私生活上のローン返済額をその代わりに使いません。給与所得控除の具体額や住宅ローンに関する個別税額控除の適用要件は、この問題では計算しません。",
+    "explanation": "給与所得は、原則として源泉徴収前の給与収入から給与所得控除額を差し引いて計算します。所得税や社会保険料等を差し引いた手取り額とは異なり、生活費や住宅ローン返済額を差し引いて求めるものでもありません。",
     "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1400.htm",
     "choiceExplanations": [
-      "不適切。住宅ローン元本の返済額へ置き換える記述は誤りです。",
-      "正解。資料の条件で使うのは給与所得控除であり、私的な元本返済額ではありません。"
+      "不適切。手取り額と税法上の給与所得を混同しています。",
+      "正解。給与所得＝給与収入金額－給与所得控除額が基本であり、手取り額の計算とは区別します。"
     ],
-    "topic": "給与収入と給与所得の区別",
-    "revision": 1,
+    "topic": "給与所得と手取り額の区別",
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
-    "sourceLabel": "国税庁：給与・年金・退職所得の基本計算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v130_income_retirement_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂公式主要事項4/指定条件内部検算2。控除額の計算と所得金額/税額を区別。全改正・条文全文・全例外の包括監修ではない。"
+    "sourceLabel": "国税庁 No.1400：給与所得",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concept_not_number_batch6",
+    "verificationStatus": "ai_scoped_primary_definition_checked_human_review_pending",
+    "reviewNote": "新改訂公式主要事項4/指定条件内部検算2。控除額の計算と所得金額/税額を区別。全改正・条文全文・全例外の包括監修ではない。 2026-10-25：公式一次資料の定義を限定照合して、資料の数値で正答が読める設問を自己完結の制度・概念問題へ再作問。全問の人手監修は未完了。"
   },
   {
     "id": "fp3-020",
     "level": "3",
     "category": "タックスプランニング",
     "format": "true_false",
-    "question": "資料の土地売却による譲渡所得と課税口座の上場株式の譲渡所得等は、給与所得などと区分して税額を計算する申告分離課税の対象となる。正しければ〇、誤っていれば×を選びなさい。\n〈譲渡所得等の申告分離課税〉\n項目 / 条件\n対象者・年分 / 日本の居住者である会社員Aさん。2026年分\n土地売却 / 保有していた土地（商品ではない）の売却により、課税対象の譲渡益が生じた\n株式売却 / NISAではない課税口座で上場株式を売却し、課税対象の譲渡益が生じた\n比較する論点 / 給与所得等に合算する課税方式と、所得を区分して税額計算する方式\n範囲 / 非課税特例・税率・確定申告の要否は問わない\n土地と株式の損益を相互に自由に通算できるという意味ではない。",
+    "question": "個人が土地や建物を売却して生じた譲渡所得は、原則として給与所得などと分離して所得税額を計算する。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "土地の譲渡所得と株式等の譲渡所得等は、給与所得等と分けて税額を計算します。「申告分離課税」という名称だけで確定申告が必ず必要とは判断しません。本問は課税口座の課税対象益を指定しており、NISAの非課税と区別しています。",
+    "explanation": "土地・建物の譲渡による所得には、原則として分離課税が適用され、給与所得などの総合課税の所得とは別に税額を計算します。所有期間によって適用税率が変わるため、課税方式と所有期間の判定を区別します。",
     "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3202.htm",
     "choiceExplanations": [
-      "正解。提示する土地・株式の譲渡所得等は、給与所得等と区分する申告分離課税の対象です。",
-      "不適切。資料の申告分離課税の説明は正しいため、×ではありません。"
+      "正解。土地・建物の譲渡所得は給与所得などとは分けて税額を計算します。",
+      "不適切。土地建物の譲渡所得を通常の給与所得と合算して同一の累進税率で計算するものではありません。"
     ],
-    "topic": "譲渡所得等の申告分離課税",
-    "revision": 1,
+    "topic": "土地建物の譲渡所得の分離課税",
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
     "additionalSourceUrls": [
       "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1463.htm"
     ],
-    "sourceLabel": "国税庁・東京都主税局の基本事項限定照合",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v132_tax_classification_documents_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂公式主要事項4/既存主要論点再確認1を分離。医療費の旧確認論点は重複加算せず、新改訂の健康増進薬品の誤答根拠を確認。法令全文・全例外は未確認。"
+    "sourceLabel": "国税庁 No.3202：譲渡所得の計算のしかた（分離課税）",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concept_not_number_batch6",
+    "verificationStatus": "ai_scoped_primary_definition_checked_human_review_pending",
+    "reviewNote": "新改訂公式主要事項4/既存主要論点再確認1を分離。医療費の旧確認論点は重複加算せず、新改訂の健康増進薬品の誤答根拠を確認。法令全文・全例外は未確認。 2026-10-25：公式一次資料の定義を限定照合して、資料の数値で正答が読める設問を自己完結の制度・概念問題へ再作問。全問の人手監修は未完了。"
   },
   {
     "id": "fp3-021",
@@ -2061,27 +2061,27 @@ const QUESTIONS = [
     "level": "3",
     "category": "リスク管理",
     "format": "true_false",
-    "question": "2026年中、会社員Aさんが病気で勤務できなかった期間について、資料の所得補償保険から受け取った保険金は、給与を補うものであるため給与所得として課税される。\n〈所得補償保険の支払条件〉\n項目 / 内容\n被保険者・保険料の実質負担者・受取人 / すべてAさん\n支払の原因 / Aさんの病気による就業不能\n保険の内容 / 就業不能期間の給与を補てんする損害保険契約\n受取金額 / 60万円\n勤務先からの給与や休業手当ではなく、身体の傷害・疾病に基因する保険会社からの支払である。",
+    "question": "個人が病気による就業不能を理由に所得補償保険から受け取った保険金は、給与の代わりに支払われるため、原則として所得税が課される。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "×。病気やけがによる就業不能を原因とする所得補償保険金は、身体の傷害に基因して支払われる保険金として所得税は非課税です。給与を補う目的でも、勤務先から受け取る給与そのものではありません。",
-    "topic": "所得補償保険金の課税",
+    "explanation": "病気やけがにより勤務・業務に従事できなかった期間について、被保険者が受け取る所得補償保険金は、身体の傷害に基因する保険金として原則非課税です。収入の補てんを目的としていても、勤務先からの給与や通常の事業収入とは区別します。",
+    "topic": "所得補償保険金の非課税",
     "choiceExplanations": [
-      "不適切。補償の目的が給与の補てんでも、身体の傷害・疾病を原因とする所得補償保険金を給与所得には分類しません。",
-      "正解。資料の支払原因に基づく所得補償保険金は所得税非課税です。"
+      "不適切。就業不能を原因とする所得補償保険金には原則として所得税は課されません。",
+      "正解。病気やけがに基因する所得補償保険金は原則非課税です。"
     ],
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
     "taxYear": 2026,
     "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1760.htm",
-    "sourceLabel": "国税庁：No.1760 所得補償保険の保険金を受け取ったとき",
-    "sourceCheckedDate": "2026-10-14",
-    "contentReview": "v92_insurance_tax_scoped_primary_review",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "Ver.92：所得補償保険金、満期保険金、死亡保険金について、支払原因・実質負担者・受取方法・所得区分・計算を限定照合。包括監修は未完了。"
+    "sourceLabel": "国税庁 No.1760：所得補償保険の保険金",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concept_not_number_batch6",
+    "verificationStatus": "ai_scoped_primary_definition_checked_human_review_pending",
+    "reviewNote": "Ver.92：所得補償保険金、満期保険金、死亡保険金について、支払原因・実質負担者・受取方法・所得区分・計算を限定照合。包括監修は未完了。 2026-10-25：公式一次資料の定義を限定照合して、資料の数値で正答が読める設問を自己完結の制度・概念問題へ再作問。全問の人手監修は未完了。"
   },
   {
     "id": "fp3-039",
@@ -2316,29 +2316,29 @@ const QUESTIONS = [
     "level": "3",
     "category": "タックスプランニング",
     "format": "true_false",
-    "question": "資料の条件では、Aさんの2026年分の不動産所得は90万円となる。正しければ〇、誤っていれば×を選びなさい。\n〈家賃収入と不動産所得〉\n項目 / 条件\n対象者 / 日本の居住者である個人Aさん。住宅の賃貸による不動産所得\n総収入金額 / 120万円（当年の賃貸収入の全額。ほかの収入なし）\n必要経費 / 30万円（家事費を除き、当年に算入できる確定済みの合計）\n計算条件 / 白色申告。専従者控除・損失繰越などの追加調整なし\n金額の単位は万円。所得税額・税引後の手取りを問う問題ではない。",
+    "question": "個人が賃貸住宅を貸し付けて得る不動産所得を計算する際、家賃だけでなく、返還を要しない礼金や更新料なども原則として総収入金額に含める。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "不動産所得は総収入から必要経費を引いて求めます。提示額で計算すると120－30＝90万円。120万円は経費控除前の収入です。30万円は適用要件を満たす確定額として提示し、個々の費用の償却・配分計算を別途求める問題ではありません。",
-    "topic": "家賃収入と不動産所得",
+    "explanation": "不動産所得は総収入金額から必要経費を差し引いて計算します。賃貸料のほか、返還する必要のない礼金や更新料なども総収入金額に含まれます。一方、返還を要する敷金をそのまま収入とするわけではありません。",
+    "topic": "不動産所得の総収入金額",
     "choiceExplanations": [
-      "正解。120－30＝90万円です。必要経費を差し引いた所得を求めます。",
-      "不適切。資料の条件では90万円で正しいため、×とはなりません。"
+      "正解。返還不要の礼金・更新料は原則として不動産所得の総収入金額に含みます。",
+      "不適切。総収入金額は毎月の家賃だけに限定されず、返還不要の礼金や更新料なども対象です。"
     ],
-    "revision": 1,
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
     "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1370.htm",
     "additionalSourceUrls": [
       "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm"
     ],
-    "sourceLabel": "国税庁の所得計算・必要経費の限定照合",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v129_expense_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂の基本事項限定照合1/提示条件の内部検算3。家内労働者特例・施行前の改正額を使用しない。法令全文・全例外は未確認。"
+    "sourceLabel": "国税庁 No.1370：不動産収入を受け取ったとき",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concept_not_number_batch6",
+    "verificationStatus": "ai_scoped_primary_definition_checked_human_review_pending",
+    "reviewNote": "新改訂の基本事項限定照合1/提示条件の内部検算3。家内労働者特例・施行前の改正額を使用しない。法令全文・全例外は未確認。 2026-10-25：公式一次資料の定義を限定照合して、資料の数値で正答が読める設問を自己完結の制度・概念問題へ再作問。全問の人手監修は未完了。"
   },
   {
     "id": "fp3-048",
@@ -2471,32 +2471,32 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料の土地・家屋の取得には、通常の売買取得と同様に不動産取得税が課される。正しければ〇、誤っていれば×を選びなさい。\n〈相続による不動産取得〉\n項目 / 条件\n対象者 / 被相続人の相続人である個人Aさん\n取得原因 / 2026年4月に発生した相続によって土地・家屋を取得した\n区別する取得 / 売買や贈与ではなく、相続による取得である\n範囲 / 不動産取得税の課税対象かを問う。相続税・登録免許税の税額は問わない\n法令基準日2026年4月1日、確認日とは別。税目の基本事項または提示設例の適用を確認する。",
+    "question": "相続によって土地や建物を取得した場合、その取得には売買で取得した場合と同じように不動産取得税が原則として課される。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "相続による土地・家屋の取得には、不動産取得税は課されません。不動産を取得したという結果だけで一律に判断せず、取得原因を確認します。不動産取得税が非課税でも、相続税や登記に伴う税がすべて不要になるという意味ではありません。",
-    "topic": "相続による不動産取得",
-    "sourceUrl": "https://www.tax.metro.tokyo.lg.jp/kazei/real_estate/fudosan",
-    "sourceLabel": "自治体・国税庁の不動産税基本事項と設例適用の限定照合",
+    "explanation": "相続による土地・建物の取得は、不動産取得税が非課税となります。贈与など他の取得原因と区別する必要があります。不動産取得税が非課税でも、相続税や相続登記に伴う税負担がすべて不要とは限りません。",
+    "topic": "相続による不動産取得税の非課税",
+    "sourceUrl": "https://www.tax.metro.tokyo.lg.jp/shitsumon/real_estate/f",
+    "sourceLabel": "東京都主税局：不動産取得税Q&A（相続）",
     "lawReferenceDate": "2026-04-01",
-    "revision": 3,
+    "revision": 4,
     "reviewStatus": "primary_source_checked",
     "reviewedAt": "2026-10-12",
     "priorSourceCheckedDate": "2026-10-12",
     "choiceExplanations": [
-      "不適切。相続による取得には、不動産取得税は課されません。",
-      "正解。売買・贈与による取得と、相続による取得を区別する必要があります。"
+      "不適切。相続による不動産の取得は不動産取得税が非課税です。",
+      "正解。売買取得と相続による取得では、不動産取得税の取扱いが異なります。"
     ],
     "additionalSourceUrls": [
       "https://www.nta.go.jp/taxes/shiraberu/taxanswer/osirase/9000.htm"
     ],
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v135_property_tax_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂主要論点3/共通公式ルール適用2/過去論点再確認2を区別。法令全文/全改正/免税点等の包括監修ではない。"
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concept_not_number_batch6",
+    "verificationStatus": "ai_scoped_primary_definition_checked_human_review_pending",
+    "reviewNote": "新改訂主要論点3/共通公式ルール適用2/過去論点再確認2を区別。法令全文/全改正/免税点等の包括監修ではない。 2026-10-25：公式一次資料の定義を限定照合して、資料の数値で正答が読める設問を自己完結の制度・概念問題へ再作問。全問の人手監修は未完了。"
   },
   {
     "id": "fp3-053",
@@ -4413,31 +4413,31 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料で、満室賃料を購入価格だけで割り、空室損失・運営費用・取得時諸費用を反映しない表面利回りは8％である。正しければ〇、誤っていれば×を選びなさい。\n〈満室賃料による表面利回り〉\n項目 / 条件\n対象期間 / 2026年の1年間を想定する独自の収支モデル\n年間満室賃料 / 240万円\n年間空室損失 / 0万円（満室賃料から減る額）\n年間運営費用 / 0万円（管理・修繕・物件の税金等の現金支出として確定。借入元利金・減価償却・個人の所得税等は含まない）\n購入価格 / 3,000万円\n取得時諸費用 / 0万円（購入価格との重複なし）\n追加条件 / 借入なし。ほかの収支・売却損益なし。将来の収入や運用成果を保証する設例ではない\n本問の比率 / 分子＝年間満室賃料、分母＝購入価格\n金額はすべて万円、比率は％。非整数の比率は小数第2位を四捨五入し小数第1位まで表示。\nこの運営収支モデルは所得税法上の不動産所得の計算ではない。法令基準日2026年4月1日の教材として条件を指定。",
+    "question": "賃貸用不動産の表面利回りは、一般に年間家賃収入を物件価格で割って求め、管理費・修繕費などの運営経費や取得時の諸費用は計算に含めない。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "本問の表面利回りは、年間満室賃料240万円を購入価格3,000万円で割った240÷3,000×100＝8％です。設例には空室損失・運営費用・取得時諸費用がいずれも0万円とありますが、表面利回りの計算ではそもそもこれらを反映しない点を確認します。よって記述は正しいです。",
-    "topic": "満室賃料による表面利回り",
-    "sourceUrl": "https://www.livable.co.jp/fudosan-toushi/knowledge/basic/pro001/",
+    "explanation": "表面利回りは、一般に年間家賃収入÷物件価格×100で求めます。管理費・修繕費などの運営経費や取得時の諸費用を含まないため、実際の手取りの収益性を示すものではありません。NOI利回りなどの指標とは区別します。",
+    "topic": "表面利回りと実質利回り",
+    "sourceUrl": "https://www.jafp.or.jp/know/info/column/20220513.shtml",
     "id": "fp3-085",
-    "revision": 3,
+    "revision": 4,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "正解。240÷3,000×100＝8％で、記述は正しいです。",
-      "不適切。資料は表面利回りの計算なので、×とはなりません。"
+      "正解。表面利回りは運営経費等を差し引かず、年間家賃収入を物件価格で割って計算します。",
+      "不適切。管理費や修繕費を差し引くNOI利回りなどと、表面利回りの定義を混同しています。"
     ],
     "additionalSourceUrls": [
       "https://www.nomu.com/pro/modal/modal_P.html"
     ],
-    "sourceLabel": "東急リバブル：表面利回り・実質利回りの計算方法（独自設例の数値を独立検算）",
-    "sourceCheckedDate": "2026-10-24",
-    "contentReview": "20261024_property_portfolio_arithmetic_independent_formula_check",
-    "verificationStatus": "ai_scoped_arithmetic_and_public_concept_checked_human_review_pending",
-    "reviewNote": "一次的な数値根拠は設問内の独自条件。外部公開資料は利回り・加重平均という概念の補助資料で、数値や本問の特殊な比率の公式見解ではない。問題値は別の独立計算テストで検証。法令・税制の包括監査および運営者の人手監修は未了。"
+    "sourceLabel": "日本FP協会：不動産投資における利回りの意味",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concept_not_number_batch6",
+    "verificationStatus": "ai_scoped_primary_definition_checked_human_review_pending",
+    "reviewNote": "一次的な数値根拠は設問内の独自条件。外部公開資料は利回り・加重平均という概念の補助資料で、数値や本問の特殊な比率の公式見解ではない。問題値は別の独立計算テストで検証。法令・税制の包括監査および運営者の人手監修は未了。 2026-10-25：公式一次資料の定義を限定照合して、資料の数値で正答が読める設問を自己完結の制度・概念問題へ再作問。全問の人手監修は未完了。"
   },
   {
     "level": "3",
@@ -4506,31 +4506,31 @@ const QUESTIONS = [
     "level": "3",
     "category": "相続・事業承継",
     "format": "true_false",
-    "question": "資料の遺産分割協議には原則として3人全員の合意が必要であり、配偶者と子1人の賛成だけでは成立しない。正しければ〇、誤っていれば×を選びなさい。\n〈遺産分割協議の参加者と合意〉\n項目 / 条件\n相続開始 / 2026年3月1日にAさんが死亡した\n共同相続人 / 法律上の配偶者と成人の子2人の計3人のみ。全員の所在・意思を確認できる\n分割する対象 / Aさん所有の土地・建物。遺言や分割禁止の定め、包括受遺者等はない\n手続の範囲 / 当事者間の遺産分割協議。調停・審判や所在不明者の特別手続ではない\n意思表示の条件 / 全員が自ら有効に合意できる。未成年者・成年被後見人の代理や利益相反等の問題はない\n独自設例。法令基準日は2026年4月1日。資料の条件に限定した問題です。",
+    "question": "遺産分割協議は、共同相続人の法定相続分が異なる場合であっても、原則として共同相続人全員の合意が必要である。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "遺産分割協議は共同相続人全員の参加と合意が必要です。資料では相続人が3人なので、配偶者と子1人という2人だけの賛成では協議は成立しません。人数や取得予定額による多数決とは区別します。",
-    "topic": "遺産分割協議の参加者と合意",
-    "sourceUrl": "https://www.houterasu.or.jp/site/faq/sozoku-bunkatsu-003.html",
+    "explanation": "遺産分割協議は、原則として共同相続人全員で行い、全員の合意が必要です。法定相続分の大小による多数決では成立しません。遺言等による別の取扱いがある場合は区別して判断します。",
+    "topic": "遺産分割協議と全員の合意",
+    "sourceUrl": "https://www.gov-online.go.jp/article/202207/entry-8848.html",
     "id": "fp3-088",
-    "revision": 2,
+    "revision": 3,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
     "choiceExplanations": [
-      "正解。資料の3人全員の合意が必要で、2人だけの賛成では足りません。",
-      "不適切。過半数の2人が賛成すればよいという多数決の制度ではありません。"
+      "正解。法定相続分が多い者の賛成だけでは足りず、原則として共同相続人全員の合意が必要です。",
+      "不適切。相続分の割合を議決権のように用いる多数決では遺産分割協議は成立しません。"
     ],
     "additionalSourceUrls": [
       "https://www.nta.go.jp/about/organization/ntc/kohon/souzoku/pdf/all.pdf"
     ],
-    "sourceLabel": "裁判所・法テラス・国税庁講本の対象論点限定照合",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v141_acceptance_partition_gift_and_net_assets_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "主要点公式限定照合4/共通適用5/内部計算のみ2。ID初回時期不明は計上しない。国税庁講本は2026年1月1日基準で、4月1日統合全文を確認したものではない。"
+    "sourceLabel": "政府広報：遺産分割協議の基本",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_concept_not_number_batch6",
+    "verificationStatus": "ai_scoped_primary_definition_checked_human_review_pending",
+    "reviewNote": "主要点公式限定照合4/共通適用5/内部計算のみ2。ID初回時期不明は計上しない。国税庁講本は2026年1月1日基準で、4月1日統合全文を確認したものではない。 2026-10-25：公式一次資料の定義を限定照合して、資料の数値で正答が読める設問を自己完結の制度・概念問題へ再作問。全問の人手監修は未完了。"
   },
   {
     "level": "3",
@@ -8945,31 +8945,31 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "true_false",
-    "question": "資料の土地譲渡所得金額は270万円である。正しければ〇、誤っていれば×を選びなさい。\n〈土地売却の収入・費用・所得〉\n項目 / 条件\n対象者・年分 / 日本の居住者である個人Aさん、2026年分\n資産 / 保有していた土地（商品ではない）。建物は含まない\n譲渡収入 / 800万円\n取得費 / 500万円（実額として確定した取得費を用いる）\n譲渡費用 / 30万円（今回の売却に直接要した費用、取得費と重複なし）\n追加条件 / 特別控除・その他の調整は適用しない。税率・税額は問わない\n金額の単位は万円。所得控除や税額控除をこの段階の費用に足さない。",
+    "question": "土地を売却した際の譲渡所得の計算では、譲渡収入金額から取得費だけでなく、売却のために支払った仲介手数料などの譲渡費用も差し引く。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 0,
-    "explanation": "譲渡収入800－取得費500－譲渡費用30＝270万円です。取得費と譲渡費用をそれぞれ一度ずつ差し引きます。提示した土地の実額取得費を使い、概算取得費や建物の減価償却の計算は行いません。この所得金額を納付税額や売却代金そのものと混同しないこと。",
-    "topic": "土地売却の収入・費用・所得",
+    "explanation": "土地・建物の譲渡所得は、原則として譲渡収入金額から取得費と譲渡費用を差し引いて計算します。譲渡費用には、売却のために直接支払った仲介手数料などが含まれますが、通常の維持・管理費用を無条件に含めるわけではありません。",
+    "topic": "土地売却の譲渡所得と譲渡費用",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_definition_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-165",
-    "contentReview": "v134_rent_yield_land_transfer_scoped_migration",
+    "contentReview": "20261025_fp3_concept_not_number_batch6",
     "choiceExplanations": [
-      "正解。800－500－30＝270万円です。",
-      "不適切。提示条件で270万円となる記述は正しいため、×とはなりません。"
+      "正解。土地の譲渡所得の計算では、取得費と譲渡費用をいずれも差し引きます。",
+      "不適切。譲渡費用に該当する仲介手数料を、譲渡収入金額から差し引くのを忘れてはいけません。"
     ],
-    "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3202.htm",
+    "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3255.htm",
     "additionalSourceUrls": [],
-    "sourceLabel": "国税庁：土地建物の譲渡所得の限定確認",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "内部検算9/過去公式主要論点再確認1。利回りモデルは定義した分子分母を検算し、法令改正照合としない。条文全文/包括監修未完了。"
+    "sourceLabel": "国税庁 No.3255：譲渡費用となるもの",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "内部検算9/過去公式主要論点再確認1。利回りモデルは定義した分子分母を検算し、法令改正照合としない。条文全文/包括監修未完了。 2026-10-25：公式一次資料の定義を限定照合して、資料の数値で正答が読める設問を自己完結の制度・概念問題へ再作問。全問の人手監修は未完了。"
   },
   {
     "level": "3",
