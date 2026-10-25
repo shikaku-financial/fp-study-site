@@ -1,5 +1,5 @@
 'use strict';
-// Regression guard for five selected 2026 academic tax questions.
+// Regression guard for five selected 2026 academic tax questions, with revised applied FP3 boundaries.
 // Source: https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1180.htm
 // Source: https://www.nta.go.jp/publication/pamph/gensen/2026kaisei.pdf
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
@@ -23,9 +23,11 @@ assert.match(relative.question,/提出・提示しておらず/);
 assert.match(relative.explanation,/既に所定の書類を提出・提示している場合/);
 const threshold=get('fp3-106');
 assert.equal(threshold.answer,1);
-assert.equal(threshold.choices[1],'62万円');
+assert.equal(threshold.choices[1],'AとB');
+assert.match(threshold.explanation,/62万円以下/);
+assert.match(threshold.explanation,/A（60万円）.*B（62万円）.*C（64万円）/);
 assert.match(threshold.explanation,/2026年12月1日/);
-assert.match(threshold.explanation,/2026年分の所得税から適用/);
+assert.match(threshold.explanation,/2026年分から適用/);
 const rate=get('fp2-020');
 assert.equal(rate.answer,1);
 assert.equal(rate.choices[1],'412,500円');

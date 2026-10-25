@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,250,'250 academic questions retain structured source materials');
+assert.equal(tables,248,'248 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=167,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=165,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -116,6 +116,39 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch20: verify two independent 2026 income-eligibility case questions.
+for(const [id,key] of Object.entries({'fp3-106':1,'fp3-107':1})){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','batch20 question '+id);
+ assert.equal(q.answer,key,'unchanged answer location '+id);
+ assert.equal(q.taxYear,2026,'2026 income tax year '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','2026 legal baseline '+id);
+ assert.equal(q.choices.length,3,'three answer options '+id);
+ assert.equal(new Set(q.choices).size,3,'distinct answer options '+id);
+ assert.equal(q.choiceExplanations.length,3,'all answer options explained '+id);
+ assert.ok(q.choiceExplanations.every(t=>t.length>=32),'substantive distractor explanations '+id);
+ assert.equal(view.lookup(q),null,'answer-bearing original source table is stale '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'standalone scenario '+id);
+ assert.ok(q.question.length<230,'concise scenario '+id);
+ assert.match(q.question,/2026年分.*12月1日施行/,'year and effective-date distinction '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','source review recorded '+id);
+}
+const deps=questions.find(q=>q.id==='fp3-106');
+const dep=deps.question.match(/配偶者Aの合計所得金額は([0-9]+)万円、17歳の子Bは([0-9]+)万円、18歳の子Cは([0-9]+)万円/);
+assert.ok(dep,'income conditions and eligible dependent ages are explicit');
+const depEligible=['A','B','C'].filter((_,i)=>Number(dep[i+1])<=62);
+assert.deepEqual(depEligible,['A','B'],'2026 dependent threshold includes 62 and excludes 64');
+assert.equal(deps.choices[deps.answer],depEligible.join('と'),'dependent correct option calculated from givens');
+const students=questions.find(q=>q.id==='fp3-107');
+const vals=students.question.match(/Aが勤労所得([0-9]+)万円とそれ以外([0-9]+)万円、Bが勤労所得([0-9]+)万円とそれ以外([0-9]+)万円、Cが勤労所得([0-9]+)万円とそれ以外([0-9]+)万円/);
+assert.ok(vals,'student working/nonworking incomes explicit');
+const qualifying=['A','B','C'].filter((_,i)=>{
+ const work=Number(vals[1+2*i]),other=Number(vals[2+2*i]);
+ return work>0&&work+other<=89&&other<=10;
+});
+assert.deepEqual(qualifying,['B'],'independently check 89-total and 10-nonworking caps');
+assert.equal(students.choices[students.answer],qualifying.join('と')+'のみ','student correct answer follows both limits');
+assert.match(students.explanation,/83万円.*11万円.*87万円.*9万円.*90万円/s,'explain why each scenario succeeds or fails');
 // Batch19: verify both insurance limitation periods and independently calculate
 // the retirement-income deduction rather than only matching a memorized unit.
 for(const [id,key] of Object.entries({'fp3-138':0,'fp3-158':2})){
