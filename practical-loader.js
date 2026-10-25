@@ -3,7 +3,7 @@
 (() => {
   const scripts = [
     'practical-questions.js?v=b20317f65322',
-    'practical-materials.js?v=1726c5125a1c',
+    'practical-materials.js?v=a663bb36862221',
     'practical.js?v=d48124d1e5ec81'
   ];
   const buttons = ['openPractical','openPracticalTop'].map(id => document.getElementById(id));
