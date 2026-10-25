@@ -24,8 +24,18 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,347,'all current structured FP academic materials remain available');
+assert.equal(tables,332,'15 exam-style true/false questions no longer require source tables');
 assert.ok(cleaned>=200,'editorial caveats should be removed from most long academic materials');
+const convertedIds=['fp3-017','fp3-031','fp3-036','fp3-063','fp3-065','fp3-066','fp3-067','fp3-071','fp3-072','fp3-074','fp3-124','fp3-135','fp3-141','fp3-142','fp3-143'];
+const originalAnswers={'fp3-017':0,'fp3-031':0,'fp3-036':1,'fp3-063':1,'fp3-065':1,'fp3-066':0,'fp3-067':1,'fp3-071':0,'fp3-072':1,'fp3-074':1,'fp3-124':0,'fp3-135':0,'fp3-141':1,'fp3-142':0,'fp3-143':1};
+for(const id of convertedIds){
+ const q=questions.find(item=>item.id===id);
+ assert.ok(q,'missing reauthored exam question '+id);
+ assert.equal(view.lookup(q),null,'simple ○× must not force a numerical table '+id);
+ assert.ok(q.question.length<155,'exam proposition too long '+id);
+ assert.equal(q.answer,originalAnswers[id],'correct answer unexpectedly changed '+id);
+ assert.ok(q.choiceExplanations.every(s=>typeof s==='string'&&s.length>=15),'choice reasoning missing '+id);
+}
 const bond=questions.find(q=>q.id==='fp3-144');
 const material=view.lookup(bond);
 assert.equal(material.rows.length,5,'bond calculation conditions stay intact');
