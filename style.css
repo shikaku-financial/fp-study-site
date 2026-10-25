@@ -480,3 +480,49 @@
   }
   #practicalExam #prMultiNumeric>.muted.small{margin:8px 0;line-height:1.55}
 }
+
+
+/* Mobile insurance benefit sheets: coverage + full amount together,
+   eligibility and starting day on a separate full-width line. */
+@media(max-width:600px){
+  .material-table-wrap:has(> .material-table-benefit-rows){overflow-x:visible}
+  .material-table.material-table-benefit-rows{
+    display:block;width:100%;max-width:100%;min-width:0!important;
+    table-layout:auto;font-size:14px
+  }
+  .material-table-benefit-rows caption{
+    display:block;padding:0 0 7px;font-weight:750;text-align:left
+  }
+  .material-table-benefit-rows thead{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;white-space:nowrap;clip-path:inset(50%)
+  }
+  .material-table-benefit-rows tbody{display:block}
+  .material-table-benefit-rows tbody tr{
+    display:grid;grid-template-columns:minmax(0,1fr) max-content;
+    align-items:start;column-gap:8px;margin:0 0 7px;
+    border:1px solid #a9bdc8;border-radius:6px;overflow:hidden;
+    background:#fff
+  }
+  .material-table-benefit-rows tbody :is(th,td){
+    display:block;position:static!important;min-width:0!important;
+    width:auto!important;box-shadow:none!important;
+    padding:7px 8px;border:0;text-align:left;line-height:1.5;
+    word-break:keep-all;overflow-wrap:break-word
+  }
+  .material-table-benefit-rows tbody th:first-child{
+    background:transparent;font-weight:700
+  }
+  .material-table-benefit-rows tbody td:nth-child(2){
+    font-variant-numeric:tabular-nums;font-weight:700;
+    white-space:nowrap;text-align:right
+  }
+  .material-table-benefit-rows tbody td:nth-child(3){
+    grid-column:1/-1;border-top:1px solid #dce5ea;
+    background:#f7f9fa;color:#344e61
+  }
+  .material-table-benefit-rows tbody td:nth-child(3)::before{
+    content:'支払条件';font-size:12px;font-weight:700;
+    color:#587085;margin-right:.65em
+  }
+}

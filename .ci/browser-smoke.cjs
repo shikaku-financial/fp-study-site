@@ -750,6 +750,61 @@ async function main(){
       await visible('#home');
       await page.setViewportSize({width:390,height:844});
     });
+    await step('FP2 insurance benefit schedules keep values and conditions legible on phones',async()=>{
+      await visible('#home');
+      await page.locator('#openPractical').click();
+      await page.locator('#practicalHome').waitFor({state:'visible',timeout:15000});
+      await page.locator('#prSelectLevel2').click();
+      await page.locator('#prTracks .pr-track').first().locator('button.primary').click();
+      await visible('#practicalExam');
+      for(let i=0;i<12;i++)await page.locator('#prNext').click();
+      assert.match(await page.locator('#prProgress').innerText(),/^13\/40問/);
+      const schedules=page.locator('#prCaseText table.material-table-benefit-rows');
+      assert.equal(await schedules.count(),2,'both coverage A and B should use mobile benefit rows');
+      const captions=await schedules.locator('caption').allTextContents();
+      assert.ok(captions.some(v=>v.includes('契約A')) && captions.some(v=>v.includes('契約B')),'both coverage titles present');
+      const tableA=schedules.nth(0),tableB=schedules.nth(1);
+      assert.deepEqual(await tableA.locator('thead th').allTextContents(),['保障','金額','支払対象・開始日']);
+      assert.equal(await tableA.locator('tbody tr').count(),4);
+      assert.equal(await tableB.locator('tbody tr').count(),2);
+      for(const value of ['500万円','1,200万円','日額1万円','日額3,000円','入院5日目から','入院1日目から']){
+        const all=(await schedules.allInnerTexts()).join('\n');
+        assert.ok(all.includes(value),'coverage or starting date not visible '+value);
+      }
+      for(const width of [320,390,430]){
+        await page.setViewportSize({width,height:780});
+        for(const sheet of await schedules.all()){
+          const data=await sheet.evaluate(table=>{
+            const wrap=table.closest('.material-table-wrap');
+            const trs=[...table.tBodies[0].rows];
+            const each=trs.map(row=>{
+              const name=row.cells[0],amount=row.cells[1],condition=row.cells[2];
+              const n=name.getBoundingClientRect(),a=amount.getBoundingClientRect(),d=condition.getBoundingClientRect();
+              return {coverage:name.textContent,amount:amount.textContent,
+                nowrap:getComputedStyle(amount).whiteSpace,
+                nameAndValueTogether:Math.abs(n.top-a.top)<4,
+                conditionBeneath:d.top>=Math.max(n.bottom,a.bottom)-2,
+                amountVisible:a.width>0&&a.right<=window.innerWidth+2,
+                conditionVisible:d.width>0&&d.right<=window.innerWidth+2,
+                amountFits:amount.scrollWidth<=amount.clientWidth+2};
+            });
+            return {layout:getComputedStyle(table).display,table:table.getBoundingClientRect().width,
+              available:wrap.clientWidth,scroll:wrap.scrollWidth,
+              document:document.documentElement.scrollWidth,viewport:innerWidth,each};
+          });
+          assert.ok(data.layout==='block'&&data.table<=data.available+2 &&
+            data.scroll<=data.available+2&&data.document<=data.viewport+2&&
+            data.each.every(row=>row.nowrap==='nowrap'&&row.nameAndValueTogether&&
+              row.conditionBeneath&&row.amountVisible&&row.conditionVisible&&row.amountFits),
+            'insurance schedules must show amount and eligibility without overflow @'+width+': '+JSON.stringify(data));
+        }
+      }
+      await page.locator('#prSaveExit').click();
+      await visible('#practicalHome');
+      await page.locator('#prBackHome').click();
+      await visible('#home');
+      await page.setViewportSize({width:390,height:844});
+    });
     await step('FP3 cash-flow matrix presents later years without horizontal scrolling',async()=>{
       await visible('#home');
       await page.locator('#openPractical').click();

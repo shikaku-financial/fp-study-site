@@ -314,6 +314,15 @@
           wrapper.removeAttribute('role');
           wrapper.removeAttribute('aria-label');
         }
+      }else if(headers.length===3 && labels[0]==='保障' && labels[1]==='金額' && /支払対象|開始日/.test(labels[2])){
+        // Insurance benefit schedules should display the coverage and amount
+        // together with the eligibility/starting-day condition underneath.
+        // Preserve all three source cells and desktop table semantics.
+        table.classList.add('material-table-benefit-rows');
+        for(const row of table.tBodies[0]?.rows||[]){
+          const detail=row.cells[2];
+          if(detail)detail.dataset.columnLabel=labels[2];
+        }
       }else if(headers.length===3){
         table.classList.add('material-table-three-compact');
       }else if(headers.length>=4){
