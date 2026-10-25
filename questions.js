@@ -2631,7 +2631,7 @@ const QUESTIONS = [
     "explanation": "正しい。自筆証書遺言の本文、日付、氏名は遺言者本人が自書して押印します。一方、添付する財産目録はパソコン等で作成できます。ただし自書しない財産目録の毎葉に遺言者本人の署名・押印が必要で、自書でない記載が両面にある場合は両面に必要です。財産目録の例外を本文には適用できません。",
     "topic": "紙の自筆証書遺言と添付財産目録",
     "sourceUrl": "https://www.moj.go.jp/MINJI/minji07_00240.html",
-    "sourceLabel": "裁判所・日本公証人連合会・千葉県立図書館・衆議院制定法律の対象論点限定照合",
+    "sourceLabel": "法務省：自筆証書遺言の方式（財産目録の自書例外と署名押印）",
     "lawReferenceDate": "2026-04-01",
     "revision": 5,
     "reviewStatus": "primary_source_checked",
