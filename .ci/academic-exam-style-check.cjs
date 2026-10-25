@@ -118,6 +118,7 @@ assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／�
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
 // Batch27: FP2 four-choice calculations must preserve grading indexes
 // and teach when a compound lump-sum future factor is applicable.
+{
 for(const [id,index] of Object.entries({'fp2-010':2,'fp2-014':2})){
  const q=questions.find(x=>x.id===id);
  assert.ok(q&&q.level==='2'&&q.format==='four_choice','batch27 FP2 question '+id);
@@ -156,6 +157,7 @@ assert.match(insurance.question,/10年後、Aさんが生存.*終身保険は有
 assert.match(insurance.choices[insurance.answer],/養老保険から満期保険金500万円.*終身保険の死亡保障300万円.*継続/,'endowment payout and whole life coverage distinguished');
 assert.match(insurance.explanation,/満期保険金.*死亡保険金.*同時に受け取ることはできません/,'death and survival benefits not simultaneous');
 assert.match(insurance.sourceUrl,/^https:\/\/www\.jili\.or\.jp\//,'primary life-insurance public foundation');
+}
 // Batch26: jurisdiction and start of the renunciation window depend on
 // decedent residence and when the heir learned of their inheritance,
 // while fund strategy is classified by objective rather than realized return.
