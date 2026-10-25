@@ -24,9 +24,26 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,272,'75 self-contained exam questions do not require source tables');
+assert.equal(tables,270,'77 self-contained exam questions do not require source tables');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=189,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=187,'editorial caveats should be removed from remaining long academic materials');
+// Check that 2026 life-insurance rules are assessed rather than revealed by a table.
+for(const id of ['fp3-078','fp3-079']){
+ const q=questions.find(item=>item.id===id);
+ assert.ok(q && q.level==='3' && q.format==='true_false','2026 deduction item '+id);
+ assert.equal(q.answer,1,'incorrect proposition should be answered false '+id);
+ assert.equal(q.choices.length,2,'true/false structure '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','fixed statute baseline '+id);
+ assert.equal(q.taxYear,2026,'2026 income tax year '+id);
+ assert.equal(view.lookup(q),null,'old answer-revealing deduction table removed '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'independent proposition '+id);
+ assert.ok(q.question.length<160,'realistic single proposition '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','checked date '+id);
+ assert.equal(q.sourceUrl,'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm','official authority '+id);
+ assert.ok(q.choiceExplanations.every(s=>s.length>=30),'reason both responses '+id);
+}
+assert.match(questions.find(q=>q.id==='fp3-078').explanation,/全体.*12万円/,'combined annual limit unchanged');
+assert.match(questions.find(q=>q.id==='fp3-079').explanation,/旧契約.*5万円.*4万円/s,'distinguish old-only from combined 40k limit');
 const batch10Answers={'fp3-057':0,'fp3-123':1,'fp3-153':0};
 for(const [id,answer] of Object.entries(batch10Answers)){
  const q=questions.find(item=>item.id===id);
