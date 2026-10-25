@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,248,'248 academic questions retain structured source materials');
+assert.equal(tables,246,'246 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=165,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=163,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -116,6 +116,37 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch21: distinguish lifetime gift from succession on death and
+// calculate both coupon income and redemption gain from independent inputs.
+for(const [id,key] of Object.entries({'fp3-060':2,'fp3-102':2})){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','batch21 question '+id);
+ assert.equal(q.answer,key,'preserve scoring index '+id);
+ assert.equal(q.choices.length,3,'three options '+id);
+ assert.equal(new Set(q.choices).size,3,'unique options '+id);
+ assert.equal(q.choiceExplanations.length,3,'explain each answer '+id);
+ assert.ok(q.choiceExplanations.every(v=>v.length>=29),'substantive rationale '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'no answer-bearing source table '+id);
+ assert.ok(q.question.length<150,'compact application question '+id);
+ assert.equal(view.lookup(q),null,'old source material must not show '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','fixed site law basis '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-26','audit timestamp '+id);
+}
+const lifetime=questions.find(q=>q.id==='fp3-060');
+assert.match(lifetime.question,/無償.*承諾.*死亡.*承継/s,'compare accepted gift contract with succession');
+assert.equal(lifetime.choices[lifetime.answer],'生前：贈与／死亡後：相続','distinct legal transfer sources');
+assert.match(lifetime.explanation,/民法549条.*民法882条/s,'Civil Code legal bases explained');
+const bondReturn=questions.find(q=>q.id==='fp3-102');
+const bondGivens=bondReturn.question.match(/債券を([0-9]+)万円で購入し、1年後の満期に([0-9]+)万円で償還.*合計([0-9]+)万円の利息/);
+assert.ok(bondGivens,'investment principal, redemption and interest given');
+const [price,redemption,coupon]=bondGivens.slice(1).map(Number);
+const capitalGain=redemption-price;
+const totalReturn=capitalGain+coupon;
+assert.equal(capitalGain,5,'independently verify redemption gain');
+assert.equal(totalReturn,9,'independently verify total bond earnings');
+assert.equal(bondReturn.choices[bondReturn.answer],totalReturn+'万円','correct answer derived from scenario');
+assert.equal(bondReturn.choices[0],coupon+'万円','interest-only distractor');
+assert.equal(bondReturn.choices[1],capitalGain+'万円','capital-gain-only distractor');
 // Batch20: verify two independent 2026 income-eligibility case questions.
 for(const [id,key] of Object.entries({'fp3-106':1,'fp3-107':1})){
  const q=questions.find(x=>x.id===id);
