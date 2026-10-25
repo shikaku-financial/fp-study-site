@@ -466,15 +466,16 @@
     font-size:14px;line-height:1.6;font-weight:600;
     white-space:normal;overflow-wrap:break-word
   }
-  #practicalExam .pr-binary-options{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:8px;margin-top:5px
-  }
-  #practicalExam .pr-binary-options .wide{
-    margin:0;padding:9px 5px;min-height:44px;
+  #practicalExam .pr-binary-choice > button.wide{
+    display:inline-flex;align-items:center;justify-content:center;
+    vertical-align:top;width:calc(50% - 4px);margin:5px 0 0;
+    padding:9px 5px;min-height:44px;min-width:0;
     text-align:center;font-size:15px;line-height:1.35
   }
-  #practicalExam .pr-binary-options button.active{
+  #practicalExam .pr-binary-choice > button.wide + button.wide{
+    margin-left:8px
+  }
+  #practicalExam .pr-binary-choice > button.active{
     border-color:#147e78;background:#e7f6f4
   }
   #practicalExam #prMultiNumeric>.muted.small{margin:8px 0;line-height:1.55}
