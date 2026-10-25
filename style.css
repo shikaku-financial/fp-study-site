@@ -342,7 +342,7 @@
   }
   .material-table th,.material-table td{padding:8px 6px;line-height:1.55}
   .material-table:not(.material-table-matrix):not(.material-table-mobile-cards) th:first-child{width:43%;min-width:0}
-  .material-table.material-table-unit-pair th:first-child{width:49%}
+  .material-table.material-table-unit-pair:not(.material-table-matrix) th:first-child{width:49%}
   .material-table.material-table-unit-pair th:nth-child(2){width:51%}
   .material-table-unit-pair tbody td:last-child{text-align:right}
   .material-table-unit-pair .material-compact-value{display:block;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
