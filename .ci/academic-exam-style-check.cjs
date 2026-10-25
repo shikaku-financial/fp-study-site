@@ -24,9 +24,26 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,270,'77 self-contained exam questions do not require source tables');
+assert.equal(tables,267,'80 self-contained exam questions do not require source tables');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=187,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=184,'editorial caveats should be removed from remaining long academic materials');
+// 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
+for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
+ const q=questions.find(item=>item.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='true_false','2026 household item '+id);
+ assert.equal(q.answer,answer,'unchanged correct key '+id);
+ assert.equal(q.taxYear,2026,'2026 tax year '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','fixed study law baseline '+id);
+ assert.equal(q.choices.length,2,'true-false choices '+id);
+ assert.equal(view.lookup(q),null,'no answer-revealing source table '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'one independent true-false statement '+id);
+ assert.ok(q.question.length<160,'exam style length '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','2026 tax rule checked '+id);
+ assert.ok(q.choiceExplanations.every(t=>t.length>=30),'explained each answer '+id);
+}
+assert.match(questions.find(q=>q.id==='fp3-076').explanation,/62万円.*配偶者特別控除/s,'2026 spouse income threshold');
+assert.match(questions.find(q=>q.id==='fp3-077').explanation,/38万円以上/,'2026 overseas-dependent exception');
+assert.match(questions.find(q=>q.id==='fp3-155').explanation,/16歳以上/,'2026 dependent age minimum');
 // Check that 2026 life-insurance rules are assessed rather than revealed by a table.
 for(const id of ['fp3-078','fp3-079']){
  const q=questions.find(item=>item.id===id);
