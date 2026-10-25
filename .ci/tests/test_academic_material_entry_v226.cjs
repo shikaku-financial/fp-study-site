@@ -45,7 +45,7 @@ assert.equal(stale,28,'track editorial changes plus 16 standalone exam questions
 assert.equal(restored,6,'revised questions that still have a table must reconstruct from current text');
 assert.equal(ordinary,22,'revised standalone questions must not retain stale source tables');
 assert.equal(qs.filter(q=>lookup(q)).length,331,'all 331 current structured materials render');
-assert.equal(lookup(qs.find(q=>q.id==='fp3-144')).rows.length,5,'bond table must show all five rows');
+assert.equal(lookup(qs.find(q=>q.id==='fp3-144')),null,'the re-authored 3級 national bond concept question needs no obsolete bond-pricing table');
 assert.ok(!lookup({id:'test',question:'A question.'}),'ordinary text should retain fallback');
 const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert.match(page,/academic-view\.js\?v=/,'academic renderer must load on regular FP entry');
