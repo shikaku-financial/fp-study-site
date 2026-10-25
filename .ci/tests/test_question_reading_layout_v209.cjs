@@ -28,4 +28,12 @@ assert.match(app,/readingLines=text=>String\(text\)\.replace\(/,'Academic stem h
 assert.match(practical,/prQuestion'\)\.textContent=String\(q\.question\)\.replace\(/,'Practical stem has punctuation-based line breaks');
 assert.match(bokiJs,/boki-prompt.*\.replace\(/,'Boki prompt has escaped punctuation-based line breaks');
 assert.match(bokiJs,/esc\(item\.prompt\)/,'Boki prompt is HTML-escaped before formatting');
+assert.match(css,/\.fp-explanation\{white-space:pre-line;line-height:2;overflow-wrap:anywhere;font-size:16px\}/,'FP explanation desktop rhythm');
+assert.match(css,/@media\(max-width:600px\)\{\.fp-explanation[^}]*font-size:15px/,'FP explanation mobile rhythm');
+assert.match(boki,/\.boki-explanation\{font-size:16px;line-height:2;white-space:pre-line/,'Boki explanation desktop rhythm');
+assert.match(boki,/@media\(max-width:600px\)\{\.boki-explanation\{font-size:15px\}/,'Boki explanation mobile rhythm');
+assert.match(app,/explanation\.className = 'fp-explanation'/,'FP practice explanation uses reader formatting');
+assert.match(app,/why\.className = 'muted fp-explanation'/,'FP exam review explanation uses reader formatting');
+assert.match(bokiJs,/class="boki-explanation"/,'Boki solutions use reader formatting');
+assert.match(practical,/p\.className='fp-explanation'/,'FP practical solutions use reader formatting');
 console.log('PASS: consistent academic/practical reading layout, keyboard focus indicator and stylesheet cache update.');
