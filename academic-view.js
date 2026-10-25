@@ -53,11 +53,36 @@
     }
     if(pos<String(text).length)node.append(el('span','',String(text).slice(pos)));
   };
+  // Actual 2024–2026 published academic exams put the answerable premise in
+  // the stem and necessary numeric conditions in a short reference table.
+  // Editorial audit notes are not examination conditions. Keep the untouched
+  // original behind the existing details element and in the underlying bank.
+  function editorialSentence(sentence){
+    const s=String(sentence).trim();
+    return /^(?:法令基準日|確認日|独自設例|資料は独自|本問の資料は独自|実際の(?:商品|市場|保険金支払い)|現実の商品|公式資料の図表・文章の転載|全法令|全約款|個別商品|商品別|法令全文|全改正|指標の数学|指定条件の限定|基本区分と明示条件の限定|保険種目の基本区分を問う|金額・計算条件は独自|企業・金額は独自|人物・契約条件は独自|事故・人物は独自|数値・資産は独自|金額・利率・期間は独自|数値計算の条件であり|法令の施行日・年分と確認日)/.test(s) ||
+      /(?:包括監修|全約款・全法令|公式資料の図表・文章の転載|独自の(?:比較用仮定|仮定|設例)|限定照合)/.test(s);
+  }
+  function displayNotes(notes){
+    return notes.map(note=>String(note).split(/(?<=。)/u)
+      .map(part=>part.trim()).filter(part=>part&&!editorialSentence(part)).join(''))
+      .filter(Boolean);
+  }
+  function examStem(q,stem){
+    if(q.id==='fp3-144'){
+      return '下記の固定利付債について、要求利回りが年2％から年3％に上昇した場合、残存期間4年の債券の理論価格の下落率は、残存期間1年の債券より小さい。';
+    }
+    // The ○/× controls already communicate how to answer; unlike the
+    // original exam booklet, individual questions need not repeat it.
+    if(q.level==='3'&&q.format==='true_false'){
+      return String(stem).replace(/正しければ[〇○]、誤っていれば[×✕]を選びなさい。?$/u,'').trim();
+    }
+    return stem;
+  }
   function render(container,q){
     const m=lookup(q);
     container.replaceChildren();
-    if(!m){container.textContent=q.question;return;}
-    container.append(el('p','academic-stem',m.stem));
+    if(!m){container.textContent=examStem(q,q.question);return;}
+    container.append(el('p','academic-stem',examStem(q,m.stem)));
     const doc=el('section','material-document academic-document');
     doc.setAttribute('aria-label','学科問題の資料');
     doc.classList.toggle('material-enlarged',enlarged);
@@ -113,9 +138,10 @@
       }
       table.append(body);wrap.append(table);doc.append(wrap);
     }
-    if(m.notes.length){
+    const visibleNotes=displayNotes(m.notes);
+    if(visibleNotes.length){
       const group=el('div','academic-material-notes');
-      for(const note of m.notes){
+      for(const note of visibleNotes){
         const p=el('p','material-diagram-note academic-material-note');emphasize(p,note);group.append(p);
       }
       doc.append(group);
@@ -126,5 +152,5 @@
     doc.append(original);
     container.append(doc);
   }
-  window.__fpAcademicMaterialView={lookup,render};
+  window.__fpAcademicMaterialView={lookup,render,displayNotes,examStem};
 })();

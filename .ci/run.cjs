@@ -26,5 +26,8 @@ try {
     if(result.status!==0) throw new Error(name+'\n'+result.stdout+'\n'+result.stderr+'\n'+(result.error||''));
     console.log('PASS '+name);
   }
+  const styleCheck=spawnSync(process.execPath,[path.join(__dirname,'academic-exam-style-check.cjs')],{encoding:'utf8',timeout:30000});
+  assert.equal(styleCheck.status,0,styleCheck.stdout+'\n'+styleCheck.stderr);
+  console.log(styleCheck.stdout.trim());
   console.log('PASS '+suites.length+' suites;5 syntax files;600 unique IDs and exact order. VM/DOM simulations;no real-browser or iPhone claim.');
 } finally { fs.rmSync(temp,{recursive:true,force:true}); }
