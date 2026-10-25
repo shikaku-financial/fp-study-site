@@ -24,7 +24,7 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,286,'61 self-contained exam questions do not require source tables');
+assert.equal(tables,283,'64 self-contained exam questions do not require source tables');
 assert.ok(cleaned>=200,'editorial caveats should be removed from most long academic materials');
 const convertedIds=['fp3-011','fp3-019','fp3-020','fp3-038','fp3-047','fp3-052','fp3-085','fp3-088','fp3-165','fp3-007','fp3-024','fp3-032','fp3-051','fp3-062','fp3-082','fp3-017','fp3-031','fp3-036','fp3-063','fp3-065','fp3-066','fp3-067','fp3-071','fp3-072','fp3-074','fp3-124','fp3-135','fp3-141','fp3-142','fp3-143','fp3-144','fp3-042','fp3-061','fp3-075','fp3-083','fp3-121','fp3-122','fp3-131','fp3-132','fp3-133','fp3-151','fp3-152','fp3-154','fp3-162','fp3-164','fp3-172','fp3-037','fp3-069','fp3-070','fp3-068','fp3-134'];
 const originalAnswers={'fp3-011':1,'fp3-019':1,'fp3-020':0,'fp3-038':1,'fp3-047':0,'fp3-052':1,'fp3-085':0,'fp3-088':0,'fp3-165':0,'fp3-007':0,'fp3-024':0,'fp3-032':0,'fp3-051':1,'fp3-062':0,'fp3-082':0,'fp3-017':0,'fp3-031':0,'fp3-036':1,'fp3-063':1,'fp3-065':1,'fp3-066':0,'fp3-067':1,'fp3-071':0,'fp3-072':1,'fp3-074':1,'fp3-124':0,'fp3-135':0,'fp3-141':1,'fp3-142':0,'fp3-143':1,'fp3-144':1,'fp3-042':0,'fp3-061':0,'fp3-075':0,'fp3-083':0,'fp3-121':1,'fp3-122':1,'fp3-131':0,'fp3-132':0,'fp3-133':0,'fp3-151':0,'fp3-152':1,'fp3-154':0,'fp3-162':0,'fp3-164':1,'fp3-172':1,'fp3-037':0,'fp3-069':1,'fp3-070':1,'fp3-068':0,'fp3-134':0};
