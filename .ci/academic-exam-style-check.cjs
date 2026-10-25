@@ -35,7 +35,7 @@ for(const [id,answer] of Object.entries(batch9Answers)){
  assert.equal(q.lawReferenceDate,'2026-04-01','batch9 statutory baseline '+id);
  assert.equal(q.choices.length,2,'batch9 true-false contract '+id);
  assert.equal(view.lookup(q),null,'no obsolete source tables '+id);
- assert.ok(!/[\\n〈〉]/.test(q.question) && q.question.length<165,'short independent exam stem '+id);
+ assert.ok(q.question.split(String.fromCharCode(10)).length===1 && !/[〈〉]/.test(q.question) && q.question.length<165,'short independent exam stem '+id);
  assert.ok(q.choiceExplanations.every(x=>typeof x==='string'&&x.length>=15),'reason for each answer '+id);
  assert.equal(q.sourceCheckedDate,'2026-10-25','batch9 scoped review date '+id);
  assert.ok(q.sourceUrl.startsWith('https://'),'batch9 official source '+id);
