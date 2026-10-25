@@ -43,7 +43,8 @@ for(const id of ['fp3-078','fp3-079']){
  assert.ok(q.choiceExplanations.every(s=>s.length>=30),'reason both responses '+id);
 }
 assert.match(questions.find(q=>q.id==='fp3-078').explanation,/全体.*12万円/,'combined annual limit unchanged');
-assert.match(questions.find(q=>q.id==='fp3-079').explanation,/旧契約.*5万円.*4万円/s,'distinguish old-only from combined 40k limit');
+assert.match(questions.find(q=>q.id==='fp3-079').explanation,/上限5万円/,'old-only ceiling');
+assert.match(questions.find(q=>q.id==='fp3-079').explanation,/適用限度額は4万円/,'combined ceiling');
 const batch10Answers={'fp3-057':0,'fp3-123':1,'fp3-153':0};
 for(const [id,answer] of Object.entries(batch10Answers)){
  const q=questions.find(item=>item.id===id);
