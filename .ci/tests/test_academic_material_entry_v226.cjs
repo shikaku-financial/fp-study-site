@@ -1,6 +1,6 @@
 'use strict';
-// Verify the lightweight academic parser faithfully reconstructs all published
-// authored materials from the unchanged question strings (without duplicating data).
+// Verify academic materials stay synchronized with source questions.
+// A question re-authored as a self-contained exam statement must not revive stale tables.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(process.argv[2]||path.resolve(__dirname,'../..'));
 const view=fs.readFileSync(path.join(root,'academic-view.js'),'utf8');
@@ -21,8 +21,8 @@ for(const [id,source] of Object.entries(expected)){
  assert.ok(q,'question missing '+id);
  const actual=lookup(q);
  if(q.question!==source.sourceText){
-  // Twelve earlier editorial revisions intentionally replaced the old authored
-  // representation; never show stale tables from a mismatched old question.
+  // Earlier editorial revisions and 15 new 3級 ○× rewrites supersede old authored
+  // material snapshots; never display stale tables from the old questions.
   stale++;
   if(actual)restored++;else ordinary++;
   continue;
@@ -40,14 +40,14 @@ for(const [id,source] of Object.entries(expected)){
   assert.deepEqual(JSON.parse(JSON.stringify(actual.rows)),source.rows,'table data mismatch '+id);
  }
 }
-assert.equal(matched,341,'current authored materials must remain source-identical');
-assert.equal(stale,12,'track edited questions whose original material snapshots are no longer current');
+assert.equal(matched,326,'current authored materials must remain source-identical');
+assert.equal(stale,27,'track editorial changes plus 15 standalone exam questions');
 assert.equal(restored,6,'revised questions that still have a table must reconstruct from current text');
-assert.equal(ordinary,6,'short revised questions must retain plain text instead of stale old tables');
-assert.equal(qs.filter(q=>lookup(q)).length,347,'all 347 current structured materials render');
+assert.equal(ordinary,21,'revised standalone questions must not retain stale source tables');
+assert.equal(qs.filter(q=>lookup(q)).length,332,'all 332 current structured materials render');
 assert.equal(lookup(qs.find(q=>q.id==='fp3-144')).rows.length,5,'bond table must show all five rows');
 assert.ok(!lookup({id:'test',question:'A question.'}),'ordinary text should retain fallback');
 const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert.match(page,/academic-view\.js\?v=/,'academic renderer must load on regular FP entry');
 assert.ok(page.indexOf('academic-view.js')<page.indexOf('app.js'),'renderer should load before academic quiz logic');
-console.log('PASS: 341 authored tables/diagrams match source; 6 current revised tables reconstructed; 6 short revised questions remain plain text.');
+console.log('PASS: 326 authored tables/diagrams match source; 6 revised tables reconstructed; 21 standalone questions remain plain text.');
