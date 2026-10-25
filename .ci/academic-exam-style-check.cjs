@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,261,'261 academic questions retain structured source materials');
+assert.equal(tables,259,'259 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=178,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=176,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -62,6 +62,34 @@ for(const id of ['fp3-078','fp3-079']){
 assert.match(questions.find(q=>q.id==='fp3-078').explanation,/全体.*12万円/,'combined annual limit unchanged');
 assert.match(questions.find(q=>q.id==='fp3-079').explanation,/上限5万円/,'old-only ceiling');
 assert.match(questions.find(q=>q.id==='fp3-079').explanation,/適用限度額は4万円/,'combined ceiling');
+// Exam application: compare the width-based and designated FAR ceilings; qualifying
+// corner-site bonus is a percentage-point increase, not a multiplier of the site area.
+const qFloor=questions.find(q=>q.id==='fp3-054');
+const qCorner=questions.find(q=>q.id==='fp3-166');
+for(const [q,id,key] of [[qFloor,'fp3-054',1],[qCorner,'fp3-166',2]]){
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','building rule item '+id);
+ assert.equal(q.answer,key,'unchanged scoring index '+id);
+ assert.equal(q.choices.length,3,'three genuine options '+id);
+ assert.equal(q.choiceExplanations.length,3,'rationales for all options '+id);
+ assert.equal(view.lookup(q),null,'no stale basic-ratio source table '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'standalone exam stem '+id);
+ assert.ok(q.question.length<150,'exam stem concise '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','law reference date '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','scoped review date '+id);
+ assert.ok(q.sourceUrl.startsWith('https://'),'public authority '+id);
+ assert.ok(q.choiceExplanations.every(x=>x.length>=30),'why each choice is right or wrong '+id);
+}
+const roadM=Number(qFloor.question.match(/幅員は([0-9]+)m/)[1]);
+const coefficient=Number(qFloor.question.match(/係数は([0-9.]+)/)[1]);
+const designated=Number(qFloor.question.match(/指定容積率は([0-9]+)％/)[1]);
+const legalFar=Math.min(designated,roadM*coefficient*100);
+assert.equal(qFloor.choices[qFloor.answer],legalFar+'％','verify stricter road-width restriction');
+const siteArea=Number(qCorner.question.match(/敷地面積([0-9]+)㎡/)[1]);
+const buildingRate=Number(qCorner.question.match(/指定建ぺい率([0-9]+)％/)[1]);
+const cornerRate=buildingRate+10;
+assert.equal(qCorner.choices[qCorner.answer],siteArea*cornerRate/100+'㎡','verify designated corner-site bonus');
+assert.match(qFloor.explanation,/160％/,'explain width restriction');
+assert.match(qCorner.explanation,/10パーセントポイント/,'distinguish plus 10 points');
 // Related taxation exercises now assess different stages of liability, while property
 // yield uses the conventional net-operating-income/total-acquisition-cost calculation.
 const mathBatch14={'fp3-022':[1,'240万円'],'fp3-050':[0,'4万円'],'fp3-113':[2,'4％']};
