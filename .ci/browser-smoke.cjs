@@ -73,6 +73,53 @@ async function main(){
       assert.match(family.notes,/相続放棄/,'family notes present');
       await page.setViewportSize({width:390,height:844});
     });
+    await step('all FP academic numeric cells stay inside narrow phone tables',async()=>{
+      for(const width of [320,390,430]){
+        await page.setViewportSize({width,height:780});
+        const report=await page.evaluate(()=>{
+          const qlist=QUESTIONS.filter(q=>window.__fpAcademicMaterialView.lookup(q));
+          const staging=document.createElement('section');
+          staging.className='card question-text';
+          staging.style.margin='0';
+          document.querySelector('main').append(staging);
+          const errors=[];let count=0,stacked=0,three=0,checkedCells=0;
+          try{
+            for(const q of qlist){
+              window.__fpAcademicMaterialView.render(staging,q);
+              const table=staging.querySelector('table.academic-mobile-table');
+              if(!table)continue;count++;
+              const wrap=table.closest('.material-table-wrap');
+              const columns=table.tHead.rows[0].cells.length;
+              const isStacked=table.classList.contains('academic-mobile-stacked');
+              if(isStacked)stacked++;
+              if(columns===3){three++;if(!isStacked)errors.push(q.id+' 3-column not stacked');}
+              const rect=table.getBoundingClientRect();
+              if(table.scrollWidth>table.clientWidth+2 ||
+                wrap.scrollWidth>wrap.clientWidth+2 ||
+                rect.right>innerWidth+2)errors.push(q.id+' table overflow '+JSON.stringify({
+                  cols:columns,stacked:isStacked,table:table.scrollWidth,client:table.clientWidth,
+                  wrap:wrap.scrollWidth,available:wrap.clientWidth,right:rect.right}));
+              for(const cell of table.querySelectorAll('tbody :is(th,td)')){
+                checkedCells++;
+                const b=cell.getBoundingClientRect();
+                if(cell.scrollWidth>cell.clientWidth+2 ||
+                   b.right>innerWidth+2)errors.push(q.id+' cell overflow '+JSON.stringify({
+                     label:cell.dataset.colLabel,value:cell.textContent.slice(0,36),
+                     scroll:cell.scrollWidth,client:cell.clientWidth,right:b.right}));
+              }
+            }
+          }finally{staging.remove();}
+          return {count,stacked,three,checkedCells,viewport:innerWidth,errors:errors.slice(0,16)};
+        });
+        assert.equal(report.count,345,'345 structured source tables expected (two family-only diagrams)');
+        assert.equal(report.three,5,'all five academic three-column tables audited');
+        assert.ok(report.checkedCells>1800,'every academic table cell measured');
+        assert.deepEqual(report.errors,[],'numeric value overflow at '+width+': '+JSON.stringify(report));
+        console.log('PASS academic numeric-fit '+width+'px: '+report.count+
+          ' source tables, '+report.checkedCells+' cells, '+report.stacked+' stacked layouts');
+      }
+      await page.setViewportSize({width:390,height:844});
+    });
     await step('practical bundle retries after an interrupted intermediate script',async()=>{
       const retryPage=await ctx.newPage();
       try {
