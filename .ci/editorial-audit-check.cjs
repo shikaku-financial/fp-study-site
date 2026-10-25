@@ -1,6 +1,10 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {loadQuestions,fingerprint,reasonsFor,audit,renderMarkdown,questionLink,displayAnswer,renderReviewPacket,selectReviewEntries}=require('./editorial-audit.cjs');
+const {loadQuestions,fingerprint,todayInTokyo,reasonsFor,audit,renderMarkdown,questionLink,displayAnswer,renderReviewPacket,selectReviewEntries}=require('./editorial-audit.cjs');
+// Date rollover must respect the study site's Asia/Tokyo operating timezone.
+assert.equal(todayInTokyo(new Date('2026-10-25T14:59:59Z')),'2026-10-25','before Tokyo midnight');
+assert.equal(todayInTokyo(new Date('2026-10-25T15:00:00Z')),'2026-10-26','Tokyo midnight while UTC date is prior day');
+assert.equal(todayInTokyo(new Date('2026-10-26T00:01:00Z')),'2026-10-26','later UTC stays same Tokyo day');
 const all=loadQuestions();
 assert.equal(all.length,660,'360 academic + 240 practical + 60 bookkeeping');
 assert.equal(all.filter(q=>q.bank==='FP学科').length,360);
