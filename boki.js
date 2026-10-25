@@ -10,6 +10,10 @@
   return sides.map(s=>s==='debit'?'借方':'貸方').join('・')+'で同じ勘定科目が重複しています。同じ側の科目は1回だけ使用し、金額を1行にまとめてください。重複したまま採点すると、この仕訳は不正解です。';
  };
  let store={schema:1,active:null,history:[]},level='3',form='1',session=null,displayed=null,timer=null,dirty=false,lastSaved=null;
+ // Accept grade-specific public entry links without starting an exam or changing saved data.
+ const requestedLevel=typeof window.location?.search==='string'
+  ?new URLSearchParams(window.location.search).get('level'):null;
+ if(requestedLevel==='2'||requestedLevel==='3')level=requestedLevel;
  function say(text){notice.textContent=text;notice.classList.toggle('hidden',!text);}
  function persist(){
   try{

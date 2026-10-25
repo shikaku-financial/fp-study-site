@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const site='https://fll-fp-lab.pages.dev/';
-const pages=['fp.html','boki.html','index.html','guide.html','fp3-study.html','fp3-mock-exam.html','fp2-study.html','fp-level-comparison.html','fp-calculation-guide.html','practical-tracks.html','fp2-nonlife-practical.html','about.html','privacy.html','contact.html'];
+const pages=['fp.html','boki.html','boki3-study.html','boki2-study.html','index.html','guide.html','fp3-study.html','fp3-mock-exam.html','fp2-study.html','fp-level-comparison.html','fp-calculation-guide.html','practical-tracks.html','fp2-nonlife-practical.html','about.html','privacy.html','contact.html'];
 const urls=new Set();
 for(const file of pages){
  const html=fs.readFileSync(path.join(root,file),'utf8');
@@ -77,6 +77,15 @@ for(const [file,entry] of [['fp3-mock-exam.html','fp.html?level=3'],['fp2-nonlif
  assert.ok(html.includes('独自')&&html.includes('非公式'),file+' must identify its unofficial original exercises');
  assert.ok(fs.readFileSync(path.join(root,'fp.html'),'utf8').includes('href="'+file+'"'),file+' must be reachable from homepage');
 }
+// Grade-specific bookkeeping pages must be discoverable, canonical and actionable.
+const bokiLanding=fs.readFileSync(path.join(root,'boki.html'),'utf8');
+for(const grade of ['2','3']){
+ const file='boki'+grade+'-study.html', guide=fs.readFileSync(path.join(root,file),'utf8');
+ assert.ok(bokiLanding.includes('href="'+file+'"'),'Boki landing must link to '+file);
+ assert.ok(guide.includes('href="boki.html?level='+grade+'"'),file+' lacks a direct grade entry');
+ assert.ok(guide.includes('href="https://www.kentei.ne.jp/33013"'),file+' must cite official exam instructions');
+ assert.ok(guide.includes('独自')&&guide.includes('非公式'),file+' should identify unofficial materials');
+}
 const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const publisher=home.match(/<meta\s+name="google-adsense-account"\s+content="ca-(pub-\d{16})"/i)?.[1];
 assert.ok(publisher,'AdSense publisher metadata missing');
@@ -96,7 +105,7 @@ assert.equal(iconManifest.display,'browser','must retain browser navigation mode
 for(const [filename] of icons){
  assert.ok(iconManifest.icons.some(icon=>icon.src===filename),'manifest missing '+filename);
 }
-for(const file of [...pages.filter(p=>p!=='boki.html'),'404.html']){
+for(const file of [...pages.filter(p=>!['boki.html','boki2-study.html','boki3-study.html'].includes(p)),'404.html']){
  const html=fs.readFileSync(path.join(root,file),'utf8');
  const head=html.slice(0,html.toLowerCase().indexOf('</head>'));
  const parent=['index.html','about.html','privacy.html','contact.html','404.html'].includes(file);
@@ -123,12 +132,20 @@ for(let i=0;i<icoCount;i++){
  assert.ok(length>0 && start+length<=ico.length,'ICO image bytes in bounds');
 }
 for(const size of [16,32,48])assert.ok(icoSizes.has(size),'ICO missing '+size+'px image');
-for(const file of [...pages.filter(p=>p!=='boki.html'),'404.html']){
+for(const file of [...pages.filter(p=>!['boki.html','boki2-study.html','boki3-study.html'].includes(p)),'404.html']){
  const html=fs.readFileSync(path.join(root,file),'utf8');
  const head=html.slice(0,html.toLowerCase().indexOf('</head>'));
  assert.ok(head.includes('rel="icon" type="image/x-icon" href="favicon.ico?v=2"'),file+' missing ICO bookmark icon');
 }
 console.log('PASS: classic 16/32/48 favicon.ico linked from all Safari-visible pages');
+
+for(const file of ['boki.html','boki2-study.html','boki3-study.html']){
+ const page=fs.readFileSync(path.join(root,file),'utf8');
+ const head=page.slice(0,page.toLowerCase().indexOf('</head>'));
+ assert.ok(head.includes('href="boki.webmanifest"'),file+' should use Boki manifest');
+ assert.ok(head.includes('name="apple-mobile-web-app-title" content="簿記ラボ"'),file+' iOS shortcut title missing');
+ for(const icon of ['apple-touch-icon.png','favicon-32x32.png','favicon.ico'])assert.ok(head.includes(icon),file+' missing favicon '+icon);
+}
 console.log('PASS: Safari/apple-touch icons are correctly linked in all pages');
 
 

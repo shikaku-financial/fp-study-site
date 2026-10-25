@@ -62,6 +62,29 @@ async function run(engineName){
  try{
   await page.goto(BASE,{waitUntil:'load'});
   assert.equal(await page.locator('h1').count(),1);
+  // A search visitor landing on either guide must reach the selected grade.
+  // Separate browser contexts keep all exam/storage assertions independent.
+  for(const grade of ['3','2']){
+   const guideContext=await browser.newContext({viewport:{width:320,height:780},isMobile:true,hasTouch:true,locale:'ja-JP'});
+   try{
+    const guidePage=await guideContext.newPage();
+    await guidePage.goto(new URL('boki'+grade+'-study.html',BASE).href,{waitUntil:'load'});
+    assert.equal(await guidePage.locator('h1').count(),1,'grade guide main heading');
+    const width=await guidePage.evaluate(()=>({view:innerWidth,document:document.documentElement.scrollWidth}));
+    assert.ok(width.document<=width.view+2,'grade guide must fit mobile viewport '+grade+': '+JSON.stringify(width));
+    await guidePage.locator('.info-cta').first().click();
+    assert.equal(new URL(guidePage.url()).searchParams.get('level'),grade,'grade query retained');
+    assert.equal(await guidePage.locator('button[data-action="level"][data-level="'+grade+'"]').getAttribute('aria-pressed'),'true','grade preselected');
+    assert.equal(await guidePage.locator('.boki-kpis strong').first().innerText(),grade==='3'?'60分':'90分','correct grade time displayed');
+    assert.equal(await guidePage.evaluate(()=>localStorage.getItem('fll-boki-progress')),null,'opening a grade guide must not create an attempt');
+    await guidePage.locator('button[data-action="exam"]').click();
+    const stored=await guidePage.evaluate(()=>JSON.parse(localStorage.getItem('fll-boki-progress')));
+    assert.equal(String(stored.active.level),grade,'direct grade starts correct exam');
+    assert.equal(stored.active.mode,'exam','direct grade opens standard exam, not auto-start from link');
+    console.log('PASS '+engineName+': Boki'+grade+' guide -> grade preselection -> exact exam');
+   }finally{await guideContext.close();}
+  }
+
   const hub=await context.newPage();
   try{
    await hub.goto(new URL('index.html',BASE).href,{waitUntil:'load'});
