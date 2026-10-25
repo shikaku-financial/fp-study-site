@@ -384,3 +384,72 @@
   }
   .material-table-mobile-cards tbody th:first-child::before{display:none}
 }
+
+
+/* Shared exam reading hierarchy: the instruction stays bold; supplied conditions do not. */
+#practicalExam .pr-question-primary{display:block;font-weight:700}
+#practicalExam .pr-question-conditions{
+  display:block;margin-top:8px;padding:9px 11px;
+  border-left:3px solid #b8cbd2;border-radius:0 6px 6px 0;
+  background:#f5f8f9;color:#41596a;font-size:14px;font-weight:400;
+  line-height:1.7;white-space:pre-line;overflow-wrap:anywhere
+}
+#practicalExam .pr-question-conditions::before{
+  content:'前提・補足';display:block;color:#546d7d;
+  font-size:12px;line-height:1.4;font-weight:650;margin-bottom:4px
+}
+
+/* Compact without sacrificing touch sizes. Applies to all FP learning modes. */
+@media(max-width:600px){
+  #quiz .card,#exam .card,#practicalExam .card{padding:14px 13px}
+  #quiz .bar,#exam .bar,#practicalExam .bar{margin:10px 0}
+  #quiz .question-text,#exam .question-text,#practicalExam .question-text{
+    margin:11px 0;line-height:1.75
+  }
+  #practicalExam .pr-question-conditions{margin-top:6px;padding:8px 10px;line-height:1.65}
+  #practicalExam #prMaterialHelp{margin:5px 0 7px;line-height:1.55}
+  #practicalExam #prUpdatedDate{margin:5px 0}
+  #practicalExam .pr-case{margin-top:9px}
+  #practicalExam .pr-case>h3{font-size:16px;margin:10px 0 7px;line-height:1.5}
+  #practicalExam #prTopic,#practicalExam .pr-source-disclosure{margin:7px 0;line-height:1.55}
+  #practicalExam .field-label{margin:10px 0 5px}
+  #practicalExam .actions{margin-top:10px}
+  #practicalExam .exam-nav-details{margin-top:14px}
+  #practicalExam .exam-bottom{margin-top:14px}
+  #practicalExam .wide,#quiz .wide{margin:6px 0;padding:10px 12px;min-height:44px}
+  #practicalExam .pr-num-wrap input{padding:11px 12px;font-size:16px;min-height:44px}
+  .material-document{margin:7px 0 12px;line-height:1.65}
+  .material-heading{padding:7px 10px}
+  .material-kicker{font-size:15px}
+  .material-table-wrap{padding:8px 6px}
+  .material-table caption{padding-bottom:5px;line-height:1.4}
+  .material-table th,.material-table td{
+    padding:6px 5px;line-height:1.5;
+    word-break:normal;overflow-wrap:break-word
+  }
+  .material-statements{padding:0 10px 8px}
+  .material-subheading{margin:7px 0 5px;font-size:15px}
+  .material-condition-paragraph{margin-bottom:.4em!important;line-height:1.65!important}
+  .material-basis-note{margin:8px 10px!important}
+  .material-original{padding:0 10px}
+  .material-original summary{padding:7px 0}
+  .material-table-mobile-cards tbody tr{margin-bottom:7px}
+  .material-table-mobile-cards tbody :is(th,td){
+    padding:7px 8px;gap:7px;grid-template-columns:minmax(0,38%) minmax(0,1fr)
+  }
+  /* Tables such as 項目 / 金額 / 条件: keep the narrow numeric column intact. */
+  .material-table.material-table-three-compact{table-layout:fixed;width:100%;min-width:0}
+  .material-table-three-compact thead th,.material-table-three-compact tbody td{
+    font-size:14px;line-height:1.5
+  }
+  .material-table-three-compact th:first-child{
+    width:40%!important;min-width:0!important;position:static!important;
+    box-shadow:none!important
+  }
+  .material-table-three-compact th:nth-child(2),
+  .material-table-three-compact td:nth-child(2){width:19%;white-space:nowrap}
+  .material-table-three-compact th:nth-child(3),
+  .material-table-three-compact td:nth-child(3){width:41%}
+  .material-table-three-compact tbody :is(th,td){word-break:keep-all;overflow-wrap:anywhere}
+  .material-table-three-compact thead :is(th,td){word-break:keep-all;overflow-wrap:anywhere}
+}

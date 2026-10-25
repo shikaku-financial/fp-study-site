@@ -104,7 +104,7 @@ async function run(engineName){
    }));
    assert.equal(promptStyle.font,'15px','Boki phone question matches hub font');
    assert.equal(promptStyle.space,'pre-line','sentence newlines remain visible');
-   assert.ok(promptStyle.line>=29,'Boki line height remains readable');
+   assert.ok(promptStyle.line>=25 && promptStyle.line<=30,'Boki mobile line height remains readable without excess spacing');
    await page.setViewportSize({width:900,height:844});
    assert.equal(await page.locator('.boki-prompt').evaluate(el=>getComputedStyle(el).fontSize),'16px','Boki desktop question matches hub');
    await page.setViewportSize({width:390,height:844});
