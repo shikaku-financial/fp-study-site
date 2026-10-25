@@ -8268,31 +8268,33 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "true_false",
-    "question": "資料の2債券では、要求利回りの上昇による理論価格の下落率は、残存4年の方が残存1年より小さい。\n〈残存期間と理論価格変化〉\n項目 / 条件\n共通の額面・償還額 / 100円\n共通の年利子 / 2円（固定、各年末払い）\n残存期間 / 短期債1年、長期債4年\n要求利回り / 両債券とも年2％から年3％へ上昇\n評価モデル / 各年利子の割引現在価値の合計＋償還額の割引現在価値\n固定利付・満期一括償還、途中償還権なし。各年の割引率は同じと仮定する。\n法令基準日：2026年4月1日。金額・利率・期間は独自の仮定で、実際の商品・相場を示さない。\n税金・手数料・信用状態の変化・不履行なし。数値計算の条件であり、現実の商品で元本や収益を保証する説明ではない。",
+    "question": "個人向け国債の「変動10年」は、発行時に決まった適用利率が満期まで変わらない固定金利型の商品である。",
     "choices": [
       "〇 正しい",
       "× 誤り"
     ],
     "answer": 1,
-    "explanation": "価格P＝Σ（t＝1～n）2÷（1＋y）^t＋100÷（1＋y）^n。y＝0.02でP＝100円。y＝0.03でn＝1は約99.0291円、n＝4は約96.2829円です。下落率は約0.9709％と約3.7171％。この比較は固定された提示条件の計算であり、利率や信用条件の違う全商品で同じ関係を保証するものではありません。",
+    "explanation": "個人向け国債の「変動10年」は、半年ごとに適用利率が見直される変動金利型の商品です。一方、「固定5年」と「固定3年」は発行時に設定された適用利率が満期まで変わりません。",
     "topic": "残存期間と理論価格変化",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_mof_product_rules_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-144",
-    "contentReview": "v123_bond_cashflow_scoped_migration",
+    "contentReview": "20261025_fp3_exam_format_rewrite_batch1",
     "choiceExplanations": [
-      "不適切。1年債は約0.97％、4年債は約3.72％の下落なので、4年債の方が大きくなります。",
-      "正解。上昇前はどちらも100円、上昇後は1年債約99.03円、4年債約96.28円。提示条件では4年債の方が下落率は大きいです。"
+      "不適切。「変動10年」の適用利率は半年ごとに見直されるため、満期まで固定されません。",
+      "正解。「変動10年」は変動金利型であり、固定金利型は「固定5年」「固定3年」です。"
     ],
-    "sourceUrl": "https://market.jsda.or.jp/shijyo/saiken/saiken/index9.html",
-    "additionalSourceUrls": [],
-    "sourceLabel": "JSDA/JPXの限定定義と提示条件の検算",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "価格関係の公式限定照合3と指定条件内部検算8を区別。内部検算の公式枠組み参照は公式件数へ重複加算しない。法令改正照合なし。ID初回時期未確定。"
+    "sourceUrl": "https://www.mof.go.jp/jgbs/individual/kojinmuke/main/outline/",
+    "additionalSourceUrls": [
+      "https://www.mof.go.jp/jgbs/individual/kojinmuke/main/outline/hendou/"
+    ],
+    "sourceLabel": "財務省：個人向け国債の商品概要（変動10年・固定5年・固定3年）",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "価格関係の公式限定照合3と指定条件内部検算8を区別。内部検算の公式枠組み参照は公式件数へ重複加算しない。法令改正照合なし。ID初回時期未確定。 2026-10-25：旧稿の債券理論価格の複利比較はFP3級として過度に詳細なため差し替え。財務省の個人向け国債の商品概要と変動10年説明で限定照合。公開後の詳細改定・人手監修は別課題。"
   },
   {
     "level": "3",
