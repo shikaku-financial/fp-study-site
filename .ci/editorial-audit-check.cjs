@@ -223,7 +223,7 @@ console.log('PASS: six property-law question pairs have current primary citation
   const q=record.q;
   assert.equal(q.answer,answer,id+' original keyed answer remains unchanged');
   assert.equal(q.lawReferenceDate,'2026-04-01',id+' baseline remains fixed');
-  assert.equal(q.sourceCheckedDate,'2026-10-24',id+' accurate date of AI-assisted research');
+  assert.equal(q.sourceCheckedDate,id==='fp3-163'?'2026-10-25':'2026-10-24',id+' accurate date of AI-assisted research');
   assert.equal(q.sourceUrl,expectedRoot[id],id+' official source link');
   assert.ok(Array.isArray(q.additionalSourceUrls)&&q.additionalSourceUrls.every(u=>/^https:\/\//.test(u)),id+' supplemental official links');
   assert.equal(q.verificationStatus,'ai_scoped_primary_rule_checked_human_review_pending',id+' not human reviewed');

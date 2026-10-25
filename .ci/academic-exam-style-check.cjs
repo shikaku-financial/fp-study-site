@@ -24,9 +24,23 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,279,'68 self-contained exam questions do not require source tables');
+assert.equal(tables,275,'72 self-contained exam questions do not require source tables');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=196,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=192,'editorial caveats should be removed from remaining long academic materials');
+const batch9Answers={'fp3-161':0,'fp3-163':0,'fp3-171':0,'fp3-174':1};
+for(const [id,answer] of Object.entries(batch9Answers)){
+ const q=questions.find(item=>item.id===id);
+ assert.ok(q && q.level==='3' && q.format==='true_false','batch9 question exists '+id);
+ assert.equal(q.answer,answer,'batch9 answer key '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','batch9 statutory baseline '+id);
+ assert.equal(q.choices.length,2,'batch9 true-false contract '+id);
+ assert.equal(view.lookup(q),null,'no obsolete source tables '+id);
+ assert.ok(q.question.split(String.fromCharCode(10)).length===1 && !/[〈〉]/.test(q.question) && q.question.length<165,'short independent exam stem '+id);
+ assert.ok(q.choiceExplanations.every(x=>typeof x==='string'&&x.length>=15),'reason for each answer '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','batch9 scoped review date '+id);
+ assert.ok(q.sourceUrl.startsWith('https://'),'batch9 official source '+id);
+}
+
 const convertedIds=['fp3-011','fp3-019','fp3-020','fp3-038','fp3-047','fp3-052','fp3-085','fp3-088','fp3-165','fp3-007','fp3-024','fp3-032','fp3-051','fp3-062','fp3-082','fp3-017','fp3-031','fp3-036','fp3-063','fp3-065','fp3-066','fp3-067','fp3-071','fp3-072','fp3-074','fp3-124','fp3-135','fp3-141','fp3-142','fp3-143','fp3-144','fp3-042','fp3-061','fp3-075','fp3-083','fp3-121','fp3-122','fp3-131','fp3-132','fp3-133','fp3-151','fp3-152','fp3-154','fp3-162','fp3-164','fp3-172','fp3-037','fp3-069','fp3-070','fp3-068','fp3-134'];
 const originalAnswers={'fp3-011':1,'fp3-019':1,'fp3-020':0,'fp3-038':1,'fp3-047':0,'fp3-052':1,'fp3-085':0,'fp3-088':0,'fp3-165':0,'fp3-007':0,'fp3-024':0,'fp3-032':0,'fp3-051':1,'fp3-062':0,'fp3-082':0,'fp3-017':0,'fp3-031':0,'fp3-036':1,'fp3-063':1,'fp3-065':1,'fp3-066':0,'fp3-067':1,'fp3-071':0,'fp3-072':1,'fp3-074':1,'fp3-124':0,'fp3-135':0,'fp3-141':1,'fp3-142':0,'fp3-143':1,'fp3-144':1,'fp3-042':0,'fp3-061':0,'fp3-075':0,'fp3-083':0,'fp3-121':1,'fp3-122':1,'fp3-131':0,'fp3-132':0,'fp3-133':0,'fp3-151':0,'fp3-152':1,'fp3-154':0,'fp3-162':0,'fp3-164':1,'fp3-172':1,'fp3-037':0,'fp3-069':1,'fp3-070':1,'fp3-068':0,'fp3-134':0};
 for(const id of convertedIds){
