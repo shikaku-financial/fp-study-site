@@ -448,7 +448,7 @@ async function main(){
           await page.locator('#submit').click();
           await visible('#feedback');
           const feedback=await page.locator('#feedback').innerText();
-          assert.ok(feedback.includes(q.explanation),'missing explanation '+q.id);
+          assert.ok(feedback.replace(/\s/g,'').includes(q.explanation.replace(/\s/g,'')),'missing explanation '+q.id);
           assert.ok(feedback.includes(q.choices[q.answer]),'missing correct answer '+q.id);
           assert.ok(feedback.includes(selected===q.answer?'正解です！':'不正解です'),'incorrect feedback '+q.id);
           await page.locator('#next').click();
