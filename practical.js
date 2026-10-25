@@ -340,7 +340,7 @@
     const firstBreak=text.indexOf('\n');
     const instruction=firstBreak<0?'':text.slice(0,firstBreak+1);
     const remainder=firstBreak<0?'':text.slice(firstBreak+1);
-    const conditions=/^(?:[①-⑳](?:は|について|：)|なお[、，]|ただし[、，]|いずれも|単位は|計算途中|条件は)/.test(remainder);
+    const conditions=remainder.trim().length>=24 && /^(?:[①-⑳](?:は|について|：)|なお[、，]|ただし[、，]|いずれも|単位は|計算途中|条件は)/.test(remainder);
     const asks=/選びなさい|求めなさい|答えなさい|計算しなさい|各欄|正しいもの|適切なら|不適切なら/.test(instruction);
     container.replaceChildren();
     if(!conditions||!asks){container.textContent=text;return;}
@@ -386,6 +386,8 @@
         const group=document.createElement('div');group.className='pr-sub-answer';
         if(part.kind==='choice'){
           const fieldset=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=part.label;fieldset.append(legend);
+          const binary=part.choices.length===2 && part.choices.includes('○') && part.choices.includes('×');
+          if(binary)fieldset.classList.add('pr-binary-choice');
           part.choices.forEach((value,j)=>{
             const button=document.createElement('button');button.type='button';button.className='wide';button.textContent=value;
             const active=Array.isArray(attempt.answers[attempt.pos])&&attempt.answers[attempt.pos][i]===j;

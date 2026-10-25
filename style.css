@@ -453,3 +453,30 @@
   .material-table-three-compact tbody :is(th,td){word-break:keep-all;overflow-wrap:anywhere}
   .material-table-three-compact thead :is(th,td){word-break:keep-all;overflow-wrap:anywhere}
 }
+
+
+/* Keep four yes/no judgments compact without reducing the touch target. */
+@media(max-width:600px){
+  #practicalExam .pr-binary-choice{
+    min-width:0;margin:0 0 9px;padding:7px 9px 9px;
+    border:1px solid #cfdae0;border-radius:9px;background:#fff
+  }
+  #practicalExam .pr-binary-choice legend{
+    max-width:100%;padding:0 3px;margin:0;
+    font-size:14px;line-height:1.6;font-weight:600;
+    white-space:normal;overflow-wrap:break-word
+  }
+  #practicalExam .pr-binary-choice > button.wide{
+    display:inline-flex;align-items:center;justify-content:center;
+    vertical-align:top;width:calc(50% - 4px);margin:5px 0 0;
+    padding:9px 5px;min-height:44px;min-width:0;
+    text-align:center;font-size:15px;line-height:1.35
+  }
+  #practicalExam .pr-binary-choice > button.wide + button.wide{
+    margin-left:8px
+  }
+  #practicalExam .pr-binary-choice > button.active{
+    border-color:#147e78;background:#e7f6f4
+  }
+  #practicalExam #prMultiNumeric>.muted.small{margin:8px 0;line-height:1.55}
+}
