@@ -54,7 +54,10 @@ selection('fp3-079','× 誤り');
 assert.equal(ordinaryNewPremium(60000)+ordinaryNewPremium(80000)+ordinaryNewPremium(40000),105000);
 selection('pr-jafp2-014','10.5万円');
 // 2026 deduction legislation generally applies from December 1 to FY2026 income tax.
-selection('fp3-106','62万円');
+selection('fp3-106','AとB');
+assert.match(get('fp3-106').explanation,/62万円以下/);
+selection('fp3-107','Bのみ');
+assert.match(get('fp3-107').explanation,/合計所得金額89万円以下.*所得が10万円以下/);
 selection('fp3-108','67万円');
 selection('fp3-160','126');
 assert.equal(200-74,126);
@@ -93,4 +96,4 @@ assert.match(current.question,/2026年分/);
 assert.deepEqual(Array.from(current.subAnswers,p=>p.choices[p.answer]),['×','○','×']);
 assert.match(current.explanation,/62万円/);
 assert.match(current.explanation,/58万円/);
-console.log('PASS: 16 selected academic/practical 2025→2026 tax-year and 2026 insurance/relative guards; NTA primary source cross-check. Not comprehensive legal supervision.');
+console.log('PASS: 17 selected academic/practical 2025→2026 tax-year and 2026 insurance/relative guards; NTA primary source cross-check. Not comprehensive legal supervision.');
