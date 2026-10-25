@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,252,'252 academic questions retain structured source materials');
+assert.equal(tables,250,'250 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=169,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=167,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -116,6 +116,36 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch19: verify both insurance limitation periods and independently calculate
+// the retirement-income deduction rather than only matching a memorized unit.
+for(const [id,key] of Object.entries({'fp3-138':0,'fp3-158':2})){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','batch19 item '+id);
+ assert.equal(q.answer,key,'unchanged scoring index '+id);
+ assert.equal(q.choices.length,3,'three options '+id);
+ assert.equal(new Set(q.choices).size,3,'unique options '+id);
+ assert.equal(q.choiceExplanations.length,3,'per-choice explanation '+id);
+ assert.ok(q.choiceExplanations.every(t=>t.length>=27),'reason for each option '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'self-contained exam stem '+id);
+ assert.ok(q.question.length<150,'moderate stem length '+id);
+ assert.equal(view.lookup(q),null,'old answer-bearing source table removed '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','legal reference date '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','scoped source check date '+id);
+}
+const claimLimit=questions.find(q=>q.id==='fp3-138');
+assert.match(claimLimit.question,/保険給付請求権.*保険料請求権/,'two different claims compared');
+assert.equal(claimLimit.choices[claimLimit.answer],'保険給付：3年間／保険料：1年間','Insurance Act Article 95(1),(2) statutory periods');
+assert.match(claimLimit.explanation,/95条1項.*3年間.*2項.*1年間/s,'both statutory paragraphs explained');
+assert.equal(claimLimit.sourceUrl,'https://laws.e-gov.go.jp/law/420AC0000000056','official legal text');
+const retireCalc=questions.find(q=>q.id==='fp3-158');
+const serviceYears=Number(retireCalc.question.match(/勤続([0-9]+)年/)[1]);
+const standardDeduction=serviceYears<=20?Math.max(80,40*serviceYears):800+70*(serviceYears-20);
+assert.equal(standardDeduction,1010,'independently check 23-year case');
+assert.equal(retireCalc.choices[retireCalc.answer],standardDeduction.toLocaleString('en-US')+'万円','retirement deduction calculated from question');
+assert.equal(retireCalc.choices[0],'800万円','20-year-only distractor');
+assert.equal(retireCalc.choices[1],(40*serviceYears).toLocaleString('en-US')+'万円','wrong 40-man-yen-only distractor');
+assert.equal(retireCalc.taxYear,2026,'specified tax year');
+assert.equal(retireCalc.sourceUrl,'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm','NTA formula');
 // Prevent two numeric-only duplicates: recover invested principal vs future savings
 // and limit ordinary adoptees for estate-tax deduction when biological children exist.
 const qRecovery=questions.find(q=>q.id==='fp3-092');
