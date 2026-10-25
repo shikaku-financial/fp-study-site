@@ -67,7 +67,7 @@ assert.ok(!flagsFor({...example,sourceCheckedDate:'2025-10-24'}).includes('根�
 assert.ok(flagsFor({...example,lawReferenceDate:'2026-02-31'}).includes('法令基準日の形式不備'));
 assert.ok(!flagsFor({...example,lawReferenceDate:'2026-04-01'}).some(x=>/確認日が不正|1年超|基準日より前/.test(x)),'valid recent references not treated as stale');
 assert.throws(()=>reasonsFor(mk(example.id,example),{today:'2026-02-31'}),/reference date must be valid/);
-const risks=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-24'});
+const risks=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
 // All real old-source cases have a scoped AI check. Inject a synthetic pending case to
 // keep the high-priority scoring rule tested without faking a new live warning.
 const historicalMutation=all.map(e=>e.id==='fp2-025'?{...e,q:{...e.q,verificationStatus:'selected_points_checked_historical_full_text_pending'}}:e);
@@ -127,7 +127,7 @@ assert.throws(()=>audit(all,{schemaVersion:1,records:[{...valid,checkedOn:'2026-
 assert.throws(()=>audit(all,{schemaVersion:1,records:[{...valid,checkedOn:'2999-01-01'}]}),/cannot be in the future/,'review dates may not falsely be set in the future');
 
 // A review preview helps the human see the existing answer, not mark it as reviewed.
-const packetSource=audit(all.map(e=>e.id==='fp2-025'?{...e,q:{...e.q,verificationStatus:'selected_points_checked_historical_full_text_pending'}}:e),{schemaVersion:1,records:[]},{today:'2026-10-24'});
+const packetSource=audit(all.map(e=>e.id==='fp2-025'?{...e,q:{...e.q,verificationStatus:'selected_points_checked_historical_full_text_pending'}}:e),{schemaVersion:1,records:[]},{today:'2026-10-25'});
 const packet=renderReviewPacket(packetSource,{limit:8});
 assert.match(packet,/設問・解説プレビュー/);
 assert.match(packet,/未監修/);
@@ -233,7 +233,7 @@ console.log('PASS: six property-law question pairs have current primary citation
    id+' replaces missing old source text with scoped primary guidance');
   assert.equal(structureIssues(record).length,0,id+' answer contract unchanged');
  }
- const afterFive=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-24'});
+ const afterFive=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
  assert.equal(afterFive.reviewedCount,0,'automated legal citations must not certify human review');
  assert.equal(afterFive.flagged.length,0,'no mechanical audit candidates remain');
  assert.ok(!afterFive.flagged.some(e=>e.id==='fp2-114'),'self-contained balance-sheet arithmetic is now scoped and sourced');
@@ -258,7 +258,7 @@ console.log('PASS: five FP legal cases use official guidance, original answer ke
   'fp3-055':'権利部（甲区）',
   'fp2-054':'200万円'
  };
- const currentQueue=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-24'});
+ const currentQueue=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
  assert.equal(currentQueue.flagged.length,0,'the mechanical review queue is clear, not human certified');
  assert.equal(currentQueue.reviewedCount,0,'a source check never changes the human review register');
  for(const [id,answer,url,explanation] of cases){
@@ -338,7 +338,7 @@ console.log('PASS: five previously pending historical references checked in boun
  assert.equal(inheritance,1600,'spouse plus 2 children each quarter');
  assert.equal(get('fp2-006').choices[get('fp2-006').answer],'1,600万円');
  assert.equal(get('fp3-006').answer,1,'child does not inherit spouse share');
- const report=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-24'});
+ const report=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
  assert.equal(report.flagged.length,0,'scoped checks and validated ledger posting symmetry have no outstanding mechanical warnings');
  assert.equal(report.reviewedCount,0,'machine checks never create human oversight records');
  for(const id of ids)assert.ok(!report.flagged.some(x=>x.id===id),id+' has adequate source and per-choice explanation metadata');
