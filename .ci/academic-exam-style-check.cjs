@@ -102,7 +102,7 @@ const tax=questions.find(q=>q.id==='fp3-004');
 assert.ok(view.displayNotes(view.lookup(tax).notes).join('').includes('復興特別所得税'),
  'tax exclusions are part of the exam premises, not editorial notes');
 const instructions=questions.find(q=>q.id==='fp3-019');
-assert.ok(!view.examStem(instructions,view.lookup(instructions).stem).includes('正しければ〇'),
+assert.ok(!view.examStem(instructions,instructions.question).includes('正しければ〇'),
  'do not repeat instructions inside individual true/false items');
 assert.equal(bond.answer,1,'original scoring is unchanged');
 console.log('PASS academic exam style: '+tables+' structured items, '+cleaned+' concise displays; critical premises preserved');
