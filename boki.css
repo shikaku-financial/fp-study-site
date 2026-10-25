@@ -24,6 +24,7 @@
    width:100%;max-width:100%;min-width:0;font-size:14px
  }
  .boki-scroll th,.boki-scroll td{min-width:0;padding:8px 7px;overflow-wrap:anywhere}
+ .boki-scroll td:has(input),.boki-scroll td:has(select){min-width:0}
  .boki-scroll input,.boki-scroll select,
  .boki-scroll select[data-field]{
    display:block;width:100%;min-width:0;max-width:100%;
