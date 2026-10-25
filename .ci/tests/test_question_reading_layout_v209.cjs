@@ -26,8 +26,8 @@ assert.match(boki,/\.boki-prompt\{white-space:pre-line;line-height:2;font-size:1
 assert.match(boki,/@media\(max-width:600px\)\{\.boki-prompt,\.boki-notes\{font-size:15px\}/,'Boki phone size matches hub');
 assert.match(app,/readingLines=text=>String\(text\)\.replace\(/,'Academic stem has punctuation-based line breaks');
 assert.match(practical,/prQuestion'\)\.textContent=String\(q\.question\)\.replace\(/,'Practical stem has punctuation-based line breaks');
-assert.match(bokiJs,/boki-prompt.*\.replace\(/,'Boki prompt has escaped punctuation-based line breaks');
-assert.match(bokiJs,/esc\(item\.prompt\)/,'Boki prompt is HTML-escaped before formatting');
+assert.match(bokiJs,/boki-prompt.*reading\(item\.prompt\)/,'Boki prompt has escaped punctuation-based line breaks');
+assert.match(bokiJs,/const reading=v=>esc\(v\)\.replace\(/,'Boki reading helper escapes HTML before breaking sentences');
 assert.match(css,/\.fp-explanation\{white-space:pre-line;line-height:2;overflow-wrap:anywhere;font-size:16px\}/,'FP explanation desktop rhythm');
 assert.match(css,/@media\(max-width:600px\)\{\.fp-explanation[^}]*font-size:15px/,'FP explanation mobile rhythm');
 assert.match(boki,/\.boki-explanation\{font-size:16px;line-height:2;white-space:pre-line/,'Boki explanation desktop rhythm');
