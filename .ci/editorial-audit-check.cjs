@@ -71,7 +71,7 @@ const risks=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
 // All real old-source cases have a scoped AI check. Inject a synthetic pending case to
 // keep the high-priority scoring rule tested without faking a new live warning.
 const historicalMutation=all.map(e=>e.id==='fp2-025'?{...e,q:{...e.q,verificationStatus:'selected_points_checked_historical_full_text_pending'}}:e);
-const syntheticRisks=audit(historicalMutation,{schemaVersion:1,records:[]},{today:'2026-10-24'});
+const syntheticRisks=audit(historicalMutation,{schemaVersion:1,records:[]},{today:'2026-10-25'});
 const datedRisk=syntheticRisks.flagged.find(e=>e.id==='fp2-025'&&e.reasons.includes('参照した旧資料の本文確認待ち'));
 assert.ok(datedRisk&&datedRisk.priority>=7,'an unresolved historical source still has high priority');
 assert.equal(syntheticRisks.flagged.length,risks.flagged.length+1,'synthetic warning cannot disappear from triage');
