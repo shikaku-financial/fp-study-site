@@ -1,5 +1,5 @@
 'use strict';
-// Recompute 11 numerical answers from problem text; concept-only FP3 yield question is verified separately.
+// Recompute 11 numerical answers from problem text, including FP3 real rental yield after transaction costs.
 // AI-assisted mathematical quality checks are not human editorial certification.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../..'));
@@ -23,12 +23,21 @@ const pct=s=>{
 const oneDecimal=n=>Math.round((n+Number.EPSILON)*10)/10;
 function calculate(q){
  const id=q.id,txt=q.question;
- if(['fp2-052','fp2-102','fp2-103','fp2-165','fp3-113'].includes(id)){
+ if(id==='fp3-113'){
+  // Current 3級 real-yield problem is concise prose rather than a source table.
+  // Recompute (gross rent - vacancy loss - operating costs) / (price + acquisition fees).
+  const m=txt.match(/年間満室賃料は([0-9,]+)万円、年間空室損失は([0-9,]+)万円、年間運営費用は([0-9,]+)万円、購入価格は([0-9,]+)万円、取得時諸費用は([0-9,]+)万円/);
+  assert.ok(m,'FP3 real-yield calculation requires all five numeric premises');
+  const [gross,vac,operating,price,fees]=m.slice(1).map(x=>Number(x.replace(/,/g,'')));
+  assert.ok(gross>vac && vac>=0 && operating>=0 && price>0 && fees>=0);
+  const expected=oneDecimal((gross-vac-operating)/(price+fees)*100);
+  return {expected,actual:pct(q.choices[q.answer])};
+ }
+ if(['fp2-052','fp2-102','fp2-103','fp2-165'].includes(id)){
   const rent=num(q,'年間満室賃料'),vac=num(q,'年間空室損失'),cost=num(q,'年間運営費用');
   const price=num(q,'購入価格'),fees=num(q,'取得時諸費用');
   assert.ok(rent>0&&price>0&&vac>=0&&vac<=rent&&cost>=0&&fees>=0);
-  const yieldRatio=id==='fp2-103'?rent/price:
-     id==='fp3-113'?(rent-vac)/price:(rent-vac-cost)/(price+fees);
+  const yieldRatio=id==='fp2-103'?rent/price:(rent-vac-cost)/(price+fees);
   const expected=oneDecimal(yieldRatio*100);
   return {expected,actual:pct(q.choices[q.answer])};
  }
@@ -63,7 +72,7 @@ function calculate(q){
 for(const id of [...rentalIds,...portfolioIds]){
  const q=byId.get(id);assert.ok(q,id+' missing');
  assert.equal(q.lawReferenceDate,'2026-04-01');
- assert.equal(q.sourceCheckedDate,'2026-10-24');
+ assert.equal(q.sourceCheckedDate,id==='fp3-113'?'2026-10-25':'2026-10-24');
  assert.match(q.sourceUrl,/^https:\/\//);
  assert.equal(q.verificationStatus,'ai_scoped_arithmetic_and_public_concept_checked_human_review_pending');
  assert.match(q.reviewNote,/人手監修は未了/);

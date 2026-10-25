@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,264,'264 academic questions retain structured source materials');
+assert.equal(tables,261,'261 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=181,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=178,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -62,6 +62,26 @@ for(const id of ['fp3-078','fp3-079']){
 assert.match(questions.find(q=>q.id==='fp3-078').explanation,/全体.*12万円/,'combined annual limit unchanged');
 assert.match(questions.find(q=>q.id==='fp3-079').explanation,/上限5万円/,'old-only ceiling');
 assert.match(questions.find(q=>q.id==='fp3-079').explanation,/適用限度額は4万円/,'combined ceiling');
+// Related taxation exercises now assess different stages of liability, while property
+// yield uses the conventional net-operating-income/total-acquisition-cost calculation.
+const mathBatch14={'fp3-022':[1,'240万円'],'fp3-050':[0,'4万円'],'fp3-113':[2,'4％']};
+for(const [id,[answer,correctChoice]] of Object.entries(mathBatch14)){
+ const q=questions.find(q=>q.id===id);
+ assert.ok(q && q.format==='three_choice' && q.level==='3','quality calculation '+id);
+ assert.equal(q.answer,answer,'answer key preserved '+id);
+ assert.equal(q.choices[answer],correctChoice,'correct independently calculated value '+id);
+ assert.equal(q.choices.length,3,'FP3 multiple-choice 3 options '+id);
+ assert.equal(q.choiceExplanations.length,3,'distractor explanation coverage '+id);
+ assert.equal(view.lookup(q),null,'old overlong source table absent '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'self-contained stem '+id);
+ assert.ok(q.question.length<145,'concise exam prompt '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','law baseline '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','current source check date '+id);
+ assert.ok(q.choiceExplanations.every(x=>x.length>=28),'meaningful distractors '+id);
+}
+assert.match(questions.find(q=>q.id==='fp3-022').explanation,/所得控除120万円.*税額控除10万円/s,'income versus tax credit');
+assert.match(questions.find(q=>q.id==='fp3-050').explanation,/17万円.*10万円.*3万円.*4万円/s,'tax-credit and withholding ordering');
+assert.match(questions.find(q=>q.id==='fp3-113').explanation,/168万円.*4,200万円.*4％/s,'net annual income over total acquisition expense');
 // New exam-style three-choice items must require rule application, not data copied from a table.
 const revisedThreeChoices={'fp3-150':2,'fp3-170':1,'fp3-180':2};
 for(const [id,key] of Object.entries(revisedThreeChoices)){
