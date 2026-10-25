@@ -27,6 +27,52 @@ async function main(){
       assert.equal(await page.locator('#startFull').isEnabled(),true,'FP3 60-question exam should be available');
       assert.match(await page.locator('#count').innerText(),/180問/);
     });
+    await step('academic tables and family diagrams render before the practical bundle',async()=>{
+      const visibleAssets=await page.evaluate(()=>({
+        parser:typeof window.__fpAcademicMaterialView?.lookup,
+        practicalLoaded:!!document.querySelector('script[src*="practical-materials.js"]'),
+        authored:QUESTIONS.filter(q=>window.__fpAcademicMaterialView.lookup(q)).length
+      }));
+      assert.deepEqual(visibleAssets,{parser:'function',practicalLoaded:false,authored:347},
+        'all authored academic materials must work without loading the large practical library');
+      for(const width of [320,390]){
+        await page.setViewportSize({width,height:780});
+        const info=await page.evaluate(()=>{
+          const article=document.createElement('article');
+          article.className='card';article.id='academic-mobile-fixture';
+          const content=document.createElement('div');content.className='question-text';
+          article.append(content);document.querySelector('main').append(article);
+          const q=QUESTIONS.find(item=>item.id==='fp3-144');
+          window.__fpAcademicMaterialView.render(content,q);
+          const table=article.querySelector('table');
+          const wrap=table.closest('.material-table-wrap');
+          const cells=[...table.tBodies[0].rows].map(row=>[...row.cells].map(c=>c.textContent.trim()));
+          const res={
+            headings:[...table.tHead.rows[0].cells].map(c=>c.textContent.trim()),
+            cells,title:table.caption.textContent.trim(),
+            tableWidth:table.getBoundingClientRect().width,available:wrap.clientWidth,
+            horizontalScroll:wrap.scrollWidth,viewport:innerWidth,
+            bodyWidth:document.documentElement.scrollWidth
+          };
+          article.remove();return res;
+        });
+        assert.deepEqual(info.headings,['項目','条件'],'bond table headings');
+        assert.equal(info.cells.length,5,'five original bond rows');
+        assert.equal(info.cells[0][1],'100円','redemption unchanged');
+        assert.equal(info.cells[1][1],'2円（固定、各年末払い）','coupon unchanged');
+        assert.ok(info.tableWidth<=info.available+2 && info.horizontalScroll<=info.available+2 &&
+          info.bodyWidth<=width+2,'bond table fits screen '+width+': '+JSON.stringify(info));
+      }
+      const family=await page.evaluate(()=>{
+        const box=document.createElement('div'),q=QUESTIONS.find(item=>item.id==='fp3-006');
+        window.__fpAcademicMaterialView.render(box,q);
+        return {image:box.querySelector('.material-diagram-image')?.getAttribute('alt'),
+          notes:box.querySelector('.academic-material-notes')?.textContent};
+      });
+      assert.match(family.image,/配偶者はB/,'family relationship visual accessible');
+      assert.match(family.notes,/相続放棄/,'family notes present');
+      await page.setViewportSize({width:390,height:844});
+    });
     await step('practical bundle retries after an interrupted intermediate script',async()=>{
       const retryPage=await ctx.newPage();
       try {
@@ -450,6 +496,20 @@ async function main(){
           const feedback=await page.locator('#feedback').innerText();
           assert.ok(feedback.replace(/\s/g,'').includes(q.explanation.replace(/\s/g,'')),'missing explanation '+q.id);
           assert.ok(feedback.includes(q.choices[q.answer]),'missing correct answer '+q.id);
+          if(q.id==='fp3-144'){
+            const formula=await page.locator('#feedback .fp-math-formula').evaluate(node=>({
+              lines:[...node.querySelectorAll('.fp-math-line')].map(line=>({
+                text:line.textContent,left:line.getBoundingClientRect().left,
+                right:line.getBoundingClientRect().right,width:line.scrollWidth,
+                client:line.clientWidth
+              })),viewport:innerWidth
+            }));
+            assert.equal(formula.lines.length,2,'bond price formula must have two intentional lines');
+            assert.ok(formula.lines[0].text.includes('^t') && formula.lines[1].text.includes('^n'),
+              'both bond formula exponents must stay attached');
+            assert.ok(formula.lines.every(line=>line.left>=0&&line.right<=formula.viewport+2&&line.width<=line.client+2),
+              'bond formula must not clip an exponent on phone: '+JSON.stringify(formula));
+          }
           assert.ok(feedback.includes(selected===q.answer?'正解です！':'不正解です'),'incorrect feedback '+q.id);
           await page.locator('#next').click();
         }
