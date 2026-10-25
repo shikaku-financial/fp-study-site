@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,254,'254 academic questions retain structured source materials');
+assert.equal(tables,252,'252 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=171,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=169,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -91,6 +91,31 @@ assert.match(retirement.explanation,/税務署への提出範囲/,'distinguish e
 const dividend=questions.find(q=>q.id==='fp3-049');
 assert.match(dividend.explanation,/総合課税.*申告分離課税/s,'dividend credit depends on tax choice');
 assert.equal(dividend.sourceUrl,'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1250.htm','official dividend-credit source');
+// FP3 contextual interpretation: PBR vs PER and physical/property insurance distinctions.
+for(const [id,answer] of Object.entries({'fp3-101':2,'fp3-140':0})){
+ const q=questions.find(item=>item.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','batch18 FP3 item '+id);
+ assert.equal(q.answer,answer,'batch18 scoring index '+id);
+ assert.equal(q.choices.length,3,'three responses '+id);
+ assert.equal(new Set(q.choices).size,3,'unique responses '+id);
+ assert.equal(q.choiceExplanations.length,3,'per-response explanation '+id);
+ assert.equal(view.lookup(q),null,'remove irrelevant answer-bearing data table '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'self-contained stem '+id);
+ assert.ok(q.question.length<145,'moderate exam stem length '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','law baseline '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','verified source timestamp '+id);
+ assert.ok(q.choiceExplanations.every(x=>x.length>=26),'reasons for right and wrong options '+id);
+}
+const indicators=questions.find(q=>q.id==='fp3-101');
+const aPrice=Number(indicators.question.match(/株価は1株([0-9,]+)円/)[1].replace(/,/g,''));
+const aBps=Number(indicators.question.match(/BPS）は([0-9,]+)円/)[1].replace(/,/g,''));
+const aEps=Number(indicators.question.match(/EPS）は([0-9,]+)円/)[1].replace(/,/g,''));
+const indicatorLabel=`PBR：${aPrice/aBps}倍、PER：${aPrice/aEps}倍`;
+assert.equal(indicators.choices[indicators.answer],indicatorLabel,'PBR and PER independently calculated');
+const motor=questions.find(q=>q.id==='fp3-140');
+assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
+assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
+assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
 // Prevent two numeric-only duplicates: recover invested principal vs future savings
 // and limit ordinary adoptees for estate-tax deduction when biological children exist.
 const qRecovery=questions.find(q=>q.id==='fp3-092');
