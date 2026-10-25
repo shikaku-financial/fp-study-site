@@ -194,7 +194,7 @@ assert.throws(()=>renderReviewPacket(r,{limit:0}),/limit/);
   'family balance-sheet arithmetic must not remain mislabeled as unresolved tax-law review');
  assert.ok(reasonsFor({...mortgage,q:{...mortgage.q,verificationStatus:'arithmetic_reviewed_law_not_audited'}},{today:'2026-10-24'}).includes('法令適用の人手確認が未了（算術のみ点検）'),
   'synthetic legal non-review still receives a triage flag');
- const after=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
+ const after=audit(all,{schemaVersion:1,records:[]},{today:todayInTokyo()});
  assert.equal(after.reviewedCount,0,'no human review records added by source investigation');
  assert.equal(after.flagged.length,0,'scoped reviewed FP items and verified accounting symmetry leave zero automated candidates');
 }
@@ -237,7 +237,7 @@ console.log('PASS: six property-law question pairs have current primary citation
    id+' replaces missing old source text with scoped primary guidance');
   assert.equal(structureIssues(record).length,0,id+' answer contract unchanged');
  }
- const afterFive=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
+ const afterFive=audit(all,{schemaVersion:1,records:[]},{today:todayInTokyo()});
  assert.equal(afterFive.reviewedCount,0,'automated legal citations must not certify human review');
  assert.equal(afterFive.flagged.length,0,'no mechanical audit candidates remain: '+JSON.stringify(afterFive.flagged.map(e=>({id:e.id,reasons:e.reasons}))));
  assert.ok(!afterFive.flagged.some(e=>e.id==='fp2-114'),'self-contained balance-sheet arithmetic is now scoped and sourced');
@@ -262,7 +262,7 @@ console.log('PASS: five FP legal cases use official guidance, original answer ke
   'fp3-055':'権利部（甲区）',
   'fp2-054':'200万円'
  };
- const currentQueue=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
+ const currentQueue=audit(all,{schemaVersion:1,records:[]},{today:todayInTokyo()});
  assert.equal(currentQueue.flagged.length,0,'the mechanical review queue is clear, not human certified');
  assert.equal(currentQueue.reviewedCount,0,'a source check never changes the human review register');
  for(const [id,answer,url,explanation] of cases){
@@ -342,7 +342,7 @@ console.log('PASS: five previously pending historical references checked in boun
  assert.equal(inheritance,1600,'spouse plus 2 children each quarter');
  assert.equal(get('fp2-006').choices[get('fp2-006').answer],'1,600万円');
  assert.equal(get('fp3-006').answer,1,'child does not inherit spouse share');
- const report=audit(all,{schemaVersion:1,records:[]},{today:'2026-10-25'});
+ const report=audit(all,{schemaVersion:1,records:[]},{today:todayInTokyo()});
  assert.equal(report.flagged.length,0,'scoped checks and validated ledger posting symmetry have no outstanding mechanical warnings');
  assert.equal(report.reviewedCount,0,'machine checks never create human oversight records');
  for(const id of ids)assert.ok(!report.flagged.some(x=>x.id===id),id+' has adequate source and per-choice explanation metadata');
