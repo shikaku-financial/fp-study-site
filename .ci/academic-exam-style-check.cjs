@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,246,'246 academic questions retain structured source materials');
+assert.equal(tables,245,'245 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=163,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=162,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -116,6 +116,47 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch22: paying down principal reduces assets and liabilities equally;
+// unequal portfolio weights require a weighted, not arithmetic, mean.
+for(const [id,index] of Object.entries({'fp3-091':0,'fp3-148':1})){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','batch22 item '+id);
+ assert.equal(q.answer,index,'unchanged answer position '+id);
+ assert.equal(q.choices.length,3,'three options '+id);
+ assert.equal(new Set(q.choices).size,3,'unique choices '+id);
+ assert.equal(q.choiceExplanations.length,3,'per-choice explanations '+id);
+ assert.ok(q.choiceExplanations.every(t=>t.length>=30),'explain each distractor '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','fixed baseline '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-26','scoped verification date '+id);
+}
+const homeBalance=questions.find(q=>q.id==='fp3-091');
+assert.equal(view.lookup(homeBalance),null,'do not resurrect old formula-bearing source table');
+assert.equal(homeBalance.question.split(String.fromCharCode(10)).length,1,'standalone debt-payment case');
+assert.ok(homeBalance.question.length<=150,'exam-like concise question');
+const b=homeBalance.question.match(/資産は([0-9,]+)万円、負債は住宅ローン残高([0-9,]+)万円.*預貯金([0-9,]+)万円.*ローン元本([0-9,]+)万円/);
+assert.ok(b,'source gives assets, liabilities and both matched repayment amounts');
+const [assets,debt,cashOut,principalPaid]=b.slice(1).map(x=>Number(x.replace(/,/g,'')));
+assert.equal(cashOut,principalPaid,'principal-only payment reduces assets and debt equally');
+const netBefore=assets-debt,netAfter=assets-cashOut-(debt-principalPaid);
+assert.equal(netBefore,800,'before repayment balance sheet');
+assert.equal(netAfter,netBefore,'net assets unchanged by principal-only repayment');
+assert.equal(homeBalance.choices[homeBalance.answer],netAfter.toLocaleString('en-US')+'万円（変化なし）','calculated answer');
+assert.equal(homeBalance.choices[1],(netAfter-cashOut).toLocaleString('en-US')+'万円（200万円減少）','cash-only distractor');
+assert.equal(homeBalance.choices[2],(netAfter+principalPaid).toLocaleString('en-US')+'万円（200万円増加）','debt-only distractor');
+const weighted=questions.find(q=>q.id==='fp3-148');
+assert.ok(view.lookup(weighted),'preserve the useful portfolio data table');
+assert.ok(!weighted.question.includes('計算式 /'),'do not disclose calculation directly in source materials');
+const weightMatch=weighted.question.match(/投資比率 \/ A：([0-9]+)％、B：([0-9]+)％/);
+const rateMatch=weighted.question.match(/年間期待収益率 \/ A：([0-9]+)％、B：([0-9]+)％/);
+assert.ok(weightMatch&&rateMatch,'two-asset weights and annual rates');
+const [wa,wb]=weightMatch.slice(1).map(Number),[ra,rb]=rateMatch.slice(1).map(Number);
+assert.equal(wa+wb,100,'weights total 100 percent');
+assert.notEqual(wa,wb,'non-equal allocation forces actual weighting');
+const weightedValue=(wa*ra+wb*rb)/100;
+assert.equal(weightedValue,4,'independently calculate weighted expected return');
+assert.equal(weighted.choices[weighted.answer],weightedValue+'％','expected return follows inputs');
+assert.equal(weighted.choices[0],(ra+rb)/2+'％','unweighted-average distractor');
+assert.equal(weighted.choices[2],(ra+rb)+'％','naive sum distractor');
 // Batch21: distinguish lifetime gift from succession on death and
 // calculate both coupon income and redemption gain from independent inputs.
 for(const [id,key] of Object.entries({'fp3-060':2,'fp3-102':2})){
