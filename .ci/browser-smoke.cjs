@@ -548,7 +548,7 @@ async function main(){
       assert.equal(await page.locator('#prMultiNumeric fieldset').count(),4,'all four ○× answer fields must remain');
       assert.equal(await page.locator('#prMultiNumeric fieldset.pr-binary-choice').count(),4,
         'all four yes/no rows use the compact layout without losing fieldsets');
-      assert.equal(await page.locator('#prMultiNumeric .pr-binary-options button').count(),8,
+      assert.equal(await page.locator('#prMultiNumeric fieldset.pr-binary-choice > button').count(),8,
         'two answer buttons for each judgment');
       for(const width of [320,390]){
         await page.setViewportSize({width,height:780});
@@ -566,14 +566,12 @@ async function main(){
         assert.ok(styles.supportingSize>=14&&styles.supportingSize<styles.primarySize&&
           styles.page<=styles.viewport+2,'readable supporting block at '+width+': '+JSON.stringify(styles));
         const binary=await page.locator('#prMultiNumeric .pr-binary-choice').first().evaluate(fieldset=>{
-          const choices=[...fieldset.querySelectorAll('.pr-binary-options button')];
+          const choices=[...fieldset.querySelectorAll(':scope > button')];
           const cards=choices.map(b=>b.getBoundingClientRect().toJSON());
           const row=fieldset.getBoundingClientRect().toJSON();
-          const selector=fieldset.querySelector('.pr-binary-options');
-          return {columns:getComputedStyle(selector).gridTemplateColumns.split(' ').length,
-            cards,row,viewport:innerWidth,page:document.documentElement.scrollWidth};
+          return {cards,row,viewport:innerWidth,page:document.documentElement.scrollWidth};
         });
-        assert.ok(binary.columns===2&&binary.cards.length===2 &&
+        assert.ok(binary.cards.length===2 &&
           binary.cards.every(b=>b.height>=44&&b.width>=44&&b.left>=-2&&b.right<=width+2) &&
           Math.abs(binary.cards[0].top-binary.cards[1].top)<2 &&
           binary.row.right<=width+2 && binary.page<=width+2,
