@@ -15,3 +15,71 @@
 /* Numeric worked solutions use the same readable rhythm as the question stem. */
 .boki-explanation{font-size:16px;line-height:2;white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:600px){.boki-explanation{font-size:15px}}
+
+/* Boki phone layouts: keep every input and the rightmost amount in view.
+   Desktop retains its original exam-style tables. */
+@media(max-width:600px){
+ .boki-scroll{overflow-x:visible}
+ .boki-scroll table,.boki-result .boki-scroll table{
+   width:100%;max-width:100%;min-width:0;font-size:14px
+ }
+ .boki-scroll th,.boki-scroll td{min-width:0;padding:8px 7px;overflow-wrap:anywhere}
+ .boki-scroll input,.boki-scroll select,
+ .boki-scroll select[data-field]{
+   display:block;width:100%;min-width:0;max-width:100%;
+   min-height:44px;padding:8px 6px;font-size:16px
+ }
+ .boki-table-compact{table-layout:fixed}
+ .boki-table-compact thead th{white-space:normal}
+ .boki-table-compact tbody th:first-child{width:42%}
+ .boki-table-compact tbody td:has(input){min-width:0}
+ .boki-table-cards,.boki-journal-table{display:block;table-layout:auto}
+ .boki-table-cards caption,.boki-journal-table caption{
+   display:block;max-width:100%;padding:10px;text-align:left
+ }
+ .boki-table-cards thead,.boki-journal-table thead{
+   position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+   overflow:hidden;clip-path:inset(50%);white-space:nowrap
+ }
+ .boki-table-cards tbody,.boki-journal-table tbody{display:block}
+ .boki-table-cards tbody tr,.boki-journal-table tbody tr{
+   margin:0 8px 12px;border:1px solid #b9cbd3;border-radius:8px;
+   background:#fff;overflow:hidden
+ }
+ .boki-table-cards tbody tr{display:block}
+ .boki-table-cards tbody :is(th,td){
+   display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);
+   align-items:center;gap:8px;width:100%;min-width:0;
+   border:0;border-bottom:1px solid #dce6eb;
+   font-size:14px;line-height:1.6;white-space:normal
+ }
+ .boki-table-cards tbody tr > :last-child{border-bottom:0}
+ .boki-table-cards tbody :is(th,td)::before{
+   content:attr(data-col-label);font-weight:700;color:#486477
+ }
+ .boki-table-cards tbody th:first-child:not(:has(input,select)){
+   display:block;background:#edf7f5;font-weight:750
+ }
+ .boki-table-cards tbody th:first-child:not(:has(input,select))::before{display:none}
+ .boki-journal-table tbody{counter-reset:boki-journal-row}
+ .boki-journal-table tbody tr{
+   display:grid;grid-template-columns:minmax(0,55%) minmax(0,45%);
+   counter-increment:boki-journal-row
+ }
+ .boki-journal-table tbody tr::before{
+   content:"仕訳の" counter(boki-journal-row) "行目";
+   display:block;grid-column:1/-1;padding:7px 10px;
+   background:#edf7f5;font-weight:750;font-size:13px
+ }
+ .boki-journal-table tbody td{
+   display:flex;flex-direction:column;align-items:stretch;gap:5px;
+   width:100%;min-width:0;border:0;overflow:visible;
+   padding:8px 6px;white-space:normal
+ }
+ .boki-journal-table tbody td::before{
+   content:attr(data-col-label);font-size:12px;
+   font-weight:700;color:#486477
+ }
+ .boki-journal-table tbody td:nth-child(n+3){border-top:1px solid #dce6eb}
+ .boki-scroll:focus-visible{outline:3px solid #f0ad4e;outline-offset:2px}
+}
