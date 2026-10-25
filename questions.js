@@ -2531,28 +2531,28 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "three_choice",
-    "question": "資料から容積率を求めると、最も適切なものはどれか。\n〈算定対象延べ面積と敷地面積の比〉\n項目 / 条件\n敷地面積 / 250㎡（算定に用いる敷地面積として確定）\n建築面積 / 125㎡（算定上の値として確定）\n容積率算定対象の延べ面積 / 500㎡（算入・不算入の調整後の確定値）\n計算範囲 / 提示された確定面積から比率を計算する。既存建物の適法性や建築許可の可否は判定しない\n端数処理 / 必要な場合、百分率は小数第2位を四捨五入して小数第1位まで。整数で表せるものは整数表示\n面積単位は㎡、比率単位は％。図表の面積はこの設例の計算条件。法令基準日2026年4月1日。\n他の建築規制・具体的な不算入要件の適用判定は、この計算問題の範囲外。",
+    "question": "第一種住居地域にある土地の指定容積率は200％、前面道路の幅員は4mである。道路幅員に乗じる係数は0.4とし、特別な緩和が適用されない場合、この土地の容積率の上限として最も適切なものはどれか。",
     "choices": [
-      "50％",
       "200％",
-      "100％"
+      "160％",
+      "240％"
     ],
     "answer": 1,
-    "explanation": "容積率算定対象の延べ面積500㎡を敷地面積250㎡で割り、100を掛けると200％です。分母は建築面積や延べ面積ではなく敷地面積です。",
-    "topic": "算定対象延べ面積と敷地面積の比",
-    "revision": 4,
-    "contentReview": "v133_building_ratio_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "explanation": "前面道路幅員が12m未満の場合、第一種住居地域では道路幅員による容積率制限も考慮します。道路幅員4m×係数0.4×100＝160％です。指定容積率200％と道路幅員による160％のうち、厳しい方の160％が上限となります。設例では特定道路等の緩和は適用しません。",
+    "topic": "指定容積率と道路幅員制限のうち厳しい上限",
+    "revision": 5,
+    "contentReview": "20261025_fp3_mcq_building_law_applied_constraints_batch15",
+    "verificationStatus": "ai_scoped_public_law_rule_checked_human_review_pending",
     "choiceExplanations": [
-      "不適切。50％は、建ぺい率を求めている計算です。",
-      "正解。200％は、算定対象延べ面積を敷地で割る計算です。",
-      "不適切。100％は、延べ面積と敷地面積の差の比率を求めている計算です。"
+      "不適切。指定容積率200％だけではなく、幅員4mの前面道路による160％の制限も比較する必要があります。",
+      "正解。4m×0.4×100＝160％で、指定容積率200％より厳しい制限です。",
+      "不適切。240％は道路幅員6mに係数0.4を適用した場合の値で、本問の道路幅員4mではありません。"
     ],
     "lawReferenceDate": "2026-04-01",
-    "sourceUrl": "https://www.mlit.go.jp/plateaudocument/toc4/toc4_02/toc4_02_03/toc4_02_03_02/_urobuildingdetailattribute/",
-    "sourceLabel": "国土交通省：比率の基本定義と指定条件の検算",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "公式定義の代表照合2問と同根拠の指定条件内部検算16問を分離。条文全文・全改正・建築可能性の包括監修ではない。"
+    "sourceUrl": "https://www.city.shibuya.tokyo.jp/kankyo/kenchiku/kenchiku-seigen/youseki.html",
+    "sourceLabel": "渋谷区：容積率と前面道路幅員による制限",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "法令基準日は2026年4月1日。指定容積率と幅員制限の適用、および特定行政庁指定の角地緩和を公式公表資料で限定照合。指定された設例条件以外の緩和・追加規制は問わない。公式過去問の転載は行わず、人手の包括監修は未了。"
   },
   {
     "id": "fp3-055",
@@ -8978,32 +8978,32 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "three_choice",
-    "question": "資料から建ぺい率を求めると、最も適切なものはどれか。\n〈建築面積と敷地面積の比〉\n項目 / 条件\n敷地面積 / 240㎡（算定に用いる敷地面積として確定）\n建築面積 / 96㎡（算定上の値として確定）\n容積率算定対象の延べ面積 / 600㎡（算入・不算入の調整後の確定値）\n計算範囲 / 提示された確定面積から比率を計算する。既存建物の適法性や建築許可の可否は判定しない\n端数処理 / 必要な場合、百分率は小数第2位を四捨五入して小数第1位まで。整数で表せるものは整数表示\n面積単位は㎡、比率単位は％。図表の面積はこの設例の計算条件。法令基準日2026年4月1日。\n他の建築規制・具体的な不算入要件の適用判定は、この計算問題の範囲外。",
+    "question": "敷地面積240㎡、指定建ぺい率60％の土地が、特定行政庁の指定する角地の緩和条件を満たしている。ほかの緩和・制限を考慮しない場合、この敷地に建築できる建築面積の上限として最も適切なものはどれか。",
     "choices": [
-      "60％",
-      "250％",
-      "40％"
+      "144㎡",
+      "240㎡",
+      "168㎡"
     ],
     "answer": 2,
-    "explanation": "建築面積96㎡を敷地面積240㎡で割り、100を掛けると40％です。分母は建築面積や延べ面積ではなく敷地面積です。",
-    "topic": "建築面積と敷地面積の比",
+    "explanation": "特定行政庁が指定する角地等では、建ぺい率に10パーセントポイントを加算できるため、本問の上限は60％＋10％＝70％です。敷地面積240㎡×70％＝168㎡が建築面積の上限となります。角地であれば無条件に緩和されるわけではなく、本問は指定条件を満たすという前提です。",
+    "topic": "角地緩和を適用した建ぺい率・建築面積の上限",
     "createdVersion": 9,
-    "revision": 4,
+    "revision": 5,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_public_law_rule_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-166",
-    "contentReview": "v133_building_ratio_scoped_migration",
+    "contentReview": "20261025_fp3_mcq_building_law_applied_constraints_batch15",
     "choiceExplanations": [
-      "不適切。60％は、建築面積以外の敷地の比率を求めている計算です。",
-      "不適切。250％は、延べ面積を使って容積率を求めている計算です。",
-      "正解。40％は、建築面積を敷地で割る計算です。"
+      "不適切。240㎡×60％＝144㎡は、角地緩和の10パーセントポイントを考慮していません。",
+      "不適切。敷地の全面積240㎡を建築面積にできるとは限らず、本問の建ぺい率の上限は70％です。",
+      "正解。角地緩和後の建ぺい率70％×敷地240㎡＝168㎡です。"
     ],
-    "sourceUrl": "https://www.mlit.go.jp/plateaudocument/toc4/toc4_02/toc4_02_03/toc4_02_03_02/_urobuildingdetailattribute/",
-    "sourceLabel": "国土交通省：比率の基本定義と指定条件の検算",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "公式定義の代表照合2問と同根拠の指定条件内部検算16問を分離。条文全文・全改正・建築可能性の包括監修ではない。"
+    "sourceUrl": "https://www.city.minato.tokyo.jp/kenchikushinsa/kuse/kocho/faq/kenchiku/032.html",
+    "sourceLabel": "港区：特定行政庁が指定する角地の建ぺい率緩和",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "法令基準日は2026年4月1日。指定容積率と幅員制限の適用、および特定行政庁指定の角地緩和を公式公表資料で限定照合。指定された設例条件以外の緩和・追加規制は問わない。公式過去問の転載は行わず、人手の包括監修は未了。"
   },
   {
     "level": "3",
