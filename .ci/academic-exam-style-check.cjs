@@ -116,6 +116,56 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch28: compute final value of five end-of-year contributions and a
+// one-year bond's discounted fixed coupon plus principal from the stem values.
+{
+  for(const id of ['fp2-032','fp2-045']){
+    const q=questions.find(x=>x.id===id);
+    assert.ok(q&&q.level==='2'&&q.format==='four_choice','batch28 FP2 item '+id);
+    assert.equal(q.answer,0,'preserved grading index '+id);
+    assert.equal(q.lawReferenceDate,'2026-04-01','unchanged law baseline '+id);
+    assert.equal(q.sourceCheckedDate,'2026-10-26','source and arithmetic audit date '+id);
+    assert.equal(q.choices.length,4,'four choices '+id);
+    assert.equal(q.choiceExplanations.length,4,'all options explained '+id);
+    assert.equal(new Set(q.choices).size,4,'distinct distractors '+id);
+    assert.ok(q.choiceExplanations.every(t=>t.length>=32),'explain each incorrect calculation '+id);
+    assert.ok(view.lookup(q),'retain source material needed for calculation '+id);
+  }
+  const annuity=questions.find(x=>x.id==='fp2-032');
+  assert.match(annuity.question,/5回目の積立直後の税引前元利合計額/,'final cumulative savings rather than coefficient name');
+  assert.doesNotMatch(annuity.question,/係数名の選択/,'remove obsolete question instructions');
+  const a=annuity.question.match(/毎年末に([0-9]+)万円ずつ([0-9]+)回.*年([0-9]+)％/s);
+  const factor=annuity.question.match(/年金終価係数 \/ ([0-9.]+)/);
+  assert.ok(a&&factor,'annual contribution, count, yield, and coefficient in the givens');
+  const [contribution,numberOfPayments,interestPct]=a.slice(1).map(Number);
+  const listedFactor=Number(factor[1]);
+  assert.equal(numberOfPayments,5,'five end-year payments');
+  const independentlyComputedFactor=((1+interestPct/100)**numberOfPayments-1)/(interestPct/100);
+  assert.ok(Math.abs(independentlyComputedFactor-listedFactor)<0.0001,'rounded annuity coefficient is mathematically plausible');
+  const futureValueYen=contribution*10000*listedFactor;
+  assert.equal(Math.round(futureValueYen),1561200,'correct amount independently computed');
+  assert.equal(annuity.choices[annuity.answer],'156万1,200円','future value keyed in original index');
+  assert.equal(annuity.choices[1],'141万4,050円','present annuity value should be wrong');
+  assert.equal(annuity.choices[2],'33万1,230円','one-time coefficient should be wrong');
+  assert.equal(annuity.choices[3],'6万3,660円','capital recovery coefficient should be wrong');
+
+  const bond=questions.find(x=>x.id==='fp2-045');
+  const cash=bond.question.match(/1年後に額面([0-9]+)円の償還と固定利子([0-9]+)円/);
+  const yields=bond.question.match(/要求利回りが年([0-9]+)％から年([0-9]+)％に上昇/);
+  assert.ok(cash&&yields,'bond principal, fixed coupon and both market yields provided');
+  const redemption=Number(cash[1]),coupon=Number(cash[2]),oldYield=Number(yields[1]),newYield=Number(yields[2]);
+  assert.equal(redemption+coupon,102,'coupon and principal summed once');
+  assert.equal((redemption+coupon)/(1+oldYield/100),100,'old price matches face value');
+  assert.ok(newYield>oldYield,'market yield rises');
+  const value=(redemption+coupon)/(1+newYield/100);
+  assert.equal(value.toFixed(2),'99.03','discount with new market yield');
+  assert.equal(bond.choices[bond.answer],'約'+value.toFixed(2)+'円','bond price keyed at unchanged position');
+  assert.equal(bond.choices[1],'100.00円','stale yield distractor');
+  assert.equal(bond.choices[2],'102.00円','undiscounted cash flow distractor');
+  assert.equal(bond.choices[3],'103.00円','coupon versus market yield distractor');
+  assert.match(bond.explanation,/102÷1.03＝約99.0291円/,'derivation explained');
+  assert.match(bond.sourceUrl,/^https:\/\/www\.j-flec\.go\.jp\//,'financial literacy official education source');
+}
 // Batch27: FP2 four-choice calculations must preserve grading indexes
 // and teach when a compound lump-sum future factor is applicable.
 {
