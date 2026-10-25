@@ -480,3 +480,56 @@
   }
   #practicalExam #prMultiNumeric>.muted.small{margin:8px 0;line-height:1.55}
 }
+
+
+/* Academic source cards are rendered directly from question text on the study
+   entry page; no practical bundle needs to be downloaded first. */
+#quiz .academic-stem,#exam .academic-stem,.review-question .academic-stem{
+  margin:0 0 11px;line-height:1.75;font-weight:700;white-space:pre-line
+}
+#quiz .academic-document,#exam .academic-document,.review-question .academic-document{
+  margin:9px 0 10px;line-height:1.6
+}
+.academic-document .academic-material-notes{
+  padding:5px 11px 8px;background:#f9fbfc
+}
+.academic-document .academic-material-note{
+  margin:5px 0;line-height:1.6;
+  font-size:14px;font-weight:400;color:#526777;
+  overflow-wrap:break-word;word-break:normal;white-space:normal
+}
+.academic-document .academic-mobile-table{
+  width:100%;max-width:100%;table-layout:fixed;
+  font-size:15px
+}
+.academic-document .academic-mobile-table th,
+.academic-document .academic-mobile-table td{
+  min-width:0;white-space:normal;word-break:normal;
+  overflow-wrap:break-word;line-height:1.55
+}
+.academic-document .academic-mobile-table thead th:first-child{width:43%}
+@media(max-width:600px){
+  #quiz .academic-stem,#exam .academic-stem,.review-question .academic-stem{
+    margin:0 0 7px;line-height:1.7
+  }
+  #quiz .academic-document,#exam .academic-document,.review-question .academic-document{margin:7px 0}
+  .academic-document .material-table-wrap{overflow-x:visible;padding:8px 6px}
+  .academic-document .academic-mobile-table{
+    min-width:0!important;width:100%;table-layout:fixed;font-size:14px
+  }
+  .academic-document .academic-mobile-table th,
+  .academic-document .academic-mobile-table td{
+    padding:7px 5px;min-width:0;
+    overflow-wrap:break-word;word-break:normal
+  }
+  .academic-document .academic-mobile-table:not(.academic-three-column) th:first-child{
+    width:43%;position:static;box-shadow:none
+  }
+  .academic-document .academic-three-column th:first-child{
+    width:36%;min-width:0;position:static;box-shadow:none
+  }
+  .academic-document .academic-three-column th:nth-child(2){width:28%}
+  .academic-document .academic-three-column th:nth-child(3){width:36%}
+  .academic-document .academic-material-notes{padding:4px 9px 7px}
+  .academic-document .academic-material-note{font-size:14px;line-height:1.55;margin:4px 0}
+}
