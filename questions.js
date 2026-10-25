@@ -5,15 +5,15 @@ const QUESTIONS = [
     "level": "3",
     "category": "ライフプランニングと資金計画",
     "format": "true_false",
-    "question": "毎年同額を積み立て、一定の利率で複利運用した場合の将来の元利合計額は、毎年の積立額に年金現価係数を乗じて求める。",
+    "question": "被相続人の相続人が配偶者と子2人で、遺産が預金8,000万円のみの場合、法定相続分どおりに分割すると、配偶者は4,000万円、子1人は2,000万円を取得する。なお、相続放棄や特別受益等はないものとする。",
     "choices": [
       "○（正しい）",
       "×（誤り）"
     ],
     "answer": 1,
-    "explanation": "毎年末に同額を積み立て、複利運用した5年後などの元利合計額を求めるときは、毎年の積立額に年金終価係数を掛けます。年金現価係数は、将来の定額受取をまかなうために現在必要な元本を求める係数です。両者の『終価（将来額）』と『現価（現在額）』を区別します。",
+    "explanation": "正しい。配偶者は遺産の2分の1で4,000万円、子2人全体は2分の1で4,000万円です。子1人の法定相続分は4分の1なので2,000万円です。実際の遺産分割は法定相続分と異なる割合で行う場合もあります。",
     "lawReferenceDate": "2026-04-01",
-    "revision": 3,
+    "revision": 6,
     "contentReview": "20261024_fll_early_academic_official_formula_and_answer_review",
     "verificationStatus": "ai_scoped_official_concept_and_calculation_checked_human_review_pending",
     "themeReferenceUrl": "https://www.jafp.or.jp/exam/mohan/files/g3_202605_qa.pdf",
