@@ -4514,7 +4514,7 @@ const QUESTIONS = [
     "answer": 0,
     "explanation": "遺産分割協議は、原則として共同相続人全員で行い、全員の合意が必要です。法定相続分の大小による多数決では成立しません。遺言等による別の取扱いがある場合は区別して判断します。",
     "topic": "遺産分割協議と全員の合意",
-    "sourceUrl": "https://www.gov-online.go.jp/article/202207/entry-8848.html",
+    "sourceUrl": "https://www.gov-online.go.jp/article/202403/entry-5848.html",
     "id": "fp3-088",
     "revision": 3,
     "createdVersion": 8,
