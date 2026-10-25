@@ -3,12 +3,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const {loadQuestions, audit, fingerprint, reasonsFor} = require('./editorial-audit.cjs');
+const {loadQuestions, audit, fingerprint, reasonsFor, todayInTokyo} = require('./editorial-audit.cjs');
 const {issueDetail, buildExport, renderCsv, csvCell, writeExport} = require('./editorial-audit-export.cjs');
 
 const entries = loadQuestions();
 const records = {schemaVersion:1, records:[]};
-const date = '2026-10-25';
+const date = todayInTokyo();
 const auditResult = audit(entries, records, {today:date});
 const exported = buildExport(auditResult, {today:date, commit:'a'.repeat(40)});
 assert.equal(exported.schemaVersion, 1);
