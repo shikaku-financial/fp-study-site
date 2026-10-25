@@ -53,21 +53,24 @@
  }
  function emptyJournal(item){const count=Math.max(item.debit.length,item.credit.length)+1;return {debit:Array.from({length:count},()=>['','']),credit:Array.from({length:count},()=>['',''])};}
  function tableHTML(t,item,answer,disabled){
-  return `<div class="boki-scroll" role="region" tabindex="0" aria-label="${esc(t.caption)}。横にスクロールできます"><table><caption>${esc(t.caption)}</caption><thead><tr>${t.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row=>`<tr>${row.map((cell,index)=>{
+  const compact=t.headers.length<=2,layout=compact?'boki-table-compact':'boki-table-cards';
+  const readingHint=compact?'スマートフォンでは画面幅内に表示します。':'スマートフォンでは各行を項目別に縦表示します。';
+  return `<div class="boki-scroll" role="region" tabindex="0" aria-label="${esc(t.caption)}。${readingHint}"><table class="${layout}"><caption>${esc(t.caption)}</caption><thead><tr>${t.headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(row=>`<tr>${row.map((cell,index)=>{
+   const col=` data-col-label="${esc(t.headers[index])}"`;
    if(typeof cell==='object'){
     const f=item.fields.find(f=>f.id===cell.id),correct=disabled?C.fieldCorrect(f,answer?.[f.id]):null;
-    if(f.type==='choice'){const tag=index===0?'th':'td',scope=index===0?' scope="row"':'';return `<${tag}${scope}><select data-field="${f.id}" aria-label="${esc(f.label)}" ${disabled?'disabled class="'+(correct?'answer-good':'answer-bad')+'"':''}><option value="">選択してください</option>${f.options.map(opt=>`<option value="${esc(opt)}" ${answer?.[f.id]===opt?'selected':''}>${esc(opt)}</option>`).join('')}</select></${tag}>`;}
-    return `<td><input type="text" inputmode="numeric" maxlength="30" autocomplete="off" data-field="${f.id}" aria-label="${esc(f.label)}" value="${esc(answer?.[f.id]??'')}" ${disabled?'disabled class="'+(correct?'answer-good':'answer-bad')+'"':''}></td>`;
+    if(f.type==='choice'){const tag=index===0?'th':'td',scope=index===0?' scope="row"':'';return `<${tag}${scope}${col}><select data-field="${f.id}" aria-label="${esc(f.label)}" ${disabled?'disabled class="'+(correct?'answer-good':'answer-bad')+'"':''}><option value="">選択してください</option>${f.options.map(opt=>`<option value="${esc(opt)}" ${answer?.[f.id]===opt?'selected':''}>${esc(opt)}</option>`).join('')}</select></${tag}>`;}
+    return `<td${col}><input type="text" inputmode="numeric" maxlength="30" autocomplete="off" data-field="${f.id}" aria-label="${esc(f.label)}" value="${esc(answer?.[f.id]??'')}" ${disabled?'disabled class="'+(correct?'answer-good':'answer-bad')+'"':''}></td>`;
    }
-   return `<${index===0?'th scope="row"':'td'}>${esc(cell)}</${index===0?'th':'td'}>`;
+   return `<${index===0?'th scope="row"':'td'}${col}>${esc(cell)}</${index===0?'th':'td'}>`;
   }).join('')}</tr>`).join('')}</tbody></table></div>`;
  }
  function itemHTML(item,answer,disabled){
-  let html=`<p class="muted small boki-scroll-hint">解答表は左右にスクロールできます。</p><p class="boki-prompt">${reading(item.prompt)}</p>${item.notes?'<ol class="boki-notes">'+item.notes.map(n=>`<li>${esc(n)}</li>`).join('')+'</ol>':''}`;
+  let html=`<p class="muted small boki-scroll-hint">表はスマートフォンで画面幅に合わせて表示します。多列表・仕訳は項目ごとに縦に表示します。</p><p class="boki-prompt">${reading(item.prompt)}</p>${item.notes?'<ol class="boki-notes">'+item.notes.map(n=>`<li>${esc(n)}</li>`).join('')+'</ol>':''}`;
   if(item.type==='journal'){
    const a=answer||emptyJournal(item);html+='<p class="muted small">使わない行は科目・金額とも空欄にしてください。行の順序は採点に影響しません。同じ側の科目は重複できません。金額の単位：円。</p>';
    const rowCount=Math.max(item.debit.length,item.credit.length)+1;
-   html+=`<div class="boki-scroll" role="region" tabindex="0" aria-label="仕訳解答欄。横にスクロールできます"><table><caption>仕訳の解答欄</caption><thead><tr><th scope="col">借方科目</th><th scope="col">金額（円）</th><th scope="col">貸方科目</th><th scope="col">金額（円）</th></tr></thead><tbody>${Array.from({length:rowCount},(_,row)=>`<tr>${['debit','credit'].map(side=>{const values=a[side]?.[row]||['',''],name=(side==='debit'?'借方':'貸方')+(row+1)+'行目';return `<td><select data-side="${side}" data-row="${row}" data-part="0" aria-label="${name}の科目" ${disabled?'disabled':''}><option value="">選択してください</option>${item.options.map(opt=>`<option value="${esc(opt)}" ${values[0]===opt?'selected':''}>${esc(opt)}</option>`).join('')}</select></td><td><input type="text" inputmode="numeric" maxlength="30" autocomplete="off" data-side="${side}" data-row="${row}" data-part="1" aria-label="${name}の金額" value="${esc(values[1])}" ${disabled?'disabled':''}></td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;
+   html+=`<div class="boki-scroll" role="region" tabindex="0" aria-label="仕訳解答欄。スマートフォンでは借方・貸方を段ごとに表示します。"><table class="boki-journal-table"><caption>仕訳の解答欄</caption><thead><tr><th scope="col">借方科目</th><th scope="col">金額（円）</th><th scope="col">貸方科目</th><th scope="col">金額（円）</th></tr></thead><tbody>${Array.from({length:rowCount},(_,row)=>`<tr>${['debit','credit'].map(side=>{const values=a[side]?.[row]||['',''],name=(side==='debit'?'借方':'貸方')+(row+1)+'行目';return `<td data-col-label="${side==='debit'?'借方科目':'貸方科目'}"><select data-side="${side}" data-row="${row}" data-part="0" aria-label="${name}の科目" ${disabled?'disabled':''}><option value="">選択してください</option>${item.options.map(opt=>`<option value="${esc(opt)}" ${values[0]===opt?'selected':''}>${esc(opt)}</option>`).join('')}</select></td><td data-col-label="${side==='debit'?'借方金額（円）':'貸方金額（円）'}"><input type="text" inputmode="numeric" maxlength="30" autocomplete="off" data-side="${side}" data-row="${row}" data-part="1" aria-label="${name}の金額" value="${esc(values[1])}" ${disabled?'disabled':''}></td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;
    const duplicate=duplicateMessage(a);
    html+=`<p id="boki-journal-duplicate-warning" class="boki-inline-warning ${duplicate?'':'hidden'}" role="status">${esc(duplicate)}</p>`;
   }else html+=item.tables.map(t=>tableHTML(t,item,answer,disabled)).join('');

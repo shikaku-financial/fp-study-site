@@ -29,6 +29,25 @@ async function run(engineName){
    assert.equal(await region.getAttribute('tabindex'),'0');
    const metrics=await region.evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth,viewport:innerWidth}));
    assert.ok(metrics.client<=metrics.viewport,'table must stay inside viewport');
+   const geometry=await region.evaluate(el=>{
+    const table=el.querySelector('table');
+    const clipped=[...el.querySelectorAll('input,select')].filter(control=>{
+      const b=control.getBoundingClientRect();
+      return b.width>0 && (b.left<-2 || b.right>innerWidth+2);
+    }).map(control=>({field:control.getAttribute('data-field')||control.getAttribute('data-side'),
+      label:control.getAttribute('aria-label')}));
+    const bodyRows=[...(table?.tBodies?.[0]?.rows||[])];
+    const last=bodyRows.at(-1)?.cells[bodyRows.at(-1).cells.length-1];
+    return {layout:table?.className,client:el.clientWidth,scroll:el.scrollWidth,
+      clipped,rightmost:last?.getBoundingClientRect().toJSON(),
+      lastLabel:last?.dataset.colLabel};
+   });
+   assert.ok(geometry.scroll<=geometry.client+2,engineName+' table must not hide values to the right @'+width+': '+JSON.stringify(geometry));
+   assert.deepEqual(geometry.clipped,[],engineName+' Boki answer controls clipped @'+width+': '+JSON.stringify(geometry));
+   if(geometry.layout.includes('boki-table-cards')){
+    assert.ok(geometry.lastLabel && geometry.rightmost?.width>0 &&
+       geometry.rightmost?.right<=width+2,'matrix last column hidden @'+width+': '+JSON.stringify(geometry));
+   }
   }
  }
  async function fillItem(item){
@@ -70,6 +89,12 @@ async function run(engineName){
 
    assert.equal((await saved()).active.form,form);
    const firstDeadline=(await saved()).active.deadline;
+   const journal=page.locator('.boki-journal-table');
+   assert.equal(await journal.count(),1,'first item must be a journal');
+   assert.equal(await journal.locator('thead th').count(),4,'keep debit/credit original table semantics');
+   const journalLabels=await journal.locator('tbody tr').first().locator('td').evaluateAll(cells=>cells.map(c=>c.dataset.colLabel));
+   assert.deepEqual(journalLabels,['借方科目','借方金額（円）','貸方科目','貸方金額（円）']);
+   await assertFits(320);await assertFits(390);
    assert.ok(await page.locator('.boki-scroll-hint').isVisible(),'mobile table scroll hint');
    const heading=await page.locator('#boki-heading').boundingBox(),toolbar=await page.locator('.boki-session-top').boundingBox();
    assert.ok(heading.y>=toolbar.y+toolbar.height,'question heading must not be hidden behind sticky toolbar');
@@ -81,6 +106,14 @@ async function run(engineName){
     assert.equal(await page.locator('.boki-solution').count(),0,'exam must not reveal answers early');
     await fillItem(item);
     if(item.type==='table'){
+     const sheets=page.locator('.boki-scroll table');
+     for(const sheet of await sheets.all()){
+      const info=await sheet.evaluate(t=>({columns:t.tHead?.rows[0]?.cells.length,
+        layout:t.className,firstLabel:t.tBodies[0]?.rows[0]?.cells[0]?.dataset.colLabel,
+        lastLabel:t.tBodies[0]?.rows[0]?.cells[t.tBodies[0].rows[0].cells.length-1]?.dataset.colLabel}));
+      assert.equal(info.layout,info.columns<=2?'boki-table-compact':'boki-table-cards','table layout must match column count '+item.id);
+      assert.ok(info.firstLabel&&info.lastLabel,'each table value must expose a column label '+item.id);
+     }
      await assertFits(320);await assertFits(390);
      for(const f of item.fields){const field=page.locator((f.type==='choice'?'select':'input')+'[data-field="'+f.id+'"]');assert.equal(await field.inputValue(),String(f.answer));}
     }
