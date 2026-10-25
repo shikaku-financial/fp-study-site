@@ -931,28 +931,28 @@ const QUESTIONS = [
     "level": "3",
     "category": "不動産",
     "format": "three_choice",
-    "question": "資料から容積率を求めると、最も適切なものはどれか。\n〈算定対象延べ面積と敷地面積の比〉\n項目 / 条件\n敷地面積 / 200㎡（算定に用いる敷地面積として確定）\n建築面積 / 100㎡（算定上の値として確定）\n容積率算定対象の延べ面積 / 300㎡（算入・不算入の調整後の確定値）\n計算範囲 / 提示された確定面積から比率を計算する。既存建物の適法性や建築許可の可否は判定しない\n端数処理 / 必要な場合、百分率は小数第2位を四捨五入して小数第1位まで。整数で表せるものは整数表示\n面積単位は㎡、比率単位は％。図表の面積はこの設例の計算条件。法令基準日2026年4月1日。\n他の建築規制・具体的な不算入要件の適用判定は、この計算問題の範囲外。",
+    "question": "敷地面積200㎡の宅地は、指定容積率による上限が150％であり、道路幅員などの他の制限や緩和は考慮しない。計画建物の容積率算定対象の延べ面積が330㎡である場合、上限を満たすため最低限減らす必要がある床面積は何㎡か。",
     "choices": [
-      "50％",
-      "150％",
-      "300％"
+      "0㎡",
+      "30㎡",
+      "60㎡"
     ],
     "answer": 1,
-    "explanation": "容積率算定対象の延べ面積300㎡を敷地面積200㎡で割り、100を掛けると150％です。分母は建築面積や延べ面積ではなく敷地面積です。",
-    "revision": 5,
-    "contentReview": "v133_building_ratio_scoped_migration",
+    "explanation": "容積率150％で敷地面積200㎡の場合、容積率に算入できる延べ面積の上限は200㎡×150％＝300㎡です。計画の算定対象延べ面積330㎡は30㎡超過するため、少なくとも30㎡減らす必要があります。これは容積率だけによる計算であり、ほかの建築規制の判定を含みません。",
+    "revision": 6,
+    "contentReview": "20261025_fp3_three_choice_scenario_exam_style_batch17",
     "choiceExplanations": [
-      "不適切。50％は、建ぺい率を求めている計算です。",
-      "正解。150％は、算定対象延べ面積を敷地で割る計算です。",
-      "不適切。300％は、延べ面積を建築面積で割っている計算です。"
+      "不適切。330㎡÷200㎡×100＝165％で、指定容積率150％を超えています。",
+      "正解。算入可能な上限300㎡に対して計画330㎡なので、30㎡の削減が必要です。",
+      "不適切。60㎡も減らせば容積率は下がりますが、上限を満たすための最低限の削減面積は30㎡です。"
     ],
-    "topic": "算定対象延べ面積と敷地面積の比",
+    "topic": "指定容積率から許容延べ面積を計算し超過分を判断",
     "lawReferenceDate": "2026-04-01",
-    "sourceUrl": "https://www.mlit.go.jp/plateaudocument/toc4/toc4_02/toc4_02_03/toc4_02_03_02/_urobuildingdetailattribute/",
-    "sourceLabel": "国土交通省：比率の基本定義と指定条件の検算",
-    "sourceCheckedDate": "2026-10-15",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "公式定義の代表照合2問と同根拠の指定条件内部検算16問を分離。条文全文・全改正・建築可能性の包括監修ではない。"
+    "sourceUrl": "https://www.mlit.go.jp/jutakukentiku/house/content/001894190.pdf",
+    "sourceLabel": "国土交通省：建築基準法第52条 容積率制限",
+    "sourceCheckedDate": "2026-10-25",
+    "verificationStatus": "ai_scoped_official_primary_concepts_checked_human_review_pending",
+    "reviewNote": "国土交通省の容積率制限、国税庁No.7411中途退職時の交付期限、同No.1250/1331配当控除の課税方式を2026年4月1日基準で限定照合し独自作問。例外や関連制度の全体監修・人手の包括確認は未完了。"
   },
   {
     "id": "fp3-027",
@@ -2345,67 +2345,65 @@ const QUESTIONS = [
     "level": "3",
     "category": "タックスプランニング",
     "format": "three_choice",
-    "question": "資料のAさんが給与等の支払者から交付を受け、給与の年間支払額や源泉徴収税額を確認する書類はどれか。\n〈給与所得者へ交付する書類〉\n項目 / 条件\nAさん / 日本の居住者である会社員。2025年分の給与について、2026年に書類を確認する\n確認する情報 / Aさん本人の年間給与等の支払金額、源泉徴収税額など\n書類の用途 / 給与等の受給者本人へ交付される個人別の書類\n注意点 / 税務署へ提出する書類の対象範囲と、受給者への交付は別の論点\n法令基準日は2026年4月1日。2027年以後の税務署提出に関する説明を、今回の設例に混ぜない。",
+    "question": "会社員Aさんは2026年6月30日に退職した。会社がAさん本人に交付する「給与所得の源泉徴収票」の交付期限として、原則、最も適切なものはどれか。",
     "choices": [
-      "医療費控除の明細書",
-      "給与所得の源泉徴収票等の法定調書合計表",
-      "給与所得の源泉徴収票"
+      "翌年1月31日まで",
+      "税務署への提出対象に該当する場合のみ交付",
+      "退職の日以後1か月以内"
     ],
     "answer": 2,
-    "explanation": "給与等の支払者は受給者へ給与所得の源泉徴収票を交付します。税務署へ提出する範囲に該当するかどうかと、従業員本人への交付を混同しないこと。受給者への交付は一定の要件で電子交付も可能です。",
-    "topic": "給与所得者へ交付する書類",
+    "explanation": "給与等の支払者は、年の中途で退職した受給者に対して、原則として退職の日以後1か月以内に給与所得の源泉徴収票を交付します。通常の年末まで勤務した受給者への翌年1月31日までの交付と区別します。税務署への提出範囲に該当するかどうかにかかわらず、受給者本人への交付が必要です。",
+    "topic": "中途退職時の給与所得の源泉徴収票の交付期限",
     "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hotei/7411.htm",
-    "sourceLabel": "国税庁・東京都主税局の基本事項限定照合",
+    "sourceLabel": "国税庁：No.7411 給与所得の源泉徴収票の提出と交付",
     "lawReferenceDate": "2026-04-01",
-    "revision": 4,
+    "revision": 5,
     "reviewStatus": "primary_source_checked",
     "reviewedAt": "2026-10-12",
     "choiceExplanations": [
-      "不適切。医療費控除の明細書は支払った医療費等を整理するためのもので、給与の年間支払額を本人へ通知する書類ではありません。",
-      "不適切。法定調書合計表は給与等の支払者が税務署へ提出する合計表で、本人へ交付する個人別の源泉徴収票とは異なります。",
-      "正解。受給者本人に交付される給与所得の源泉徴収票で確認します。"
+      "不適切。翌年1月31日までの交付は通常の受給者についての原則であり、中途退職者には別の期限があります。",
+      "不適切。税務署への提出対象かどうかと、給与の受給者本人へ源泉徴収票を交付する義務は別です。",
+      "正解。年の中途で退職した人には、退職の日以後1か月以内に交付するのが原則です。"
     ],
-    "contentReview": "v132_tax_classification_documents_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "contentReview": "20261025_fp3_three_choice_scenario_exam_style_batch17",
+    "verificationStatus": "ai_scoped_official_primary_concepts_checked_human_review_pending",
     "priorSourceCheckedDate": "2026-10-12",
     "additionalSourceUrls": [
       "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm"
     ],
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂公式主要事項4/既存主要論点再確認1を分離。医療費の旧確認論点は重複加算せず、新改訂の健康増進薬品の誤答根拠を確認。法令全文・全例外は未確認。"
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "国土交通省の容積率制限、国税庁No.7411中途退職時の交付期限、同No.1250/1331配当控除の課税方式を2026年4月1日基準で限定照合し独自作問。例外や関連制度の全体監修・人手の包括確認は未完了。"
   },
   {
     "id": "fp3-049",
     "level": "3",
     "category": "タックスプランニング",
     "format": "three_choice",
-    "question": "資料で示す控除の段階に該当する制度の一般的な名称はどれか。\n〈控除する段階の比較〉\n項目 / 条件\n指定する段階 / 課税所得に税率を適用して算出した所得税額から直接差し引く\n比較対象 / 所得控除、税額控除、必要経費\n対象 / 居住者である個人の所得税。個別制度の控除率や上限は問わない\n一般的な計算段階の限定確認。全所得区分・税額控除の個別適用条件を監修済みとはしない。\n法令基準日2026年4月1日、確認日2026年10月15日。国税庁の同基準日表示の基本事項と指定条件を限定点検。\n税法の施行日・年分と確認日を区別。2027年以降の税率説明を2026年の計算に混ぜない。",
+    "question": "国内法人の上場株式から受けた配当所得について、2026年分の所得税の確定申告で配当控除の適用を受けたい。配当控除の対象となる配当で、ほかの要件も満たす場合、選択すべき課税方式はどれか。",
     "choices": [
-      "所得控除",
-      "税額控除",
-      "必要経費"
+      "申告分離課税",
+      "総合課税",
+      "申告不要制度"
     ],
     "answer": 1,
-    "explanation": "収入から必要経費等を差し引いて所得を求め、所得控除で課税所得を求め、その後税率を適用します。税額控除は算出所得税額から差し引く制度です。源泉徴収税額等の精算とも区別します。",
-    "topic": "控除する段階の比較",
+    "explanation": "配当控除の対象となる国内法人の配当所得は、確定申告で総合課税を選択した場合に配当控除の適用を受けられます。上場株式等の配当について申告分離課税を選んだ場合や、申告不要制度を選んだ場合は配当控除の対象になりません。制度の選択により上場株式等の譲渡損失との損益通算の可否も異なります。",
+    "topic": "配当控除と上場株式配当の課税方式",
     "choiceExplanations": [
-      "不適切。所得控除は税率を適用する前の所得金額から差し引きます。",
-      "正解。算出所得税額から直接差し引くのは税額控除です。",
-      "不適切。必要経費は事業所得等の収入から所得を求める段階の費用で、算出税額からの控除ではありません。"
+      "不適切。申告分離課税を選択した上場株式等の配当所得には配当控除が適用されません。",
+      "正解。対象となる配当所得について総合課税を選択して申告する場合に、配当控除の適用対象となります。",
+      "不適切。申告不要制度を選んだ配当は確定申告で総合課税の対象としていないため、配当控除を受けられません。"
     ],
-    "revision": 1,
+    "revision": 2,
     "lawReferenceDate": "2026-04-01",
-    "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1200.htm",
+    "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1250.htm",
     "additionalSourceUrls": [
-      "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1000.htm",
-      "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1100.htm",
-      "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm"
+      "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1331.htm"
     ],
-    "sourceLabel": "国税庁の計算段階・暦年と指定数値の限定検算",
-    "sourceCheckedDate": "2026-10-15",
-    "contentReview": "v128_tax_stage_scoped_migration",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
-    "reviewNote": "新改訂公式主要論点2/指定条件検算3を区別。法令全文/全個別控除の確認は未完了。fp3-022は税額控除を20から10万円へ変更して限度条件を改善。"
+    "sourceLabel": "国税庁：No.1250 配当所得があるとき（配当控除）",
+    "sourceCheckedDate": "2026-10-25",
+    "contentReview": "20261025_fp3_three_choice_scenario_exam_style_batch17",
+    "verificationStatus": "ai_scoped_official_primary_concepts_checked_human_review_pending",
+    "reviewNote": "国土交通省の容積率制限、国税庁No.7411中途退職時の交付期限、同No.1250/1331配当控除の課税方式を2026年4月1日基準で限定照合し独自作問。例外や関連制度の全体監修・人手の包括確認は未完了。"
   },
   {
     "id": "fp3-050",

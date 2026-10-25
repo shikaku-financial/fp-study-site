@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,257,'257 academic questions retain structured source materials');
+assert.equal(tables,254,'254 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=174,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=171,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -62,6 +62,35 @@ for(const id of ['fp3-078','fp3-079']){
 assert.match(questions.find(q=>q.id==='fp3-078').explanation,/全体.*12万円/,'combined annual limit unchanged');
 assert.match(questions.find(q=>q.id==='fp3-079').explanation,/上限5万円/,'old-only ceiling');
 assert.match(questions.find(q=>q.id==='fp3-079').explanation,/適用限度額は4万円/,'combined ceiling');
+// Applied 3級 cases: permitted extra floor-area, retirement document handover,
+// and dividend-credit eligibility under the selected tax regime.
+const batch17={'fp3-026':[1,'30㎡'],'fp3-048':[2,'退職の日以後1か月以内'],'fp3-049':[1,'総合課税']};
+for(const [id,[key,correct]] of Object.entries(batch17)){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','exam item '+id);
+ assert.equal(q.answer,key,'answer index preserved '+id);
+ assert.equal(q.choices[key],correct,'proper response '+id);
+ assert.equal(q.choices.length,3,'exactly three distractors '+id);
+ assert.equal(new Set(q.choices).size,3,'distinct responses '+id);
+ assert.equal(q.choiceExplanations.length,3,'reasons per answer '+id);
+ assert.equal(view.lookup(q),null,'obsolete explanatory source table removed '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'independent stem '+id);
+ assert.ok(q.question.length<155,'exam-like stem '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','statutory baseline '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','scoped verification date '+id);
+ assert.ok(q.choiceExplanations.every(x=>x.length>=26),'meaningful incorrect responses '+id);
+}
+const floorReduction=questions.find(q=>q.id==='fp3-026');
+const site=Number(floorReduction.question.match(/敷地面積([0-9]+)㎡/)[1]);
+const maxRate=Number(floorReduction.question.match(/上限が([0-9]+)％/)[1]);
+const actualFloor=Number(floorReduction.question.match(/延べ面積が([0-9]+)㎡/)[1]);
+assert.equal(floorReduction.choices[floorReduction.answer],Math.max(0,actualFloor-site*maxRate/100)+'㎡','floor-area reduction verified from inputs');
+const retirement=questions.find(q=>q.id==='fp3-048');
+assert.match(retirement.explanation,/退職の日以後1か月以内/,'one-month deadline');
+assert.match(retirement.explanation,/税務署への提出範囲/,'distinguish employee handover');
+const dividend=questions.find(q=>q.id==='fp3-049');
+assert.match(dividend.explanation,/総合課税.*申告分離課税/s,'dividend credit depends on tax choice');
+assert.equal(dividend.sourceUrl,'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1250.htm','official dividend-credit source');
 // Prevent two numeric-only duplicates: recover invested principal vs future savings
 // and limit ordinary adoptees for estate-tax deduction when biological children exist.
 const qRecovery=questions.find(q=>q.id==='fp3-092');
