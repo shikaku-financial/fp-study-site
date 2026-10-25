@@ -2,6 +2,8 @@
 // One-shot public fetch audit. Does NOT access Search Console or test Google indexing.
 // Uses only public GET requests, no API tokens, cookies, or visitor tracking.
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const BASE = 'https://fll-fp-lab.pages.dev/';
 const expectedAds = 'google.com, pub-9028316286727677, DIRECT, f08c47fec0942fa0';
 async function fetchText(path) {
@@ -53,7 +55,14 @@ async function main() {
   assert.match(xml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   assert.match(xml, /<\/urlset>\s*$/);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.equal(locs.length, 10, 'expected exactly 10 published pages in the sitemap');
+  // Compare production with the source sitemap, which static CI already checks
+  // against every published HTML page. Avoid stale hard-coded page counts.
+  const sourceXml = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
+  const expectedLocs = [...sourceXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  assert.ok(expectedLocs.length > 0, 'source sitemap must list published pages');
+  assert.equal(new Set(expectedLocs).size, expectedLocs.length, 'duplicate URLs in source sitemap');
+  assert.equal(locs.length, expectedLocs.length, 'production sitemap page count differs from source');
+  assert.deepEqual(new Set(locs), new Set(expectedLocs), 'production sitemap URLs differ from source');
   assert.equal(new Set(locs).size, locs.length, 'sitemap contains duplicate URLs');
   for (const loc of locs) {
     const url = new URL(loc);
@@ -77,7 +86,7 @@ async function main() {
   const home = await fetchText('');
   await verifyReal404();
   assert.match(home, /name="google-adsense-account" content="ca-pub-9028316286727677"/);
-  console.log('PASS: public sitemap XML, 10 live canonical pages, robots.txt and ads.txt; ' + pages.length + ' pages audited.');
+  console.log('PASS: public sitemap XML, '+pages.length+' live canonical pages, robots.txt and ads.txt; deployed sitemap matches source.');
   console.log('NOTE: Live HTTP checks do not prove Search Console sitemap processing, indexing, or AdSense approval.');
 }
 main().catch(error => { console.error('FAIL: '+(error.stack || error)); process.exitCode=1; });
