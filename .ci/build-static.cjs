@@ -34,6 +34,7 @@ const publicAssets = [
   'style.css',
   'info.css',
   'app.js',
+  'academic-view.js',
   'questions.js',
   'practical.js',
   'practical-loader.js',

@@ -267,6 +267,25 @@ function renderAcademicQuestion(container,q) {
     });
   }else container.textContent=readingLines(q.question);
 }
+function renderAcademicExplanation(node,q,lead='') {
+  const text=String(q.explanation).replace(/。(?!\s|$)/g,'。\n');
+  const priceFormula='価格P＝Σ（t＝1～n）2÷（1＋y）^t＋100÷（1＋y）^n。';
+  if(q.id!=='fp3-144'||!text.startsWith(priceFormula)){
+    node.textContent=lead+text;return;
+  }
+  // Keep the authored formula text intact, but break at the addition sign so
+  // the exponent is never stranded at the right edge of a phone.
+  node.replaceChildren();
+  if(lead){const label=document.createElement('span');label.textContent=lead;node.append(label);}
+  const formula=document.createElement('span');formula.className='fp-math-formula';
+  const first=document.createElement('span');first.className='fp-math-line';
+  first.textContent=priceFormula.slice(0,priceFormula.indexOf('＋100'));
+  const second=document.createElement('span');second.className='fp-math-line';
+  second.textContent=priceFormula.slice(priceFormula.indexOf('＋100'));
+  formula.append(first,second);node.append(formula);
+  const rest=document.createElement('span');rest.className='fp-math-prose';
+  rest.textContent=text.slice(priceFormula.length);node.append(rest);
+}
 function renderQuiz() {
   selected = null; answered = false;
   const q = session[index];
@@ -313,7 +332,7 @@ function submitAnswer() {
   const fb = $('feedback'); fb.replaceChildren(); fb.classList.remove('hidden');
   const head = document.createElement('strong'); head.className = isCorrect ? 'correct' : 'wrong'; head.textContent = isCorrect ? '正解です！' : '不正解です';
   const answer = document.createElement('p'); answer.textContent = `正解：${q.choices[q.answer]}`;
-  const explanation = document.createElement('p'); explanation.className = 'fp-explanation'; explanation.textContent = String(q.explanation).replace(/。(?!\s|$)/g,'。\n');
+  const explanation = document.createElement('p'); explanation.className = 'fp-explanation'; explanation.textContent = String(q.explanation).replace(/。(?!\s|$)/g,'。\n'); if(q.id==='fp3-144' && typeof renderAcademicExplanation==='function') renderAcademicExplanation(explanation,q);
   fb.append(head, answer, explanation); appendChoiceExplanations(fb, q); appendQuestionSource(fb, q);
   [...$('choices').children].forEach(b => { b.disabled = true; });
   $('submit').classList.add('hidden'); $('next').classList.remove('hidden');
@@ -596,7 +615,7 @@ function renderExamReview() {
     const question = document.createElement('div'); question.className = 'review-question'; renderAcademicQuestion(question,q);
     const yours = document.createElement('p'); yours.textContent = `あなたの回答：${answer === null ? '未回答' : q.choices[answer]}`;
     const right = document.createElement('p'); right.textContent = `正解：${q.choices[q.answer]}`;
-    const why = document.createElement('p'); why.className = 'muted fp-explanation'; why.textContent = `解説：${String(q.explanation).replace(/。(?!\s|$)/g,'。\n')}`;
+    const why = document.createElement('p'); why.className = 'muted fp-explanation'; why.textContent = `解説：${String(q.explanation).replace(/。(?!\s|$)/g,'。\n')}`; if(q.id==='fp3-144' && typeof renderAcademicExplanation==='function') renderAcademicExplanation(why,q,'解説：');
     body.append(question, yours, right, why); appendChoiceExplanations(body, q); appendQuestionSource(body, q);
     item.append(heading, body); container.append(item);
   });

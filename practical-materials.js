@@ -26676,6 +26676,7 @@ const ACADEMIC_MATERIALS = {
     for(const note of m.notes){const p=element('p','material-diagram-note');emphasize(p,note);doc.append(p);}
     const original=element('details','material-original');original.append(element('summary','','問題文・資料の全文を表示'));original.append(element('p','',q.question));doc.append(original);container.append(doc);
   }
-  window.__fpAcademicMaterialView={render:academicRender,lookup:academicLookup};
+  // Preserve the lightweight academic view if already loaded on the FP page.
+  if(!window.__fpAcademicMaterialView)window.__fpAcademicMaterialView={render:academicRender,lookup:academicLookup};
   window.__fpMaterialView={render,lookup};
 })();
