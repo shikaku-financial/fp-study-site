@@ -40,13 +40,14 @@ const conceptIds=['fp3-011','fp3-019','fp3-020','fp3-038','fp3-047','fp3-052','f
 for(const id of conceptIds){
  const q=questions.find(x=>x.id===id);
  assert.ok(q,'missing concept rewrite '+id);
- assert.equal(q.question.split('\\n').length,1,'one self-contained proposition '+id);
+ assert.ok(!q.question.includes(String.fromCharCode(10)),'one self-contained proposition '+id);
  assert.ok(!/資料の|〈|下記の表/.test(q.question),'no answer-revealing data in stem '+id);
  assert.equal(q.sourceCheckedDate,'2026-10-25','primary source review date '+id);
- assert.ok(/^https:\\/\\//.test(q.sourceUrl),'official reference '+id);
+ assert.ok(q.sourceUrl.startsWith('https://'),'official reference '+id);
  assert.ok(q.explanation.length>=65,'concept explanation must identify the governing rule '+id);
  assert.equal(q.choices.length,2,'3級 true/false choices must remain two '+id);
 }
+
 for(const id of ['fp3-037','fp3-069','fp3-070']){
  const q=questions.find(x=>x.id===id);
  assert.equal(q.question.split('\n').length,1,'exam question does not need the old answer-bearing table '+id);
