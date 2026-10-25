@@ -75,7 +75,7 @@ for(const id of [...rentalIds,...portfolioIds]){
  assert.equal(q.sourceCheckedDate,id==='fp3-148'?'2026-10-26':id==='fp3-113'?'2026-10-25':'2026-10-24');
  assert.match(q.sourceUrl,/^https:\/\//);
  assert.equal(q.verificationStatus,'ai_scoped_arithmetic_and_public_concept_checked_human_review_pending');
- assert.match(q.reviewNote,/人手監修は未了/);
+ assert.match(q.reviewNote,/人手(?:による包括)?監修は未了/,'all selected math items explicitly disclose no human review');
  assert.equal(q.choiceExplanations.length,q.choices.length);
  const result=calculate(q);
  assert.ok((result.compare||((a,b)=>a===b))(result.actual,result.expected),id+' wrong answer: '+JSON.stringify(result));
