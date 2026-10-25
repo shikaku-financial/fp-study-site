@@ -1,5 +1,5 @@
 'use strict';
-// Recompute 12 published answers from problem text, independently of the answer key.
+// Recompute 11 numerical answers from problem text; concept-only FP3 yield question is verified separately.
 // AI-assisted mathematical quality checks are not human editorial certification.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(process.argv[2]||path.join(__dirname,'../..'));
@@ -7,7 +7,7 @@ const ctx=vm.createContext({});
 new vm.Script(fs.readFileSync(path.join(root,'questions.js'),'utf8')).runInContext(ctx);
 const entries=JSON.parse(vm.runInContext('JSON.stringify(QUESTIONS)',ctx));
 const byId=new Map(entries.map(q=>[q.id,q]));
-const rentalIds=['fp2-052','fp2-102','fp2-103','fp2-107','fp2-110','fp2-165','fp3-085','fp3-113'];
+const rentalIds=['fp2-052','fp2-102','fp2-103','fp2-107','fp2-110','fp2-165','fp3-113'];
 const portfolioIds=['fp2-043','fp2-084','fp2-145','fp3-148'];
 const num=(q,label)=>{
  const regex=new RegExp('^'+label+'\\s*\\/[^\\n]*?([0-9,]+)万円','m');
@@ -23,14 +23,14 @@ const pct=s=>{
 const oneDecimal=n=>Math.round((n+Number.EPSILON)*10)/10;
 function calculate(q){
  const id=q.id,txt=q.question;
- if(['fp2-052','fp2-102','fp2-103','fp2-165','fp3-085','fp3-113'].includes(id)){
+ if(['fp2-052','fp2-102','fp2-103','fp2-165','fp3-113'].includes(id)){
   const rent=num(q,'年間満室賃料'),vac=num(q,'年間空室損失'),cost=num(q,'年間運営費用');
   const price=num(q,'購入価格'),fees=num(q,'取得時諸費用');
   assert.ok(rent>0&&price>0&&vac>=0&&vac<=rent&&cost>=0&&fees>=0);
-  const yieldRatio=['fp2-103','fp3-085'].includes(id)?rent/price:
+  const yieldRatio=id==='fp2-103'?rent/price:
      id==='fp3-113'?(rent-vac)/price:(rent-vac-cost)/(price+fees);
   const expected=oneDecimal(yieldRatio*100);
-  return {expected,actual:id==='fp3-085'?(q.answer===0?8:-1):pct(q.choices[q.answer])};
+  return {expected,actual:pct(q.choices[q.answer])};
  }
  if(id==='fp2-107'){
   const m=txt.match(/空室率だけが([0-9]+)％から([0-9]+)％へ/);
@@ -70,7 +70,7 @@ for(const id of [...rentalIds,...portfolioIds]){
  assert.equal(q.choiceExplanations.length,q.choices.length);
  const result=calculate(q);
  assert.ok((result.compare||((a,b)=>a===b))(result.actual,result.expected),id+' wrong answer: '+JSON.stringify(result));
- if(typeof result.expected==='number'&&id!=='fp3-085'){
+ if(typeof result.expected==='number'){
   assert.equal(q.choices.filter(c=>pct(c)===result.expected).length,1,id+' duplicate correct numeric choices');
  }
 }
@@ -80,4 +80,12 @@ assert.notEqual(calculate(mutate).expected,calculate(origin).actual,'rental sour
 const p=byId.get('fp2-145');
 const modified={...p,question:p.question.replace('期待収益率 / A：4％、B：8％','期待収益率 / A：6％、B：8％')};
 assert.notEqual(calculate(modified).expected,calculate(p).actual,'portfolio source mutation must fail');
-console.log('PASS: twelve rental/portfolio answers independently derived from source data; mutation and duplicate-choice safeguards');
+const yieldConcept=byId.get('fp3-085');
+assert.ok(yieldConcept,'3級 gross rental yield concept question retained');
+assert.equal(yieldConcept.answer,0);
+assert.equal(yieldConcept.sourceCheckedDate,'2026-10-25');
+assert.match(yieldConcept.question,/表面利回り.*運営経費/);
+assert.ok(!yieldConcept.question.includes(String.fromCharCode(10)),'gross yield must not be solvable from source table');
+assert.match(yieldConcept.explanation,/年間家賃収入.*物件価格/);
+assert.equal(yieldConcept.choices.length,2);
+console.log('PASS: 11 rental/portfolio calculations and revised FP3 gross-yield definition; mutation and duplicate-choice safeguards');
