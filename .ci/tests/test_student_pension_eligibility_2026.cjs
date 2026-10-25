@@ -6,9 +6,9 @@ vm.runInContext(fs.readFileSync(path.join(root,'questions.js'),'utf8')+';this.au
 const q=id=>{const x=ctx.audit.find(item=>item.id===id);assert.ok(x,id);return x;};
 const student=q('fp3-122');
 assert.equal(student.answer,1);
-assert.match(student.question,/本人の2025年所得 \/ 120万円/);
-assert.match(student.explanation,/128万円/);
-assert.match(student.explanation,/父母の所得800万円は合算しません/);
+assert.match(student.question,/学生本人に加え、父母の前年所得も合算/,'short exam statement retains the deliberately incorrect parent-income condition');
+assert.match(student.explanation,/学生本人の前年所得/,'correct eligibility is based on the student');
+assert.match(student.explanation,/父母などの所得を合算する制度ではありません/,'explicit reason why the statement is false');
 const family=q('fp2-099');
 assert.equal(family.answer,0);
 assert.match(family.explanation,/110万円が128万円以下/);

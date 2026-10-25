@@ -6,8 +6,8 @@ vm.runInContext(fs.readFileSync(path.join(root,'questions.js'),'utf8')+';this.qs
 const q=ctx.qs.find(v=>v.id==='fp3-121');assert.ok(q);
 assert.equal(q.lawReferenceDate,'2026-04-01');
 assert.equal(q.answer,1,'employee-sharing statement must be marked false');
-assert.match(q.question,/従業員給与から保険料の半額を控除/);
-assert.match(q.explanation,/労災保険料は事業主が全額負担/);
-assert.match(q.explanation,/雇用保険料とは区別/);
+assert.match(q.question,/事業主と労働者が折半して負担する/,'false exam claim is self-contained');
+assert.match(q.explanation,/労災保険の保険料は原則として事業主が全額を負担/);
+assert.match(q.explanation,/雇用保険と混同しない/);
 assert.match(q.choices[q.answer],/誤り/);
 console.log('PASS: workers compensation premiums entirely employer-funded, distinct from employment insurance.');
