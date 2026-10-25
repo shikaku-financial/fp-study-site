@@ -468,7 +468,7 @@
       if(window.__fpMaterialView)window.__fpMaterialView.render(material,q);else material.textContent='設例：'+q.caseText;
       markDistributionAmountTable(material,q);
       body.append(material);
-      [['問題：',q.question],['あなたの回答：',answerStr(q,r.answers[i])],['正解：',correctStr(q)],['解説：',q.explanation]].forEach(([k,v])=>{const p=document.createElement('p');p.textContent=k+v;body.append(p);});
+      [['問題：',q.question],['あなたの回答：',answerStr(q,r.answers[i])],['正解：',correctStr(q)],['解説：',q.explanation]].forEach(([k,v])=>{const p=document.createElement('p');if(k==='解説：'){p.className='fp-explanation';p.textContent=k+String(v).replace(/。(?!\s|$)/g,'。\n');}else p.textContent=k+v;body.append(p);});
       if(q.kind==='choice' && typeof appendChoiceExplanations==='function')appendChoiceExplanations(body,q);
       if(isMulti(q)){
         q.subAnswers.forEach((part,j)=>{const detail=document.createElement('p');const value=Array.isArray(r.answers[i])?r.answers[i][j]:null;detail.textContent=`${part.label}：${blank(value)?'未回答':grade(part,value)?'正解':'不正解'}（あなたの回答：${answerStr(part,value)}／正解：${correctStr(part)}）`;body.append(detail);});

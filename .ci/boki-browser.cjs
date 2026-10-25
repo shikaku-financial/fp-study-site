@@ -43,12 +43,31 @@ async function run(engineName){
  try{
   await page.goto(BASE,{waitUntil:'load'});
   assert.equal(await page.locator('h1').count(),1);
+  const hub=await context.newPage();
+  try{
+   await hub.goto(new URL('index.html',BASE).href,{waitUntil:'load'});
+   assert.equal(await hub.locator('.hub-lead').evaluate(el=>getComputedStyle(el).fontSize),'15px','hub intro at phone viewport');
+   await hub.setViewportSize({width:900,height:844});
+   assert.equal(await hub.locator('.hub-lead').evaluate(el=>getComputedStyle(el).fontSize),'16px','hub intro at desktop viewport');
+  }finally{await hub.close();}
+
   assert.equal(await page.locator('#boki-form option').count(),2);
   assert.equal(await page.locator('button[data-action="review"]').count(),0,'review hidden before any mistakes');
   await assertFits(320);await assertFits(390);
   for(const level of ['3','2'])for(const form of ['1','2']){
    await choose(level,form);await click('exam');
    const exam=C.examFor(D,level,form),items=C.allItems(exam);
+   const promptStyle=await page.locator('.boki-prompt').evaluate(el=>({
+    font:getComputedStyle(el).fontSize,space:getComputedStyle(el).whiteSpace,line:parseFloat(getComputedStyle(el).lineHeight)
+   }));
+   assert.equal(promptStyle.font,'15px','Boki phone question matches hub font');
+   assert.equal(promptStyle.space,'pre-line','sentence newlines remain visible');
+   assert.ok(promptStyle.line>=29,'Boki line height remains readable');
+   await page.setViewportSize({width:900,height:844});
+   assert.equal(await page.locator('.boki-prompt').evaluate(el=>getComputedStyle(el).fontSize),'16px','Boki desktop question matches hub');
+   await page.setViewportSize({width:390,height:844});
+   await page.evaluate(()=>window.scrollTo(0,0)); // restore exam heading visibility after the responsive resize
+
    assert.equal((await saved()).active.form,form);
    const firstDeadline=(await saved()).active.deadline;
    assert.ok(await page.locator('.boki-scroll-hint').isVisible(),'mobile table scroll hint');
@@ -56,6 +75,9 @@ async function run(engineName){
    assert.ok(heading.y>=toolbar.y+toolbar.height,'question heading must not be hidden behind sticky toolbar');
    for(let i=0;i<items.length;i++){
     const item=items[i];
+    const shown=await page.locator('.boki-prompt').textContent();
+    assert.equal(shown,item.prompt.replace(/。(?!\s|$)/g,'。\n'),'Boki rendering must not alter source characters '+item.id);
+
     assert.equal(await page.locator('.boki-solution').count(),0,'exam must not reveal answers early');
     await fillItem(item);
     if(item.type==='table'){
@@ -78,6 +100,14 @@ async function run(engineName){
    assert.equal(await page.locator('button[data-action="result-review"]').count(),0,'perfect score must not offer empty review');
    const state=await saved();assert.equal(state.active,null);assert.equal(state.history[0].form,form);assert.equal(state.history[0].level,level);
    await page.locator('.boki-result details').first().locator('summary').click();assert.ok(await page.locator('.boki-solution').count()>0);
+   const explanation=page.locator('.boki-solution .boki-explanation').first();
+   const explanationStyle=await explanation.evaluate(el=>({
+    font:getComputedStyle(el).fontSize,space:getComputedStyle(el).whiteSpace,text:el.textContent
+   }));
+   assert.equal(explanationStyle.font,'15px','Boki explanation matches hub font on phone');
+   assert.equal(explanationStyle.space,'pre-line','worked calculation explanation retains breaks');
+   assert.equal(explanationStyle.text,items[0].explanation.replace(/。(?!\s|$)/g,'。\n'),'Boki explanation content and numbers unchanged');
+
    await assertFits(320);await assertFits(390);
    await click('home');assert.equal(await page.locator('button[data-action="review"]').count(),0,'perfect form has no review target');console.log('PASS '+engineName+': level '+level+' form '+form+' all inputs, table resume, deadline, grading and responsive layout');
   }

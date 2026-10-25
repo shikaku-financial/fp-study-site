@@ -296,7 +296,7 @@ function appendChoiceExplanations(container, q) {
   for (let i = 0; i < q.choices.length; i++) {
     const li = document.createElement('li');
     const strong = document.createElement('strong'); strong.textContent = q.choices[i];
-    const para = document.createElement('p'); para.textContent = q.choiceExplanations[i];
+    const para = document.createElement('p'); para.className = 'fp-explanation'; para.textContent = String(q.choiceExplanations[i]).replace(/。(?!\s|$)/g,'。\n');
     li.append(strong, para); list.append(li);
   }
   details.append(list); container.append(details);
@@ -313,7 +313,7 @@ function submitAnswer() {
   const fb = $('feedback'); fb.replaceChildren(); fb.classList.remove('hidden');
   const head = document.createElement('strong'); head.className = isCorrect ? 'correct' : 'wrong'; head.textContent = isCorrect ? '正解です！' : '不正解です';
   const answer = document.createElement('p'); answer.textContent = `正解：${q.choices[q.answer]}`;
-  const explanation = document.createElement('p'); explanation.textContent = q.explanation;
+  const explanation = document.createElement('p'); explanation.className = 'fp-explanation'; explanation.textContent = String(q.explanation).replace(/。(?!\s|$)/g,'。\n');
   fb.append(head, answer, explanation); appendChoiceExplanations(fb, q); appendQuestionSource(fb, q);
   [...$('choices').children].forEach(b => { b.disabled = true; });
   $('submit').classList.add('hidden'); $('next').classList.remove('hidden');
@@ -596,7 +596,7 @@ function renderExamReview() {
     const question = document.createElement('div'); question.className = 'review-question'; renderAcademicQuestion(question,q);
     const yours = document.createElement('p'); yours.textContent = `あなたの回答：${answer === null ? '未回答' : q.choices[answer]}`;
     const right = document.createElement('p'); right.textContent = `正解：${q.choices[q.answer]}`;
-    const why = document.createElement('p'); why.className = 'muted'; why.textContent = `解説：${q.explanation}`;
+    const why = document.createElement('p'); why.className = 'muted fp-explanation'; why.textContent = `解説：${String(q.explanation).replace(/。(?!\s|$)/g,'。\n')}`;
     body.append(question, yours, right, why); appendChoiceExplanations(body, q); appendQuestionSource(body, q);
     item.append(heading, body); container.append(item);
   });

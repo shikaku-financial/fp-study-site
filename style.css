@@ -321,3 +321,8 @@
 
 /* Financial License Lab sibling learning areas */
 .lab-nav{display:flex;gap:10px;margin-top:14px}.lab-nav a{display:inline-block;padding:8px 18px;border:1px solid #bdddd8;border-radius:24px;color:#126c67;text-decoration:none;background:#fff;font-weight:700}.lab-nav a[aria-current=page]{background:#147e78;color:#fff;border-color:#147e78}
+
+/* Long explanations are reading text, not oversized headings. Keep exam/review answers scannable. */
+.fp-explanation{white-space:pre-line;line-height:2;overflow-wrap:anywhere;font-size:16px}
+.review-item .fp-explanation,.choice-reason-list li .fp-explanation{font-size:16px;line-height:2}
+@media(max-width:600px){.fp-explanation,.review-item .fp-explanation,.choice-reason-list li .fp-explanation{font-size:15px}}

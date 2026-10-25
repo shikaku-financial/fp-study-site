@@ -52,7 +52,7 @@ b=boot(b.storage);b.el('prResume').click();b.el('prSubmit').click();
 let history=JSON.parse(b.storage.get(ph));assert.equal(history.attempts[0].correct,3);assert.equal(b.storage.has(pd),false);assert.deepEqual(history.attempts[0].answers,['４２０',1,[1,1,0,0]]);
 assert.deepEqual(history.attempts[0].questions.map(normalized),qs.map(normalized));
 b=boot(b.storage);b.ctx.__fpPracticalTest.openPractical();flat(b.el('prHistoryList')).find(e=>e.textContent==='答え合わせ').click();b.el('prAll').click();
-for(const q of qs)assert.ok(flat(b.el('prReviews')).some(e=>e.textContent==='解説：'+q.explanation));
+for(const q of qs)assert.ok(flat(b.el('prReviews')).some(e=>e.textContent==='解説：'+String(q.explanation).replace(/。(?!\s|$)/g,'。\n')));
 for(const part of qs[2].subAnswers)assert.ok(flat(b.el('prReviews')).some(e=>e.textContent.startsWith(part.label+'：正解')));
 b.el('prRetry').click();saved=JSON.parse(b.storage.get(pd));assert.deepEqual(saved.questions.map(normalized),qs.map(normalized));assert.deepEqual(saved.answers,[null,null,[null,null,null,null]]);
 // New production start selects current objects rather than fixture snapshots.
