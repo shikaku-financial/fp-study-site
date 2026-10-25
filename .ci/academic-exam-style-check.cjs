@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,243,'243 academic questions retain structured source materials');
+assert.equal(tables,241,'241 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=160,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=158,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -116,6 +116,34 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch24: distinguish repayment schedule trade-offs and income protection
+// without disclosing the keyed policy or repayment method in a source table.
+for(const [id,correct] of Object.entries({'fp3-094':1,'fp3-040':2})){
+ const q=questions.find(x=>x.id===id);
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','batch24 item '+id);
+ assert.equal(q.answer,correct,'unchanged answer index '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','2026 law baseline '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-26','bounded source check '+id);
+ assert.equal(q.choices.length,3,'three choices '+id);
+ assert.equal(new Set(q.choices).size,3,'unique choices '+id);
+ assert.equal(q.choiceExplanations.length,3,'each option explained '+id);
+ assert.ok(q.choiceExplanations.every(v=>v.length>=40),'full distractor reasoning '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'standalone stem '+id);
+ assert.equal(view.lookup(q),null,'no obsolete answer-bearing source table '+id);
+ assert.ok(q.question.length<220,'exam style length '+id);
+}
+const repayment=questions.find(q=>q.id==='fp3-094');
+assert.match(repayment.question,/同額・同期間・同じ固定金利/,'equal financing assumptions explicit');
+assert.match(repayment.question,/元利均等返済.*元金均等返済/,'both types distinguished');
+assert.match(repayment.choices[repayment.answer],/元金均等返済.*返済開始当初.*大きい.*総支払利息は少ない/,'principal-equal type initial and total interest comparison');
+assert.match(repayment.explanation,/元金残高が早く減り.*総支払利息|元金残高が早く減り.*利息/s,'explain interest difference from amortization');
+assert.equal(repayment.sourceUrl,'https://www.smtb.jp/personal/loan/house/about/repayment','primary official bank explanation');
+const survivor=questions.find(q=>q.id==='fp3-040');
+assert.match(survivor.question,/今後15年間.*毎月一定額.*満期.*総額は原則少なく/s,'income support scenario includes duration and declining aggregate');
+assert.equal(survivor.choices[survivor.answer],'収入保障保険','monthly survivor income by income-protection term insurance');
+assert.match(survivor.explanation,/最低保証期間/,'avoid implying all income protection policies end immediately');
+assert.match(survivor.explanation,/満期生存保険金/,'distinguish endowment maturity');
+assert.equal(survivor.sourceUrl,'https://www.jili.or.jp/knows_learns/kind/main/40.html','Life Insurance Culture Center main policy definition');
 // Batch23: currency round-trip profit/loss and the spending needed to
 // turn a deficit into a target surplus are calculated from actual givens.
 for(const [id,answer] of Object.entries({'fp3-045':2,'fp3-093':2})){
