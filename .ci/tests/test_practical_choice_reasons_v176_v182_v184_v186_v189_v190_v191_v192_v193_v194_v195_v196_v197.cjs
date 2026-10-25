@@ -31,7 +31,7 @@ for(const q of samples){let b=boot(new Map([[pd,JSON.stringify({track:q.track,qu
  const valid=q.kind==='choice'&&Array.isArray(q.choiceExplanations)&&q.choiceExplanations.length===q.choices.length;
  for(let reload=0;reload<2;reload++){
   const nodes=flat(b.el('prReviews'));assert.equal(nodes.filter(e=>e.textContent==='各選択肢の解説を見る').length,valid?1:0);
-  if(valid)for(let i=0;i<q.choices.length;i++){assert.ok(nodes.some(e=>e.textContent===q.choices[i]));assert.ok(nodes.some(e=>e.textContent===q.choiceExplanations[i]));}
+  if(valid)for(let i=0;i<q.choices.length;i++){assert.ok(nodes.some(e=>e.textContent===q.choices[i]));assert.ok(nodes.some(e=>e.textContent===String(q.choiceExplanations[i]).replace(/。(?!\s|$)/g,'。\n')));}
   const record=JSON.parse(b.storage.get(ph)).attempts[0];assert.deepEqual(record.questions[0],q);assert.equal(record.correct,1);
   if(reload===0){b=boot(b.storage);b.ctx.__fpPracticalTest.openPractical();flat(b.el('prHistoryList')).find(e=>e.textContent==='答え合わせ').click();b.el('prAll').click();}
  }
