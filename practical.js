@@ -345,7 +345,7 @@
     container.replaceChildren();
     if(!conditions||!asks){container.textContent=text;return;}
     const main=document.createElement('span');main.className='pr-question-primary';
-    main.textContent=text.slice(0,firstBreak+2);
+    main.textContent=text.slice(0,firstBreak+1);
     const supplementary=document.createElement('span');
     supplementary.className='pr-question-conditions';
     supplementary.textContent=remainder;
