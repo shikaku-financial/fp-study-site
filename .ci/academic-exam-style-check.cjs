@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,259,'259 academic questions retain structured source materials');
+assert.equal(tables,257,'257 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=176,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=174,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -62,6 +62,33 @@ for(const id of ['fp3-078','fp3-079']){
 assert.match(questions.find(q=>q.id==='fp3-078').explanation,/全体.*12万円/,'combined annual limit unchanged');
 assert.match(questions.find(q=>q.id==='fp3-079').explanation,/上限5万円/,'old-only ceiling');
 assert.match(questions.find(q=>q.id==='fp3-079').explanation,/適用限度額は4万円/,'combined ceiling');
+// Prevent two numeric-only duplicates: recover invested principal vs future savings
+// and limit ordinary adoptees for estate-tax deduction when biological children exist.
+const qRecovery=questions.find(q=>q.id==='fp3-092');
+const qAdoption=questions.find(q=>q.id==='fp3-179');
+for(const [q,id,key] of [[qRecovery,'fp3-092',0],[qAdoption,'fp3-179',1]]){
+ assert.ok(q&&q.level==='3'&&q.format==='three_choice','FP3 new scenario '+id);
+ assert.equal(q.answer,key,'stable scoring position '+id);
+ assert.equal(q.choices.length,3,'three distinct options '+id);
+ assert.equal(new Set(q.choices).size,3,'no duplicate distractors '+id);
+ assert.equal(q.choiceExplanations.length,3,'choice-specific reasoning '+id);
+ assert.equal(view.lookup(q),null,'unnecessary numeric table removed '+id);
+ assert.equal(q.question.split(String.fromCharCode(10)).length,1,'short independent question '+id);
+ assert.ok(q.question.length<160,'exam style concision '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','fixed legal baseline '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-25','limited source audit timestamp '+id);
+ assert.ok(q.choiceExplanations.every(t=>t.length>25),'each distractor explained '+id);
+}
+assert.equal(qRecovery.choices[qRecovery.answer],'資本回収係数');
+assert.match(qRecovery.question,/元本600万円.*毎年の受取額/,'capital recovery direction');
+const annualCapitalRecovery=0.03/(1-Math.pow(1.03,-6));
+assert.ok(Math.abs(annualCapitalRecovery-0.1846)<0.0001,'six-year three-percent recovery factor');
+assert.match(qRecovery.explanation,/年金現価係数.*年金終価係数/s,'differentiate annuity factors');
+const adopted=qAdoption.question.match(/実子([0-9]+)人と普通養子([0-9]+)人/);
+assert.ok(adopted,'biological and ordinary adopted children specified');
+const countedChildren=Number(adopted[1])+Math.min(Number(adopted[2]),1);
+assert.equal(qAdoption.choices[qAdoption.answer],(3000+600*countedChildren).toLocaleString('en-US')+'万円','2026 estate-tax deduction counts one ordinary adoptee');
+assert.match(qAdoption.explanation,/普通養子.*1人.*4,200万円/s,'adoption exception clear');
 // Exam application: compare the width-based and designated FAR ceilings; qualifying
 // corner-site bonus is a percentage-point increase, not a multiplier of the site area.
 const qFloor=questions.find(q=>q.id==='fp3-054');
