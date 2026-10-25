@@ -339,7 +339,7 @@
     const text=String(q.question).replace(/。(?!\s|$)/g,'。\n');
     const firstBreak=text.indexOf('\n');
     const instruction=firstBreak<0?'':text.slice(0,firstBreak+1);
-    const remainder=firstBreak<0?'':text.slice(firstBreak+2);
+    const remainder=firstBreak<0?'':text.slice(firstBreak+1);
     const conditions=/^(?:[①-⑳](?:は|について|：)|なお[、，]|ただし[、，]|いずれも|単位は|計算途中|条件は)/.test(remainder);
     const asks=/選びなさい|求めなさい|答えなさい|計算しなさい|各欄|正しいもの|適切なら|不適切なら/.test(instruction);
     container.replaceChildren();
