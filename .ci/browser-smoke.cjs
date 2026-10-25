@@ -591,6 +591,100 @@ async function main(){
       await visible('#home');
       await page.setViewportSize({width:390,height:844});
     });
+    await step('FP2 source tables fit iPhone width and expose every financial value',async()=>{
+      await visible('#home');
+      await page.locator('#openPractical').click();
+      await page.locator('#practicalHome').waitFor({state:'visible',timeout:15000});
+      await page.locator('#prSelectLevel2').click();
+      await page.locator('#prTracks .pr-track').first().locator('button.primary').click();
+      await visible('#practicalExam');
+      for(let i=0;i<4;i++)await page.locator('#prNext').click();
+      assert.match(await page.locator('#prProgress').innerText(),/^5\/40問/);
+      const shareTable=page.locator('#prCaseText table.material-table-unit-pair');
+      assert.equal(await shareTable.count(),1,'three-column share data should become two columns');
+      assert.deepEqual(await shareTable.locator('thead th').allTextContents(),['項目','数値・単位']);
+      assert.ok((await shareTable.locator('tbody').innerText()).includes('2,860'),'share price hidden');
+      assert.ok((await shareTable.locator('tbody').innerText()).includes('円／株'),'per-share unit hidden');
+      for(const width of [320,360,390,430]){
+        await page.setViewportSize({width,height:780});
+        const geometry=await shareTable.evaluate(table=>{
+          const wrap=table.closest('.material-table-wrap');
+          const cell=table.tBodies[0].rows[0].cells[1];
+          return {width:table.getBoundingClientRect().width,available:wrap.clientWidth,
+            content:cell.innerText,scroll:wrap.scrollWidth,
+            pageScroll:document.documentElement.scrollWidth,viewport:window.innerWidth};
+        });
+        assert.ok(geometry.width<=geometry.available+2 &&
+          geometry.scroll<=geometry.available+2 &&
+          geometry.pageScroll<=geometry.viewport+2,
+          'share table must fit '+width+'px: '+JSON.stringify(geometry));
+      }
+      await page.locator('#prNext').click();
+      assert.match(await page.locator('#prProgress').innerText(),/^6\/40問/);
+      const dividendTable=page.locator('#prCaseText table.material-table-mobile-cards');
+      assert.equal(await dividendTable.count(),1,'five-column dividend sheet should become mobile cards');
+      assert.equal(await dividendTable.locator('thead th').count(),5,'preserve all original headings');
+      const dividendValues=await dividendTable.locator('tbody').innerText();
+      for(const amount of ['120,000','18,378','6,000','50,000'])assert.ok(dividendValues.includes(amount),'missing dividend value '+amount);
+      for(const width of [320,360,390,430]){
+        await page.setViewportSize({width,height:780});
+        const mobile=await dividendTable.evaluate(table=>{
+          const wrap=table.closest('.material-table-wrap');
+          const last=table.tBodies[0].rows[1].cells[4];
+          const rect=last.getBoundingClientRect();
+          return {display:getComputedStyle(table).display,
+            lastColumnLabel:last.dataset.columnLabel,displayedValue:last.textContent.trim(),
+            lastCellVisible:rect.width>0&&rect.left>=0&&rect.right<=innerWidth+2,
+            tableWidth:table.getBoundingClientRect().width,scroll:wrap.scrollWidth,
+            available:wrap.clientWidth,pageScroll:document.documentElement.scrollWidth,viewport:innerWidth};
+        });
+        assert.ok(mobile.display==='block' && mobile.lastColumnLabel==='元本払戻金' &&
+          mobile.displayedValue==='50,000' && mobile.lastCellVisible &&
+          mobile.tableWidth<=mobile.available+2 && mobile.scroll<=mobile.available+2 &&
+          mobile.pageScroll<=mobile.viewport+2,
+          'rightmost dividend value must remain visible @'+width+': '+JSON.stringify(mobile));
+        const saleTable=page.locator('#prCaseText table.material-table:not(.material-table-mobile-cards)').first();
+        const sale=await saleTable.evaluate(table=>({scroll:table.closest('.material-table-wrap').scrollWidth,
+          available:table.closest('.material-table-wrap').clientWidth}));
+        assert.ok(sale.scroll<=sale.available+2,'two-column sales table should fit @'+width+': '+JSON.stringify(sale));
+      }
+      await page.locator('#prSaveExit').click();
+      await visible('#practicalHome');
+      await page.locator('#prBackHome').click();
+      await visible('#home');
+      await page.setViewportSize({width:390,height:844});
+    });
+    await step('FP3 cash-flow matrix presents later years without horizontal scrolling',async()=>{
+      await visible('#home');
+      await page.locator('#openPractical').click();
+      await page.locator('#practicalHome').waitFor({state:'visible',timeout:15000});
+      await page.locator('#prSelectLevel3').click();
+      await page.locator('#prTracks .pr-track').first().locator('button.primary').click();
+      await visible('#practicalExam');
+      await page.locator('#prNext').click();
+      const matrix=page.locator('#prCaseText table.material-table-mobile-cards');
+      assert.equal(await matrix.count(),1,'cash-flow matrix needs compact mobile layout');
+      for(const width of [320,390]){
+        await page.setViewportSize({width,height:780});
+        const info=await matrix.evaluate(table=>{
+          const wrap=table.closest('.material-table-wrap');
+          const last=table.tBodies[0].rows[0].cells[4];
+          return {lastLabel:last.dataset.columnLabel,lastValue:last.textContent.trim(),
+            lastRect:last.getBoundingClientRect().toJSON(),scroll:wrap.scrollWidth,
+            available:wrap.clientWidth,body:document.documentElement.scrollWidth,viewport:innerWidth};
+        });
+        assert.equal(info.lastLabel,'3年後','year three missing on card');
+        assert.equal(info.lastValue,'618','year three value altered');
+        assert.ok(info.lastRect.width>0 && info.lastRect.right<=width+2 &&
+          info.scroll<=info.available+2 && info.body<=info.viewport+2,
+          'cash-flow rightmost column hidden @'+width+': '+JSON.stringify(info));
+      }
+      await page.locator('#prSaveExit').click();
+      await visible('#practicalHome');
+      await page.locator('#prBackHome').click();
+      await visible('#home');
+      await page.setViewportSize({width:390,height:844});
+    });
     await step('perfect practical result hides review action but keeps full explanations',async()=>{
       // This synthetic history exists only in the isolated browser smoke profile.
       const previous=await page.evaluate(()=>{

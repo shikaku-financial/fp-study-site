@@ -326,3 +326,61 @@
 .fp-explanation{white-space:pre-line;line-height:2;overflow-wrap:anywhere;font-size:16px}
 .review-item .fp-explanation,.choice-reason-list li .fp-explanation{font-size:16px;line-height:2}
 @media(max-width:600px){.fp-explanation,.review-item .fp-explanation,.choice-reason-list li .fp-explanation{font-size:15px}}
+
+
+/* Mobile source materials: see every value without discovering hidden right-side columns. */
+@media(max-width:600px){
+  .material-table:not(.material-table-mobile-cards){
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    table-layout:fixed;
+    font-size:clamp(14px, calc(var(--material-font) * .9), 18px);
+  }
+  .academic-document .material-table:not(.material-table-mobile-cards){
+    font-size:clamp(14px, calc(var(--material-font) * .9), 18px);
+  }
+  .material-table th,.material-table td{padding:8px 6px;line-height:1.55}
+  .material-table:not(.material-table-matrix):not(.material-table-mobile-cards) th:first-child{width:43%;min-width:0}
+  .material-table.material-table-unit-pair:not(.material-table-matrix) th:first-child{width:49%}
+  .material-table.material-table-unit-pair th:nth-child(2){width:51%}
+  .material-table-unit-pair tbody td:last-child{text-align:right}
+  .material-table-unit-pair .material-compact-value{display:block;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .material-table-unit-pair .material-compact-unit{display:block;font-size:.9em;line-height:1.5;overflow-wrap:anywhere}
+  /* Three independent columns remain a compact table; their labels may wrap naturally. */
+  .material-table.material-table-matrix:has(thead tr > :nth-child(3):last-child){width:100%;min-width:0;table-layout:fixed}
+  .material-table.material-table-matrix:has(thead tr > :nth-child(3):last-child) th:first-child{
+    width:34%;min-width:0;position:static;box-shadow:none;white-space:normal
+  }
+  /* Four or more columns turn into stacked key/value rows instead of a sideways sheet. */
+  .material-table-wrap:has(> .material-table-mobile-cards){overflow-x:visible}
+  .material-table.material-table-mobile-cards{
+    display:block;width:100%;max-width:100%;min-width:0!important;
+    table-layout:auto;font-size:clamp(14px, calc(var(--material-font) * .9), 18px)
+  }
+  .material-table-mobile-cards caption{display:block;padding:0 0 10px}
+  .material-table-mobile-cards thead{
+    position:absolute;clip-path:inset(50%);width:1px;height:1px;
+    padding:0;margin:-1px;overflow:hidden;white-space:nowrap
+  }
+  .material-table-mobile-cards tbody{display:block}
+  .material-table-mobile-cards tbody tr{
+    display:block;margin:0 0 12px;overflow:hidden;
+    border:1px solid #a5b7c5;border-radius:7px;background:#fff
+  }
+  .material-table-mobile-cards tbody :is(th,td){
+    display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);
+    gap:10px;align-items:start;position:static;box-shadow:none;
+    width:100%!important;min-width:0!important;
+    padding:9px 10px;border:0;border-bottom:1px solid #d9e3e9;
+    text-align:left;white-space:normal;overflow-wrap:anywhere
+  }
+  .material-table-mobile-cards tbody tr > :last-child{border-bottom:0}
+  .material-table-mobile-cards tbody :is(th,td)::before{
+    content:attr(data-column-label);font-weight:700;color:#3a5366
+  }
+  .material-table-mobile-cards tbody th:first-child{
+    display:block;background:#eaf0f4;font-weight:750;font-size:1em
+  }
+  .material-table-mobile-cards tbody th:first-child::before{display:none}
+}
