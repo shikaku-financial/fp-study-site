@@ -553,3 +553,63 @@
   .academic-document .academic-material-note{margin:4px 0}
   .fp-math-formula{font-size:14px;padding:6px 8px}
 }
+
+/* Numeric-safe mobile source tables. The original table semantics and values
+   remain available to assistive technology and on wider displays. */
+.academic-document .academic-mobile-table .material-number{
+  display:inline-block;max-width:100%;white-space:normal;
+  overflow-wrap:anywhere;word-break:normal
+}
+.academic-document .academic-mobile-table .academic-amount{
+  font-variant-numeric:tabular-nums;text-align:right
+}
+@media(max-width:600px){
+  .academic-document .academic-mobile-table :is(th,td){
+    max-width:100%;overflow-wrap:anywhere;box-sizing:border-box
+  }
+  .academic-document .academic-mobile-table:not(.academic-mobile-stacked) td{
+    white-space:normal
+  }
+  /* A third column or a long number must not compete for a 60px wide cell.
+     Each value gets the full row width with a visible source column heading. */
+  .academic-document .material-table-wrap:has(> .academic-mobile-stacked){
+    overflow-x:visible
+  }
+  .academic-document .academic-mobile-table.academic-mobile-stacked{
+    display:block;width:100%;max-width:100%;min-width:0!important;
+    table-layout:auto;font-size:14px
+  }
+  .academic-document .academic-mobile-stacked caption{
+    display:block;text-align:left;padding:0 0 6px
+  }
+  .academic-document .academic-mobile-stacked thead{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;white-space:nowrap;clip-path:inset(50%)
+  }
+  .academic-document .academic-mobile-stacked tbody{display:block}
+  .academic-document .academic-mobile-stacked tbody tr{
+    display:block;min-width:0;margin:0 0 7px;
+    border:1px solid #a9bdc8;border-radius:6px;overflow:hidden;
+    background:#fff
+  }
+  .academic-document .academic-mobile-stacked tbody :is(th,td){
+    position:static!important;display:block;min-width:0!important;
+    width:100%!important;max-width:100%;box-shadow:none!important;
+    border:0;border-bottom:1px solid #dce5ea;
+    padding:7px 9px;line-height:1.55;text-align:left;
+    word-break:normal;overflow-wrap:anywhere
+  }
+  .academic-document .academic-mobile-stacked tbody tr>:last-child{
+    border-bottom:0
+  }
+  .academic-document .academic-mobile-stacked tbody th:first-child{
+    background:#eaf0f4;font-weight:700
+  }
+  .academic-document .academic-mobile-stacked tbody td::before{
+    content:attr(data-col-label);display:block;margin-bottom:2px;
+    color:#506a7e;font-size:12px;font-weight:700;line-height:1.4
+  }
+  .academic-document .academic-mobile-stacked tbody td.academic-amount{
+    font-size:15px;text-align:right
+  }
+}
