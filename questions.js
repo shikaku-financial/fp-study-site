@@ -8073,35 +8073,33 @@ const QUESTIONS = [
     "level": "3",
     "category": "リスク管理",
     "format": "three_choice",
-    "question": "資料の保険給付を請求する権利について、保険法95条1項が定める一般的な消滅時効期間は（　）である。\n〈保険給付請求権の消滅時効〉\n項目 / 条件\n対象 / 保険法に基づく保険給付請求権\n契約 / 2026年4月1日以後の新規契約\n起算の考え方 / 権利を行使することができる時から\n除外条件 / 時効の完成猶予・更新、特別の取扱いは考慮しない\n問う範囲 / 法定期間。事故日から一律に起算する具体的日付計算は問わない\n法令基準日：2026年4月1日。人物・契約条件は独自設例。\n明示した条文/課税区分の限定確認。全法令・全約款・個別請求/税額の包括監修ではない。",
+    "question": "保険法の消滅時効について、保険給付請求権と保険者の保険料請求権の法定期間を、いずれも権利を行使できる時から数えた組合せとして最も適切なものはどれか。ただし、時効の完成猶予・更新は考慮しない。",
     "choices": [
-      "3年間",
-      "10年間",
-      "1年間"
+      "保険給付：3年間／保険料：1年間",
+      "保険給付：1年間／保険料：3年間",
+      "保険給付：3年間／保険料：3年間"
     ],
     "answer": 0,
-    "explanation": "保険法95条1項の保険給付請求権は、権利を行使できる時から3年間行使しない場合に時効で消滅するという規定です。契約日から3年、事故日から必ず3年と一律に置き換えません。完成猶予・更新等や実際の請求手続きは別の検討です。",
-    "topic": "保険給付請求権の消滅時効",
+    "explanation": "保険法95条1項により保険給付請求権は権利を行使できる時から3年間、同条2項により保険者の保険料請求権は1年間行使しないと時効消滅します。契約日や事故日から一律に起算するものではなく、完成猶予・更新などは本問で考慮しません。",
+    "topic": "保険法95条：給付請求権と保険料請求権の時効期間比較",
     "createdVersion": 9,
-    "revision": 3,
+    "revision": 4,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_law_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-138",
-    "contentReview": "v116_consent_limitation_roles_scoped_migration",
+    "contentReview": "20261025_fp3_time_limits_retirement_application_batch19",
     "choiceExplanations": [
-      "正解。対象は保険給付請求権で、法定期間は3年間です。",
-      "不適切。この請求権の一般的な期間は10年間ではありません。",
-      "不適切。保険者の保険料請求権等と対象を混同せず、保険給付請求権は3年間です。"
+      "正解。保険法95条1項の保険給付請求権は3年間、同条2項の保険料請求権は1年間です。いずれも権利を行使できる時から数えます。",
+      "不適切。保険給付請求権と保険料請求権の期間を逆にしています。保険給付が3年間、保険料が1年間です。",
+      "不適切。保険料請求権まで3年間としていますが、同条2項の法定期間は1年間です。保険給付請求権とは異なります。"
     ],
     "sourceUrl": "https://laws.e-gov.go.jp/law/420AC0000000056",
-    "additionalSourceUrls": [
-      "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/16920080606056.htm"
-    ],
-    "sourceLabel": "保険法38条/95条限定照合、または国税庁1750（2026年4月1日現在）",
-    "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Article95(1); current indexed wording vs original wording, effective2020-04-01 metadata; exact historical full text pending; ID初回確認時期未確定。条文照合と基準日時点全改正/個別契約監修は区別。"
+    "additionalSourceUrls": [],
+    "sourceLabel": "e-Gov法令検索：保険法95条1項・2項（消滅時効）",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "保険法95条における保険給付請求権（3年間）と保険者の保険料請求権（1年間）の違いを、2026年4月1日基準の現行条文を参照して限定照合した独自問題。具体的な起算日や完成猶予・更新、約款全般、人手監修は対象外。"
   },
   {
     "level": "3",
@@ -8718,32 +8716,33 @@ const QUESTIONS = [
     "level": "3",
     "category": "タックスプランニング",
     "format": "three_choice",
-    "question": "資料の条件で勤続年数が20年を超える場合、退職所得控除の計算で20年超の部分に加算する1年当たりの額はどれか。\n〈勤続20年超の加算単価〉\n項目 / 条件\n対象年分 / 2026年分。日本の居住者である個人\n退職手当 / 勤務先から一度だけ受ける通常の退職一時金。本人負担掛金なし\n勤続年数 / 20年を超え、年未満の端数はないものとする\n勤続等 / 一般従業員のみとして連続勤務。役員等の勤務期間なし\n控除の調整 / 過去・同年の他の退職金や確定拠出年金の一時金受給なし。勤続期間の重複調整なし\n追加条件 / 障害が原因の退職ではなく、ほかの特例なし\n法令基準日2026年4月1日。資料は独自の設例。指定する計算段階を確認すること。",
+    "question": "一般の従業員として勤続23年（年未満の端数なし）のAさんが2026年に退職し、退職一時金を受け取る。過去の退職金受給、勤続期間の重複調整、障害退職などの特例がない場合、退職所得控除額として最も適切なものはどれか。",
     "choices": [
-      "60万円",
-      "40万円",
-      "70万円"
+      "800万円",
+      "920万円",
+      "1,010万円"
     ],
     "answer": 2,
-    "explanation": "20年までの控除額800万円を先に置き、超過年数の1年につき70万円を加えます。40万円と70万円を使う区分が異なります。60万円はこの基本計算の単価ではありません。",
-    "topic": "勤続20年超の加算単価",
+    "explanation": "勤続23年は20年超のため、退職所得控除額は800万円＋70万円×（23年－20年）＝1,010万円です。800万円は20年分のみ、920万円は23年全体に40万円を掛けた額で、20年超の部分の計算を誤っています。退職所得控除額は退職所得の金額や所得税額そのものとは異なります。",
+    "topic": "勤続20年超の退職所得控除額の計算",
     "createdVersion": 9,
-    "revision": 2,
+    "revision": 3,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_primary_tax_formula_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "sourceUrl": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm",
-    "sourceLabel": "国税庁：給与・年金・退職所得の基本計算",
+    "sourceLabel": "国税庁No.1420：退職所得控除額の計算（令和8年4月1日現在法令等）",
     "id": "fp3-158",
-    "contentReview": "v130_income_retirement_scoped_migration",
+    "contentReview": "20261025_fp3_time_limits_retirement_application_batch19",
     "choiceExplanations": [
-      "不適切。超過部分の年当たり額は60万円ではありません。",
-      "不適切。40万円は20年以下の部分に用いる年当たり額です。",
-      "正解。20年を超える部分は1年当たり70万円を加算します。"
+      "不適切。800万円は勤続20年に相当する控除額のみであり、20年を超える3年分の加算210万円が不足しています。",
+      "不適切。920万円は40万円×23年で求めた額です。勤続20年を超える部分には1年当たり70万円を適用します。",
+      "正解。勤続23年の控除額は800万円＋70万円×（23－20）＝1,010万円です。20年までと超過期間を分けて計算します。"
     ],
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂公式主要事項4/指定条件内部検算2。控除額の計算と所得金額/税額を区別。全改正・条文全文・全例外の包括監修ではない。"
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "国税庁No.1420の2026年4月1日現在法令等の一般的な退職所得控除計算式と独自勤続23年設例を限定照合。過去の退職金・障害退職・勤続期間重複など特例がない前提。計算と選択肢を個別検算。人手による全面監修は未完了。",
+    "taxYear": 2026
   },
   {
     "level": "3",
