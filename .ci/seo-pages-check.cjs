@@ -105,7 +105,7 @@ assert.equal(iconManifest.display,'browser','must retain browser navigation mode
 for(const [filename] of icons){
  assert.ok(iconManifest.icons.some(icon=>icon.src===filename),'manifest missing '+filename);
 }
-for(const file of [...pages.filter(p=>p!=='boki.html'),'404.html']){
+for(const file of [...pages.filter(p=>!['boki.html','boki2-study.html','boki3-study.html'].includes(p)),'404.html']){
  const html=fs.readFileSync(path.join(root,file),'utf8');
  const head=html.slice(0,html.toLowerCase().indexOf('</head>'));
  const parent=['index.html','about.html','privacy.html','contact.html','404.html'].includes(file);
@@ -132,12 +132,20 @@ for(let i=0;i<icoCount;i++){
  assert.ok(length>0 && start+length<=ico.length,'ICO image bytes in bounds');
 }
 for(const size of [16,32,48])assert.ok(icoSizes.has(size),'ICO missing '+size+'px image');
-for(const file of [...pages.filter(p=>p!=='boki.html'),'404.html']){
+for(const file of [...pages.filter(p=>!['boki.html','boki2-study.html','boki3-study.html'].includes(p)),'404.html']){
  const html=fs.readFileSync(path.join(root,file),'utf8');
  const head=html.slice(0,html.toLowerCase().indexOf('</head>'));
  assert.ok(head.includes('rel="icon" type="image/x-icon" href="favicon.ico?v=2"'),file+' missing ICO bookmark icon');
 }
 console.log('PASS: classic 16/32/48 favicon.ico linked from all Safari-visible pages');
+
+for(const file of ['boki.html','boki2-study.html','boki3-study.html']){
+ const page=fs.readFileSync(path.join(root,file),'utf8');
+ const head=page.slice(0,page.toLowerCase().indexOf('</head>'));
+ assert.ok(head.includes('href="boki.webmanifest"'),file+' should use Boki manifest');
+ assert.ok(head.includes('name="apple-mobile-web-app-title" content="簿記ラボ"'),file+' iOS shortcut title missing');
+ for(const icon of ['apple-touch-icon.png','favicon-32x32.png','favicon.ico'])assert.ok(head.includes(icon),file+' missing favicon '+icon);
+}
 console.log('PASS: Safari/apple-touch icons are correctly linked in all pages');
 
 
