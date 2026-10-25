@@ -4910,31 +4910,33 @@ const QUESTIONS = [
     "level": "3",
     "category": "金融資産運用",
     "format": "three_choice",
-    "question": "資料のPBRとして、最も適切なものはどれか。\n〈同一の株式単位で比較するPBR〉\n項目 / 条件\n株価 / 2026年4月1日の提示株価 1200円\nEPS / 2025年1～12月の実績1株当たり当期純利益 120円\nBPS / 2025年末実績の1株当たり純資産 600円\n普通株式のみ。EPS・BPSは必要な調整後の提示値。株式分割/併合、優先株、自己株式数の追加計算なし。\n配当は税引前。手数料・個人税額・売買差益なし。実績配当の将来継続を保証しない。\n法令基準日：2026年4月1日。企業・金額は独自仮定。指標の数学/定義確認であり、実企業の会計・投資判断・税法改正の包括監修ではない。",
+    "question": "A社の株価は1株1,200円、1株当たり純資産（BPS）は600円、1株当たり当期純利益（EPS）は120円である。A社のPBRとPERの組合せとして最も適切なものはどれか。",
     "choices": [
-      "0.5倍",
-      "10倍",
-      "2倍"
+      "PBR：10倍、PER：2倍",
+      "PBR：0.5倍、PER：10倍",
+      "PBR：2倍、PER：10倍"
     ],
     "answer": 2,
-    "explanation": "PBRの計算は株価÷BPSです。PBR:1200÷600=2倍。倍率と百分率を区別します。提示した実績年度・1株単位の値を用い、会社全体の利益や予想値へ置き換えません。指標だけで値上がりや割安が保証されるわけではありません。",
-    "topic": "PBRの分母・単位・年度",
-    "sourceUrl": "https://port.jpx.co.jp/jpxhp/portdocs/beginner_a_03.html",
+    "explanation": "PBR（株価純資産倍率）は株価÷BPSで、1,200円÷600円＝2倍です。一方、PER（株価収益率）は株価÷EPSで、1,200円÷120円＝10倍です。どちらも株価を分子にしますが、PBRは純資産、PERは当期純利益を分母に用います。数値だけで割安・割高が確定するわけではありません。",
+    "topic": "PBRとPERの分母を区別した株式指標の計算",
+    "sourceUrl": "https://www.jpx.co.jp/glossary/ka/74.html",
     "id": "fp3-101",
-    "revision": 51,
+    "revision": 52,
     "createdVersion": 8,
     "lawReferenceDate": "2026-04-01",
-    "contentReview": "v121_equity_metrics_scoped_migration",
-    "verificationStatus": "given_assumptions_math_checked_comprehensive_audit_incomplete",
+    "contentReview": "20261025_fp3_stock_auto_concept_application_batch18",
+    "verificationStatus": "ai_scoped_public_primary_concepts_checked_human_review_pending",
     "choiceExplanations": [
-      "不適切。BPS÷株価:600÷1200=0.5倍（逆数）。",
-      "不適切。PER:1200÷120=10倍。",
-      "正解。PBR:1200÷600=2倍。"
+      "不適切。PBRとPERで用いる分母を逆にしています。純資産600円で割るPBRは2倍、利益120円で割るPERは10倍です。",
+      "不適切。0.5倍はBPS÷株価の逆数です。正しいPBRは1,200円÷600円＝2倍になります。",
+      "正解。PBR＝株価1,200円÷BPS600円＝2倍、PER＝株価1,200円÷EPS120円＝10倍です。"
     ],
-    "additionalSourceUrls": [],
-    "sourceLabel": "JPXの株式指標定義／独自提示額の独立検算",
-    "sourceCheckedDate": "2026-10-15",
-    "reviewNote": "新改訂の指定数値/全選択肢を内部検算。公式定義との対応を併記し8問を法令改正照合件数に数えない。初回ID時期未確定。"
+    "additionalSourceUrls": [
+      "https://www.jpx.co.jp/glossary/ka/73.html"
+    ],
+    "sourceLabel": "日本取引所グループ：株価純資産倍率（PBR）・株価収益率（PER）",
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "日本取引所グループのPBR/PER定義と日本損害保険協会の任意自動車保険の対象区分を限定照合。独自の設例・選択肢を作成し、2026年4月1日をサイトの法令基準日とする。実際の契約約款全体と人手による包括監修は未了。"
   },
   {
     "level": "3",
@@ -8139,35 +8141,35 @@ const QUESTIONS = [
     "level": "3",
     "category": "リスク管理",
     "format": "three_choice",
-    "question": "資料の相手の車や塀への法律上の賠償責任に備える保険は（　）である。\n〈自動車事故で区別する損害〉\n損害・場面 / 条件\n事故 / 国内の公道で契約自動車が第三者の車に衝突\n相手の身体 / 無関係の第三者が負傷し、法律上の賠償責任が生じた\n相手の財物 / 第三者所有の車や塀を損壊し、法律上の賠償責任が生じた\n本人の身体 / 契約自動車の運転者本人のけが\n本人の車両 / 契約自動車自体の修理費\n法令基準日：2026年4月1日。事故・人物は独自の仮定。\n保険種目の基本区分を問う。実際の保険金支払いは、契約の被保険者・対象事故・免責・限度額などによる。個別商品約款全体の確認は行っていない。",
+    "question": "Aさんが運転する契約自動車が他人の塀に衝突し、塀の修理について法律上の損害賠償責任を負うとともに、Aさん自身の契約自動車も損傷した。これらの物的損害に備える任意自動車保険の組合せとして最も適切なものはどれか。",
     "choices": [
-      "対物賠償保険",
-      "車両保険",
-      "人身傷害保険"
+      "相手の塀：対物賠償保険／自分の車：車両保険",
+      "相手の塀：車両保険／自分の車：対物賠償保険",
+      "相手の塀：対人賠償保険／自分の車：人身傷害保険"
     ],
     "answer": 0,
-    "explanation": "対物賠償保険を検討します。第三者の財物への賠償と、契約自動車自体の損害に備える車両保険、本人等の身体損害に備える人身傷害保険は対象が異なります。",
-    "topic": "自賠責と任意自動車保険の対象区分",
+    "explanation": "他人の塀などの財物を壊し、法律上の損害賠償責任を負った場合に備えるのは対物賠償保険です。一方、事故で契約自動車そのものが損傷した場合に備えるのは車両保険です。対人賠償保険や人身傷害保険は人の身体に関する補償であり、物的損害の本問とは区別します。実際の保険金支払は約款・補償条件・免責等によります。",
+    "topic": "任意自動車保険：第三者財物への賠償と自車損害の区別",
     "createdVersion": 9,
-    "revision": 3,
+    "revision": 4,
     "lawReferenceDate": "2026-04-01",
-    "verificationStatus": "selected_points_checked_comprehensive_audit_incomplete",
+    "verificationStatus": "ai_scoped_public_primary_concepts_checked_human_review_pending",
     "themeReferenceUrl": "https://www.kinzai.or.jp/uploads/lib/question/202605/cbt_fp03_g.pdf",
     "themeReferenceLabel": "金財2026年5月公表・FP3級学科試験（出題分野・形式を参考）",
     "id": "fp3-140",
-    "contentReview": "v111_liability_insurance_scoped_migration",
+    "contentReview": "20261025_fp3_stock_auto_concept_application_batch18",
     "choiceExplanations": [
-      "正解。他人の車・塀等の物的損害への法律上の賠償責任に備えます。",
-      "車両保険は通常、自分の契約車両自体の損害に備えます。",
-      "人身傷害保険は事故に伴う被保険者等の身体損害の補償です。"
+      "正解。第三者の塀についての賠償責任は対物賠償保険、契約車両自体の損害は車両保険が基本です。",
+      "不適切。対物賠償保険は他人の財物への賠償責任、車両保険は契約車両の損害に対応し、順序が逆です。",
+      "不適切。対人賠償保険と人身傷害保険は身体の損害に関する保険であり、塀や車の物的損害と異なります。"
     ],
-    "sourceUrl": "https://soudanguide.sonpo.or.jp/car/about.html",
-    "sourceLabel": "日本損害保険協会：自動車保険の補償区分",
+    "sourceUrl": "https://hikaku.sonpo.or.jp/car/type.html",
+    "sourceLabel": "日本損害保険協会：任意自動車保険の主な補償種類",
     "additionalSourceUrls": [
-      "https://www.sonpo.or.jp/insurance/car/point.html"
+      "https://soudanguide.sonpo.or.jp/car/about.html"
     ],
-    "sourceCheckedDate": "2026-10-14",
-    "reviewNote": "Ver.111：事故原因・被害者・被保険者の役割、補償の基本区分、全選択肢・解説・独自資料を限定照合。商品別の拡張特約・全免責・支払査定の包括確認は未完了。"
+    "sourceCheckedDate": "2026-10-25",
+    "reviewNote": "日本取引所グループのPBR/PER定義と日本損害保険協会の任意自動車保険の対象区分を限定照合。独自の設例・選択肢を作成し、2026年4月1日をサイトの法令基準日とする。実際の契約約款全体と人手による包括監修は未了。"
   },
   {
     "level": "3",
