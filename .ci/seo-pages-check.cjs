@@ -40,10 +40,21 @@ for(const landing of ['fp3-mock-exam.html','fp2-nonlife-practical.html']){
 
 // Guard direct official-answer references and interpretive article completeness.
 const past=fs.readFileSync(path.join(root,'fp-official-202605-explanations.html'),'utf8');
-for(const [grade,count] of [['fp3',10],['fp2',4]]){
+const answerContract={
+ fp3:['○','○','×','○','○','×','○','×','○','×','×','×','○','×','○','×','○','○','×','×'],
+ fp2:['3','4','4','3','3','4','3','1']
+};
+for(const [grade,answers] of Object.entries(answerContract)){
  const ids=[...past.matchAll(new RegExp('<section id="'+grade+'-q([0-9]+)"','g'))].map(m=>Number(m[1]));
- assert.deepEqual(ids,Array.from({length:count},(_,i)=>i+1),grade+' past-exam commentary must cover the stated official question numbers');
+ assert.deepEqual(ids,Array.from({length:answers.length},(_,i)=>i+1),grade+' past-exam commentary must cover the stated official question numbers');
  assert.ok(past.includes('href="https://www.jafp.or.jp/exam/mohan/files/g'+grade.slice(-1)+'_202605_qa.pdf"'),grade+' official answer PDF missing');
+ for(let i=0;i<answers.length;i++){
+  const section=past.match(new RegExp('<section id="'+grade+'-q'+(i+1)+'"[\\s\\S]*?<\\/section>'))?.[0];
+  assert.ok(section,grade+' missing commentary Q'+(i+1));
+  assert.ok(section.includes('公式正答：'+answers[i]),grade+' official correct answer mismatch Q'+(i+1));
+  assert.ok(section.includes('<strong>解説：</strong>')&&section.includes('<strong>復習ポイント：</strong>'),grade+' explanation incomplete Q'+(i+1));
+  if(grade==='fp2')assert.equal([...section.matchAll(/<li>/g)].length,4,'FP2 all four choice reasons required Q'+(i+1));
+ }
 }
 assert.ok(past.includes('2025年4月1日')&&past.includes('2026年4月1日'),'official and FLL legal reference dates must be distinguished');
 assert.ok(past.includes('全文転載せず')&&past.includes('監修が完了したものではありません'),'copyright and review boundaries missing');
