@@ -87,6 +87,14 @@ for(const grade of ['2','3']){
  assert.ok(guide.includes('独自')&&guide.includes('非公式'),file+' should identify unofficial materials');
 }
 const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+// Direct paths from the FLL home help both mobile learners and crawlers reach the
+// grade-specific guides without having to navigate through an app screen.
+for(const [file,label] of [
+ ['fp3-mock-exam.html','FP3級60問模試の使い方'],
+ ['fp2-nonlife-practical.html','FP2級損保実技の学習ガイド'],
+ ['boki3-study.html','簿記3級の学び方'],
+ ['boki2-study.html','簿記2級の学び方']
+]) assert.ok(home.includes('href="'+file+'">'+label+'</a>'),'FLL home direct guide missing: '+file);
 const publisher=home.match(/<meta\s+name="google-adsense-account"\s+content="ca-(pub-\d{16})"/i)?.[1];
 assert.ok(publisher,'AdSense publisher metadata missing');
 const ads=fs.readFileSync(path.join(root,'ads.txt'),'utf8');
