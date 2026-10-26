@@ -20,6 +20,7 @@ const publicHtml = [
   'fp2-study.html',
   'fp-level-comparison.html',
   'fp-calculation-guide.html',
+  'fp-official-202605-explanations.html',
   'practical-tracks.html',
   'fp2-nonlife-practical.html',
   'about.html',

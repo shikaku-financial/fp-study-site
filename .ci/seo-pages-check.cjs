@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const site='https://fll-fp-lab.pages.dev/';
-const pages=['fp.html','boki.html','boki3-study.html','boki2-study.html','index.html','guide.html','fp3-study.html','fp3-mock-exam.html','fp2-study.html','fp-level-comparison.html','fp-calculation-guide.html','practical-tracks.html','fp2-nonlife-practical.html','about.html','privacy.html','contact.html'];
+const pages=['fp.html','boki.html','boki3-study.html','boki2-study.html','index.html','guide.html','fp3-study.html','fp3-mock-exam.html','fp2-study.html','fp-level-comparison.html','fp-calculation-guide.html','fp-official-202605-explanations.html','practical-tracks.html','fp2-nonlife-practical.html','about.html','privacy.html','contact.html'];
 const urls=new Set();
 for(const file of pages){
  const html=fs.readFileSync(path.join(root,file),'utf8');
@@ -38,6 +38,17 @@ for(const landing of ['fp3-mock-exam.html','fp2-nonlife-practical.html']){
  assert.ok(usageGuide.includes('href="'+landing+'"'),'guide must link to relevant practice landing: '+landing);
 }
 
+// Guard direct official-answer references and interpretive article completeness.
+const past=fs.readFileSync(path.join(root,'fp-official-202605-explanations.html'),'utf8');
+for(const [grade,count] of [['fp3',10],['fp2',4]]){
+ const ids=[...past.matchAll(new RegExp('<section id="'+grade+'-q([0-9]+)"','g'))].map(m=>Number(m[1]));
+ assert.deepEqual(ids,Array.from({length:count},(_,i)=>i+1),grade+' past-exam commentary must cover the stated official question numbers');
+ assert.ok(past.includes('href="https://www.jafp.or.jp/exam/mohan/files/g'+grade.slice(-1)+'_202605_qa.pdf"'),grade+' official answer PDF missing');
+}
+assert.ok(past.includes('2025年4月1日')&&past.includes('2026年4月1日'),'official and FLL legal reference dates must be distinguished');
+assert.ok(past.includes('全文転載せず')&&past.includes('監修が完了したものではありません'),'copyright and review boundaries missing');
+for(const page of ['fp.html','index.html','guide.html'])assert.ok(fs.readFileSync(path.join(root,page),'utf8').includes('href="fp-official-202605-explanations.html"'),page+' does not link to article');
+for(const grade of ['2','3'])assert.ok(fs.readFileSync(path.join(root,'fp'+grade+'-study.html'),'utf8').includes('href="fp-official-202605-explanations.html#fp'+grade+'"'),'grade '+grade+' direct explanation link missing');
 const comparison=fs.readFileSync(path.join(root,'fp-level-comparison.html'),'utf8');
 assert.ok(comparison.includes('class="comparison-table-scroll" role="region"')&&comparison.includes('tabindex="0"'),'comparison table must have accessible scroll region');
 const styles=fs.readFileSync(path.join(root,'info.css'),'utf8');
