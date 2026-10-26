@@ -165,6 +165,23 @@ async function main(){
         }
       }finally{await article.close();}
     });
+    await step('official exam commentary is accessible on narrow mobile screens',async()=>{
+      const article=await ctx.newPage();
+      try{
+        await article.goto(new URL('fp-official-202605-explanations.html',BASE).href,{waitUntil:'load',timeout:45000});
+        assert.equal(await article.locator('h1').count(),1,'official commentary must have a single h1');
+        assert.equal(await article.locator('section[id^="fp3-q"]').count(),20,'official FP3 answer explanations missing');
+        assert.equal(await article.locator('section[id^="fp2-q"]').count(),8,'official FP2 answer explanations missing');
+        assert.equal(await article.locator('#fp2-q8 ol li').count(),4,'all FP2 option reasons must be visible');
+        assert.ok(await article.locator('a[href="https://www.jafp.or.jp/exam/mohan/files/g3_202605_qa.pdf"]').count()>0,'official original link missing');
+        for(const width of [320,390]){
+          await article.setViewportSize({width,height:780});
+          const metrics=await article.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,visible:!!document.getElementById('fp3-q20')?.getClientRects().length}));
+          assert.ok(metrics.visible,'article must be rendered at mobile width '+width);
+          assert.ok(metrics.scrollWidth<=metrics.width+2,'mobile commentary should not overflow: '+JSON.stringify(metrics));
+        }
+      }finally{await article.close();}
+    });
     await step('FP guide links open the intended grade without starting a quiz',async()=>{
       const article=await ctx.newPage();
       try{
