@@ -116,6 +116,52 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch30: use capital-recovery rather than sinking-fund factor; compare
+// the maturity-sensitive price changes of two zero-coupon bonds.
+// Local scope avoids colliding with previous independent test declarations.
+{
+ const keys={'fp2-126':3,'fp2-147':3};
+ for(const [id,answer] of Object.entries(keys)){
+  const q=questions.find(x=>x.id===id);
+  assert.ok(q&&q.level==='2'&&q.format==='four_choice','batch30 item '+id);
+  assert.equal(q.answer,answer,'keep original answer position '+id);
+  assert.equal(q.lawReferenceDate,'2026-04-01','retain site law basis '+id);
+  assert.equal(q.sourceCheckedDate,'2026-10-26','date of scoped primary-source verification '+id);
+  assert.equal(q.choices.length,4,'FP2 four-choice integrity '+id);
+  assert.equal(new Set(q.choices).size,4,'unique distractors '+id);
+  assert.equal(q.choiceExplanations.length,4,'explain all answer options '+id);
+  assert.ok(q.choiceExplanations.every(t=>t.length>=35),'material reasoning for distractors '+id);
+  assert.ok(view.lookup(q),'retain mathematical source table '+id);
+ }
+ const withdrawal=questions.find(x=>x.id==='fp2-126');
+ const values=withdrawal.question.match(/金融資産([0-9,]+)万円.*毎年末に([0-9]+)回同額/);
+ const rate=withdrawal.question.match(/年([0-9]+)％の年1回複利/);
+ const factor=withdrawal.question.match(/資本回収係数 \/ ([0-9.]+)/);
+ assert.ok(values&&rate&&factor,'present value, number of payments, fixed rate and factor given');
+ const principal=Number(values[1].replace(/,/g,'')),num=Number(values[2]),r=Number(rate[1])/100,coef=Number(factor[1]);
+ assert.equal(principal,1000,'1,000万円 opening funds');
+ assert.equal(num,5,'5 end-of-year withdrawals');
+ assert.ok(Math.abs(coef-r/(1-(1+r)**(-num)))<0.0001,'factor from independent compound interest formula');
+ const annual=principal*coef;
+ assert.ok(Math.abs(annual-212.2)<1e-9,'table factor annual amount in man-yen');
+ assert.equal(withdrawal.choices[withdrawal.answer],'212万2,000円','displayed factor used for keyed withdrawal amount');
+ assert.equal(withdrawal.choices[0],'192万2,000円','sinking-fund confusion distractor');
+ assert.equal(withdrawal.choices[1],'200万円','interest-free withdrawal distractor');
+ assert.match(withdrawal.explanation,/1,000万円×0.2122＝212.2万円/,'explain applied factor');
+ const bond=questions.find(x=>x.id==='fp2-147');
+ assert.match(bond.question,/残存期間は1年、Bは5年/,'different remaining maturities');
+ assert.match(bond.question,/年2％から年3％へ上昇/,'identical yield shift');
+ assert.match(bond.question,/理論価格＝100円÷（1＋要求利回り）の残存年数乗/,'source table retains general formula');
+ const price=(n,y)=>100/(1+y)**n;
+ const shorter=price(1,0.02)-price(1,0.03);
+ const longer=price(5,0.02)-price(5,0.03);
+ assert.ok(Math.abs(shorter-0.9518370455)<0.0000001,'1-year discount-bond loss');
+ assert.ok(Math.abs(longer-4.3122025446)<0.0000001,'5-year discount-bond loss');
+ assert.ok(longer>shorter,'5-year higher sensitivity under identical assumptions');
+ assert.equal(bond.choices[bond.answer],'Bの方がAよりも理論価格の下落額が大きい','correct maturity comparison');
+ assert.match(bond.explanation,/約0.95円.*約4.31円/,'quantify discount-bond differences');
+ assert.match(bond.sourceUrl,/^https:\/\/www\.jsda\.or\.jp\//,'official securities association evidence');
+}
 // Batch29: compute the sinking-fund deposit rather than just naming a
 // factor; distinguish post-premium whole-life coverage from expired policies.
 {
