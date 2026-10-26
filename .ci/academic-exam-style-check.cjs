@@ -24,9 +24,9 @@ for(const q of questions){
   assert.equal(typeof view.examStem(q,doc.stem),'string');
   if(visible.join('').length<doc.notes.join('').length)cleaned++;
 }
-assert.equal(tables,236,'236 academic questions retain structured source materials');
+assert.equal(tables,235,'235 academic questions retain structured source materials');
 // Four additional standalone rewrites retire four formerly structured source materials.
-assert.ok(cleaned>=153,'editorial caveats should be removed from remaining long academic materials');
+assert.ok(cleaned>=152,'editorial caveats should be removed from remaining long academic materials');
 // 2026 household-tax questions must test conditions, not hand out the statutory threshold in source tables.
 for(const [id,answer] of Object.entries({'fp3-076':1,'fp3-077':0,'fp3-155':1})){
  const q=questions.find(item=>item.id===id);
@@ -116,6 +116,45 @@ const motor=questions.find(q=>q.id==='fp3-140');
 assert.match(motor.question,/他人の塀.*契約自動車も損傷/,'different insured interest categories');
 assert.match(motor.choices[motor.answer],/相手の塀：対物賠償保険／自分の車：車両保険/,'third-party and own car correctly classified');
 assert.match(motor.explanation,/約款.*免責/,'individual coverage conditions still apply');
+// Batch29: compute the sinking-fund deposit rather than just naming a
+// factor; distinguish post-premium whole-life coverage from expired policies.
+{
+const sources={'fp2-121':0,'fp2-040':2};
+for(const [id,index] of Object.entries(sources)){
+ const q=questions.find(z=>z.id===id);
+ assert.ok(q&&q.level==='2'&&q.format==='four_choice','batch29 FP2 format '+id);
+ assert.equal(q.answer,index,'keep historical grading '+id);
+ assert.equal(q.lawReferenceDate,'2026-04-01','site reference unchanged '+id);
+ assert.equal(q.sourceCheckedDate,'2026-10-26','review timestamp '+id);
+ assert.equal(q.choices.length,4,'four alternatives '+id);
+ assert.equal(new Set(q.choices).size,4,'distinct alternatives '+id);
+ assert.equal(q.choiceExplanations.length,4,'per-option rationale '+id);
+ assert.ok(q.choiceExplanations.every(t=>t.length>=30),'reason for each distractor '+id);
+}
+const annual=questions.find(z=>z.id==='fp2-121');
+assert.ok(view.lookup(annual),'keep numerical coefficient table for application question');
+assert.match(annual.question,/10年後に600万円.*年3％.*毎年末に10回/s,'goal, annual return, period and payment timing');
+const data=annual.question.match(/減債基金係数 \/ ([0-9.]+)/);
+assert.ok(data,'sinking-fund factor is available in the displayed table');
+const factor=Number(data[1]);
+const exactFactor=(0.03)/(Math.pow(1.03,10)-1);
+assert.ok(Math.abs(factor-exactFactor)<0.00005,'rounded annual factor independently checked');
+const annualDeposit=600*factor; // 10,000-yen units
+assert.equal(annualDeposit,52.32,'annual savings amount from provided factor');
+assert.equal(annual.choices[annual.answer],'52万3,200円','correct answer derived from table');
+assert.equal(annual.choices[1],'70万3,200円','capital-recovery misuse remains a distractor');
+assert.equal(annual.choices[2],'446万4,600円','present-value misuse remains a distractor');
+assert.equal(annual.choices[3],'806万3,400円','future-value misuse remains a distractor');
+assert.match(annual.explanation,/600万円×0.0872＝52万3,200円/,'formula and calculation taught');
+const after=questions.find(z=>z.id==='fp2-040');
+assert.equal(view.lookup(after),null,'old term/endowment/whole-life comparison table must not disclose answer');
+assert.equal(after.question.split(String.fromCharCode(10)).length,1,'self-contained scenario');
+assert.match(after.question,/50歳時.*60歳で保険料の払込みが完了.*一生涯の死亡保障800万円.*60歳で満了し更新しない.*65歳で死亡/s,'premiums paid, benefit coverage, policy expiry and death timing explicit');
+assert.equal(after.choices[after.answer],'800万円','only remaining death benefit is whole life');
+assert.match(after.explanation,/終身保険.*死亡保障が一生涯.*800万円/s,'explain coverage after premium payments complete');
+assert.match(after.explanation,/養老保険.*満期保険金400万円.*死亡保険金には合算しません/s,'exclude maturity payout from death claim');
+assert.match(after.sourceUrl,/^https:\/\/www\.jili\.or\.jp\//,'official non-commercial insurance guidance');
+}
 // Batch28: compute final value of five end-of-year contributions and a
 // one-year bond's discounted fixed coupon plus principal from the stem values.
 {

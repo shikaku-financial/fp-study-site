@@ -40,11 +40,13 @@ for(const [id,source] of Object.entries(expected)){
   assert.deepEqual(JSON.parse(JSON.stringify(actual.rows)),source.rows,'table data mismatch '+id);
  }
 }
-assert.equal(matched,226,'current authored materials must remain source-identical');
-assert.equal(stale,127,'track editorial changes including 54 newly changed exam questions');
-assert.equal(restored,10,'revised questions that still have a table must reconstruct from current text');
-assert.equal(ordinary,117,'revised standalone questions must not retain stale source tables');
-assert.equal(qs.filter(q=>lookup(q)).length,236,'236 current structured materials render');
+assert.equal(matched,224,'current authored materials must remain source-identical');
+assert.equal(stale,129,'track editorial changes including 56 newly changed exam questions');
+assert.equal(restored,11,'revised questions that still have a table must reconstruct from current text');
+assert.equal(ordinary,118,'revised standalone questions must not retain stale source tables');
+assert.equal(qs.filter(q=>lookup(q)).length,235,'235 current structured materials render');
+assert.equal(lookup(qs.find(q=>q.id==='fp2-040')),null,'batch29 expired policy question must not show obsolete answer table');
+assert.ok(lookup(qs.find(q=>q.id==='fp2-121')),'batch29 sinking fund numerical table must be reconstructed from latest text');
 for(const id of ['fp2-032','fp2-045']) assert.ok(lookup(qs.find(q=>q.id===id)),'batch28 current exam calculation table must be rebuilt '+id);
 assert.equal(lookup(qs.find(q=>q.id==='fp2-014')),null,'batch27 old type comparison table must not be displayed');
 assert.ok(lookup(qs.find(q=>q.id==='fp2-010')),'batch27 revised 6-factor table must be reconstructed from current problem');
@@ -62,4 +64,4 @@ assert.ok(!lookup({id:'test',question:'A question.'}),'ordinary text should reta
 const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert.match(page,/academic-view\.js\?v=/,'academic renderer must load on regular FP entry');
 assert.ok(page.indexOf('academic-view.js')<page.indexOf('app.js'),'renderer should load before academic quiz logic');
-console.log('PASS: 226 authored tables/diagrams match source; 10 revised tables reconstructed; 117 standalone questions remain plain text.');
+console.log('PASS: 224 authored tables/diagrams match source; 11 revised tables reconstructed; 118 standalone questions remain plain text.');
